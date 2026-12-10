@@ -5,8 +5,12 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const KIND_LABEL = { cafe: "☕ 카페", food: "🍚 맛집", bakery: "🥐 빵집" };
 
-  const HOME = { kind: "", cuisine: "", tag: "", area: "서울", region: "마포구", group: "", q: "" }; // 홈 = 마포구(가장 많은 곳)
-  const state = { ...HOME, me: null, activeId: null };
+  // 칩은 여러 개 고를 수 있다(같은 줄 안에서는 '또는', 줄끼리는 '그리고'). 홈 = 마포구(가장 많은 곳)
+  const home = () => ({ kind: [], cuisine: [], tag: [], area: ["서울"], region: ["마포구"], group: [], q: "" });
+  const state = { ...home(), me: null, activeId: null };
+  const none = () => ({ kind: [], cuisine: [], tag: [], area: [], region: [], group: [], q: "" });
+  const has = (k, v) => state[k].includes(v);
+  const tog = (k, v) => set({ [k]: has(k, v) ? state[k].filter((x) => x !== v) : [...state[k], v] });
   // 종류별로 보여줄 보조 필터. 처음엔 항상 '전체'
   const CUISINES = [["한식", "🍚"], ["일식", "🍣"], ["중식", "🥟"], ["양식", "🍝"], ["아시안", "🍜"], ["주점", "🍺"], ["기타", "🍽"]];
   const TAG_LABEL = { 노트북: "💻 노트북", 커피: "☕ 커피 맛집", 디저트: "🍰 디저트", "뷰·감성": "🌿 뷰·감성", 조용한: "🤫 조용한",
@@ -28,12 +32,12 @@
     return Math.hypot(dx, dy) * R;
   };
   const matches = (p) => {
-    if (state.kind && p.kind !== state.kind) return false;
-    if (state.cuisine && p.cuisine !== state.cuisine) return false;
-    if (state.tag && !p.tags.includes(state.tag)) return false;
-    if (state.area && p.area !== state.area) return false;
-    if (state.region && p.region !== state.region) return false;
-    if (state.group && p.group !== state.group) return false;
+    if (state.kind.length && !state.kind.includes(p.kind)) return false;
+    if (state.cuisine.length && p.kind === "food" && !state.cuisine.includes(p.cuisine)) return false;
+    if (state.tag.length && !p.tags.some((t) => state.tag.includes(t))) return false;
+    if (state.area.length && !state.area.includes(p.area)) return false;
+    if (p.area === "서울" && state.region.length && !state.region.includes(p.region)) return false;
+    if (p.area === "서울 외" && state.group.length && !state.group.includes(p.group)) return false;
     if (state.q) {
       const hay = (p.name + " " + p.address + " " + p.title + " " + p.tags.join(" ") + " " + p.region).toLowerCase();
       if (!state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
@@ -53,48 +57,60 @@
     b.className = "chip" + (active ? " on" : ""); b.textContent = label; b.onclick = onClick; return b;
   }
   function renderChips() {
+    // 종류 (여러 개 가능)
     const kc = counts("kind");
-    const pick = (k) => set({ kind: state.kind === k ? "" : k, cuisine: "", tag: "" });
-    const allChip = chip(`전체 ${ALL.length}`, !state.kind, () => set({ kind: "", cuisine: "", tag: "" }));
+    const allChip = chip(`전체 ${ALL.length}`, !state.kind.length, () => set({ kind: [], cuisine: [], tag: [] }));
     allChip.classList.add("all");
     $("#kindChips").replaceChildren(allChip,
-      ...Object.keys(KIND_LABEL).filter((k) => kc[k]).map((k) => chip(`${KIND_LABEL[k]} ${kc[k]}`, state.kind === k, () => pick(k))));
+      ...Object.keys(KIND_LABEL).filter((k) => kc[k]).map((k) => chip(`${KIND_LABEL[k]} ${kc[k]}`, has("kind", k), () => {
+        const kind = has("kind", k) ? state.kind.filter((x) => x !== k) : [...state.kind, k];
+        const okTags = kind.flatMap((x) => TAGS_BY_KIND[x] || []);
+        set({ kind, cuisine: kind.includes("food") ? state.cuisine : [], tag: state.tag.filter((t) => okTags.includes(t)) });
+      })));
 
-    // 맛집을 고르면 음식 종류(한식·일식·…) 한 줄이 더 나온다
-    const inKind = ALL.filter((p) => !state.kind || p.kind === state.kind);
+    // 맛집이 켜져 있으면 음식 종류 한 줄
+    const inKind = ALL.filter((p) => !state.kind.length || state.kind.includes(p.kind));
     const cEl = $("#cuisineChips");
-    cEl.hidden = state.kind !== "food";
-    if (state.kind === "food") {
-      const cc = counts("cuisine", inKind);
+    const showC = state.kind.includes("food");
+    cEl.hidden = !showC;
+    if (showC) {
+      const cc = counts("cuisine", inKind.filter((p) => p.kind === "food"));
       cEl.replaceChildren(
-        chip(`전체 ${inKind.length}`, !state.cuisine, () => set({ cuisine: "" })),
-        ...CUISINES.filter(([c]) => cc[c]).map(([c, e]) => chip(`${e} ${c} ${cc[c]}`, state.cuisine === c, () => set({ cuisine: state.cuisine === c ? "" : c }))));
+        chip(`전체 ${cc.total ?? Object.values(cc).reduce((s, n) => s + n, 0)}`, !state.cuisine.length, () => set({ cuisine: [] })),
+        ...CUISINES.filter(([c]) => cc[c]).map(([c, e]) => chip(`${e} ${c} ${cc[c]}`, has("cuisine", c), () => tog("cuisine", c))));
     }
-    // 목적·취향 태그 (종류에 맞는 것만, 해당 글이 있는 것만)
-    const base = inKind.filter((p) => !state.cuisine || p.cuisine === state.cuisine);
+    // 상황·목적 태그: 켜진 종류에 맞는 것만
+    const base = inKind.filter((p) => p.kind !== "food" || !state.cuisine.length || state.cuisine.includes(p.cuisine));
     const tc = counts("tags", base);
-    const tagChips = (TAGS_BY_KIND[state.kind] || []).filter((t) => tc[t] || state.tag === t)
-      .map((t) => chip(`${TAG_LABEL[t] || "#" + t} ${tc[t] || 0}`, state.tag === t, () => set({ tag: state.tag === t ? "" : t })));
-    $("#tagChips").hidden = !tagChips.length;
-    $("#tagChips").dataset.label = state.kind === "food" ? "상황" : "목적";
+    const tagList = [...new Set(state.kind.flatMap((k) => TAGS_BY_KIND[k] || []))];
+    const tagChips = tagList.filter((t) => tc[t] || has("tag", t))
+      .map((t) => chip(`${TAG_LABEL[t] || "#" + t} ${tc[t] || 0}`, has("tag", t), () => tog("tag", t)));
+    const tEl = $("#tagChips");
+    tEl.hidden = !tagChips.length;
+    tEl.dataset.label = state.kind.includes("food") && state.kind.includes("cafe") ? "상황·목적" : state.kind.includes("food") ? "상황" : "목적";
     cEl.dataset.label = "음식 종류";
-    $("#tagChips").replaceChildren(...tagChips);
-    // 지역: 전체 / 서울 / 서울 외 → 서울이면 구, 서울 외면 시·도 묶음(경기·인천, 제주, 강원 …)
+    tEl.replaceChildren(...tagChips);
+
+    // 지역: 서울 / 서울 외 (여러 개 가능) → 서울이면 구, 서울 외면 시·도 묶음
     const ac = counts("area");
-    const area = (v) => set({ area: v, region: "", group: "" });
-    const areaAll = chip(`전체 ${ALL.length}`, !state.area, () => area(""));
+    const areaAll = chip(`전체 ${ALL.length}`, !state.area.length, () => set({ area: [], region: [], group: [] }));
     areaAll.classList.add("all");
     $("#areaChips").replaceChildren(areaAll,
-      ...["서울", "서울 외"].filter((v) => ac[v]).map((v) => chip(`${v} ${ac[v]}`, state.area === v, () => area(state.area === v ? "" : v))));
-    const rEl = $("#regionChips");
-    rEl.hidden = !state.area;
-    if (state.area === "서울") {
+      ...["서울", "서울 외"].filter((v) => ac[v]).map((v) => chip(`${v} ${ac[v]}`, has("area", v), () => {
+        const on = has("area", v);
+        set({ area: on ? state.area.filter((x) => x !== v) : [...state.area, v], region: v === "서울" && on ? [] : state.region, group: v === "서울 외" && on ? [] : state.group });
+      })));
+    const rEl = $("#regionChips"), kids = [];
+    if (has("area", "서울")) {
       const rc = Object.entries(counts("region", ALL.filter((p) => p.area === "서울"))).sort((x, y) => y[1] - x[1]);
-      rEl.replaceChildren(...rc.map(([r, n]) => chip(`${r} ${n}`, state.region === r, () => set({ region: state.region === r ? "" : r }))));
-    } else if (state.area === "서울 외") {
-      const gc = Object.entries(counts("group", ALL.filter((p) => p.area === "서울 외"))).sort((x, y) => y[1] - x[1]);
-      rEl.replaceChildren(...gc.map(([g, n]) => chip(`${g} ${n}`, state.group === g, () => set({ group: state.group === g ? "" : g }))));
+      kids.push(...rc.map(([r, n]) => chip(`${r} ${n}`, has("region", r), () => tog("region", r))));
     }
+    if (has("area", "서울 외")) {
+      const gc = Object.entries(counts("group", ALL.filter((p) => p.area === "서울 외"))).sort((x, y) => y[1] - x[1]);
+      kids.push(...gc.map(([g, n]) => chip(`${g} ${n}`, has("group", g), () => tog("group", g))));
+    }
+    rEl.hidden = !kids.length;
+    rEl.replaceChildren(...kids);
   }
 
   // ───────── 목록 / 카드 ─────────
@@ -120,27 +136,37 @@
     return `<i class="ln${/^\d+호선$/.test(n) ? "" : " pill"}" style="background:${esc(l.c || "#888")}">${esc(short)}</i>`;
   };
   const hhmm = (h) => `${h.start} ~ ${h.end}${h.brk ? ` <small>(쉬는 시간 ${esc(h.brk)})</small>` : ""}`;
+  const svg = (d) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const ICONS = {
+    pin: svg('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'),
+    clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>'),
+    menu: svg('<path d="M7 3v7a2 2 0 0 0 4 0V3M9 3v18"/><path d="M17 21V3c-2.500 1.300-3.500 4-3.500 7.500H17"/>'),
+    cross: svg('<circle cx="12" cy="12" r="3.500"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="8"/>'),
+  };
+  const LINE_C = { 1: "#0052A4", 2: "#00A84D", 3: "#EF7C1C", 4: "#00A5DE", 5: "#996CAC", 6: "#CD7C2F", 7: "#747F00", 8: "#E6186C", 9: "#BDB092" };
+  const locText = (st, p) => st
+    ? `<span class="lns">${st.lines.map(lineBadge).join("")}</span>${esc(st.station)}에서 ${st.m}m`
+    : esc(p.region);
   function infoRows(p) {
-    const st = (p.subway || [])[0];
-    const loc = st
-      ? `<span class="lns">${st.lines.map(lineBadge).join("")}</span><b>${esc(st.station)}</b>에서 ${st.m}m`
-      : `<b>${esc(p.region)}</b>`;
-    let rows = `<div class="irow"><button type="button" class="rowbtn"><span class="ic">📍</span><span class="tx">${loc}</span><span class="chev">⌄</span></button>
+    const st = (p.subway || [])[0] || p._sub;
+    let rows = `<div class="irow"><button type="button" class="rowbtn"><span class="ic">${ICONS.pin}</span><span class="tx loc">${locText(st, p)}</span><span class="chev">⌄</span></button>
       <div class="more">${esc(p.address)}</div></div>`;
     const hs = p.hours || [];
     if (hs.length) {
       const today = DAYS[new Date().getDay()];
       const t = hs.find((h) => h.day === today) || hs[0];
-      const head = t.off ? `오늘 (${t.day}) <b>${esc(t.off)}</b>` : `오늘 (${t.day}) <b>${hhmm(t)}</b>`;
-      rows += `<div class="irow"><button type="button" class="rowbtn"><span class="ic">🕒</span><span class="tx">${head}</span><span class="chev">⌄</span></button>
+      const head = t.off ? `오늘 (${t.day}) ${esc(t.off)}` : `오늘 (${t.day}) ${hhmm(t)}`;
+      rows += `<div class="irow"><button type="button" class="rowbtn"><span class="ic">${ICONS.clock}</span><span class="tx">${head}</span><span class="chev">⌄</span></button>
         <div class="more"><table>${hs.map((h) => `<tr class="${h.day === today ? "today" : ""}"><th>${h.day}</th><td>${h.off ? esc(h.off) : hhmm(h)}</td></tr>`).join("")}</table></div></div>`;
     }
+    else if (p.hoursText) rows += `<div class="irow"><div class="rowbtn static"><span class="ic">${ICONS.clock}</span><span class="tx">${esc(p.hoursText)}</span></div></div>`;
+    if (p.pick) rows += `<div class="irow"><div class="rowbtn static"><span class="ic">${ICONS.menu}</span><span class="tx">${esc(p.pick)}</span></div></div>`;
     return rows;
   }
   const revisitHtml = (r) => {
     if (!r) return "";
-    const txt = r.pct != null ? `재방문 의사 ${r.pct}%` : r.yes ? "재방문 의사 있음" : "재방문 의사 없음";
-    return `<div class="revisit${r.yes === false ? " no" : ""}"><span>🐷</span> ${txt}</div>`;
+    const txt = `재방문 의사 ${r.pct}%`;
+    return `<div class="revisit"><span>🐷</span> ${txt}</div>`;
   };
   const naverMapUrl = (p) => `https://map.naver.com/p/search/${encodeURIComponent(p.name)}/place/${p.placeId}`;
   function showCard(p) {
@@ -162,7 +188,14 @@
         </div>
         <section class="cm"></section>
       </div>`;
-    c.querySelectorAll(".rowbtn").forEach((b) => (b.onclick = () => b.parentElement.classList.toggle("open")));
+    // 지하철 정보가 없는 곳은 카카오 지도로 가까운 역을 찾아 채운다
+    if (!(p.subway || []).length && !p._sub && adapter.nearSubway) {
+      adapter.nearSubway(p.lat, p.lng, LINE_C).then((s) => {
+        if (!s) return; p._sub = s;
+        const el = $("#card .tx.loc"); if (el && state.activeId === p.id) el.innerHTML = locText(s, p);
+      });
+    }
+    c.querySelectorAll(".rowbtn:not(.static)").forEach((b) => (b.onclick = () => b.parentElement.classList.toggle("open")));
     c.querySelector(".share").onclick = () => openShare(p);
     Comments.mount(c.querySelector(".cm"), p);
     c.querySelector(".x").onclick = () => { c.hidden = true; state.activeId = null; adapter.setActive(null); refresh(false); };
@@ -247,8 +280,8 @@
   function refresh(fit = true) {
     const list = filtered();
     $("#countShown").textContent = `${list.length}곳 보는 중`;
-    const where = state.region || state.group || (state.area === "서울" ? "서울" : "");
-    $("#pickT").textContent = where ? `고르기 귀찮을 땐 · ${where}에서 랜덤` : "고르기 귀찮을 땐 · 지금 보는 곳에서 랜덤";
+    const where = [...state.region, ...state.group].join("·") || state.area.join("·");
+    $("#pickT").textContent = where ? `결정장애 온 날, ${where}에서 대신 골라드려요` : "결정장애 온 날, 대신 골라드려요";
     renderChips(); renderList(list);
     adapter.setPlaces(list, (p) => select(p, false));
     if (state.activeId) adapter.setActive(state.activeId);
@@ -258,14 +291,15 @@
 
   $("#q").addEventListener("input", (e) => set({ q: e.target.value.trim() }));
   // '돼동여지도' = 홈 버튼: 마포구 기본 화면으로
-  const goHome = () => { $("#q").value = ""; $("#card").hidden = true; state.activeId = null; adapter.setActive(null); set({ ...HOME }); };
+  const goHome = () => { $("#q").value = ""; $("#card").hidden = true; state.activeId = null; adapter.setActive(null); set({ ...home() }); };
   $("#home").onclick = goHome;
   $("#home").onkeydown = (e) => { if (e.key === "Enter") goHome(); };
-  $("#resetBtn").onclick = () => { $("#q").value = ""; set({ kind: "", cuisine: "", tag: "", area: "", region: "", group: "", q: "" }); };
+  $("#resetBtn").onclick = () => { $("#q").value = ""; set(none()); };
   $("#randomBtn").onclick = () => {
     const pool = filtered(); if (!pool.length) return;
     select(pool[Math.floor(Math.random() * pool.length)], true);
   };
+  $("#locBtn").innerHTML = ICONS.cross;
   $("#locBtn").onclick = () => {
     if (!navigator.geolocation) return alert("이 브라우저는 위치 기능을 지원하지 않아요");
     navigator.geolocation.getCurrentPosition((pos) => {

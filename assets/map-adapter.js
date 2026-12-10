@@ -33,7 +33,7 @@
 
   // ───────── 카카오맵 (JavaScript 키 필요) ─────────
   async function createKakao(el, cfg) {
-    await loadScript(`https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(cfg.KAKAO_JS_KEY)}&autoload=false&libraries=clusterer`);
+    await loadScript(`https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(cfg.KAKAO_JS_KEY)}&autoload=false&libraries=clusterer,services`);
     await new Promise((r) => kakao.maps.load(r));
     const km = kakao.maps;
     const map = new km.Map(el, { center: new km.LatLng(cfg.CENTER[0], cfg.CENTER[1]), level: Math.max(1, 19 - cfg.ZOOM) });
@@ -86,6 +86,21 @@
         map.setLevel(4); map.setCenter(new km.LatLng(lat, lng));
       },
       resize() { map.relayout(); },
+      // 가까운 지하철역(직선거리 1km 이내). 네이버에 역 정보가 없는 가게용
+      nearSubway(lat, lng, colors) {
+        return new Promise((res) => {
+          try {
+            new km.services.Places().categorySearch("SW8", (data, st) => {
+              if (st !== km.services.Status.OK || !data.length) return res(null);
+              const name = (data[0].place_name.match(/^(\S+역)/) || [])[1];
+              if (!name) return res(null);
+              const lines = [...new Set(data.filter((d) => d.place_name.startsWith(name)).map((d) => d.place_name.slice(name.length).trim()).filter(Boolean))]
+                .map((n) => ({ n, c: colors[parseInt(n)] || "#8a8a8a" }));
+              res({ station: name, m: Math.round(+data[0].distance / 10) * 10 || +data[0].distance, lines });
+            }, { location: new km.LatLng(lat, lng), radius: 1000, sort: km.services.SortBy.DISTANCE });
+          } catch (e) { res(null); }
+        });
+      },
     };
   }
 

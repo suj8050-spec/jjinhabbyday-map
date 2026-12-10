@@ -178,3 +178,12 @@ button.link { border: 0; background: none; text-decoration: underline; color: va
 .pick button:hover { background: var(--ink); color: #fff; }
 footer { text-align: center; }
 footer small { display: block; font-size: 11px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 정보 줄: 벡터 아이콘, 굵게 없음 */
+.rowbtn .ic { display: flex; align-items: center; justify-content: center; color: #3a2e24; }
+.ico { width: 20px; height: 20px; display: block; }
+.rowbtn .tx b { font-weight: 400; }
+.rowbtn.static { cursor: default; }
+#locBtn { position: absolute; right: 10px; top: 96px; z-index: 5; width: 36px; height: 36px; border-radius: 8px; border: 1px solid #c9c9c9; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: pointer; padding: 6px; color: #444; }
+#locBtn:hover { color: var(--pop); }
+.pick button { width: 100%; flex: 1 1 100%; }

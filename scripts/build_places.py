@@ -97,12 +97,62 @@ def revisit_of(body: str):
     return None
 
 
-def summarize(post) -> str:
+INFO_LINE = re.compile(r"^(?:[\W_]*)(영업 ?시간|화장실|위치 ?정보|주차|재방문|휴무|휴일|브레이크|라스트|웨이팅|주소|전화|메뉴 ?가격)")
+MENU_KEY = re.compile(r"추천|필수|강추|시그니처|인기|대표|꼭 ?(?:먹|드)|맛있는|메뉴")
+PROVINCE = r"(?:서울|경기|인천|부산|대구|대전|광주|울산|세종|강원|충북|충남|전북|전남|경북|경남|제주)"
+
+
+def check_lines(post):
     ex = [e for e in post["excerpt"] if e != post["title"] and not e.startswith(post["title"][:12])]
     checks = [re.sub(r"^[✔✅☑️•\-\s]+", "", e) for e in ex if re.match(r"^[✔✅☑]", e)]
-    pick = checks[:2] or ex[:2]
-    s = " · ".join(pick)
-    return s[:90] + ("…" if len(s) > 90 else "")
+    plain = [e for e in ex if not INFO_LINE.match(e) and len(e) >= 8]
+    return checks, plain
+
+
+def cut(s, n=90):
+    return s[:n] + ("…" if len(s) > n else "")
+
+
+def summarize(post, pick_line=None) -> str:
+    checks, plain = check_lines(post)
+    base = [c for c in checks if c != pick_line and not INFO_LINE.match(c)]
+    return cut(" · ".join((base or plain)[:2]))
+
+
+def pick_of(post):
+    """추천 메뉴·가장 큰 특징 한 줄: ✔ 요약 중 '추천/필수/시그니처…'가 든 줄, 없으면 본문의 '추천 메뉴: ○○'."""
+    checks, _ = check_lines(post)
+    for c in checks:
+        if MENU_KEY.search(c) and not INFO_LINE.match(c):
+            return c
+    m = re.search(r"(?:추천 ?메뉴|대표 ?메뉴|시그니처(?: ?메뉴)?|인기 ?메뉴)\s*[:：]\s*([^.\n!?✔]{2,40})", post.get("body", ""))
+    return m.group(1).strip() if m else None
+
+
+def hours_text(body):
+    """네이버에 영업시간이 없는 가게: 블로그 글 머리 요약에서 시간을 뽑는다."""
+    m = re.search(r"영업 ?시간 ?[:：]? ?([^\n]{3,60}?)(?= ?(?:화장실|위치|주차|재방문|휴무|$))", body[:600])
+    if m and re.search(r"\d{1,2}:\d{2}", m.group(1)):
+        return m.group(1).strip()
+    m = re.search(r"재방문 ?의사 ?(?:\d+|\.+) ?% ?([^\n]{4,70}?) ?(?=" + PROVINCE + r" )", body[:700])
+    if m and re.search(r"\d{1,2}:\d{2}", m.group(1)):
+        return m.group(1).strip()
+    return None
+
+
+POS = re.compile(r"재방문|또 (?:가|오|방문|먹)|다시 (?:가|오|방문|먹)|단골|강추|인생|최고|맛있|맛집|추천|만족|좋았|훌륭|감동|반했")
+NEG = re.compile(r"아쉬|별로|실망|비추|굳이|그저 그|평범|불친절|비싸|후회")
+
+
+def revisit_pct(post):
+    """글 머리에 '재방문 의사'를 적어 둔 곳은 그 값을 쓰고, 없는 곳은 글의 분위기로 추정한다."""
+    r = revisit_of(post.get("body", ""))
+    if r:
+        return r.get("pct") if "pct" in r else (100 if r["yes"] else 0), False
+    b = post.get("body", "")
+    pos, neg = len(POS.findall(b)), len(NEG.findall(b))
+    v = 70 + 3 * min(pos, 10) - 10 * min(neg, 3)
+    return max(40, min(100, int(round(v / 5.0)) * 5)), True
 
 
 def load_info():
@@ -153,9 +203,10 @@ def main():
             "area": "서울" if group == "서울" else "서울 외", "group": group, "title": p["title"], "url": p["url"],
             "date": f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}" if m else "",
             "thumb": re.sub(r"type=w\d+\w*", "type=w2", p["thumb"]),  # blogthumb 은 w2 만 지원
-             "summary": summarize(p),
+             "summary": summarize(p, pick_of(p)), "pick": cut(pick_of(p) or "", 60) or None,
+            "hoursText": None if (INFO.get(str(pid)) or {}).get("hours") else hours_text(p.get("body", "")),
             "hours": (INFO.get(str(pid)) or {}).get("hours", []), "subway": (INFO.get(str(pid)) or {}).get("subway", []),
-            "honest": "내돈내산" in text, "revisit": revisit_of(p.get("body", "")), "category": cat,
+            "honest": "내돈내산" in text, "revisit": {"pct": revisit_pct(p)[0], "est": revisit_pct(p)[1]}, "category": cat,
         }
     for pid, p in best.items():
         p["reviews"] = reviews[pid]
