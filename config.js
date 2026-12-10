@@ -8,7 +8,7 @@
 // 카카오맵을 쓰려면 → developers.kakao.com > 내 애플리케이션 > 앱 만들기 >
 //   앱 키의 "JavaScript 키" 복사 + 플랫폼(Web)에 사이트 도메인 등록 + (제품 설정) 카카오맵 "사용 설정 ON"
 window.MAP_CONFIG = {
-  KAKAO_JS_KEY: "",
+  KAKAO_JS_KEY: "ccdb4e520864425248f4422b9fb6ca9b",
   NAVER_MAP_CLIENT_ID: "",
   BLOG_URL: "https://blog.naver.com/jjinhabbyday",
   BLOG_NAME: "찐해삐데이",
