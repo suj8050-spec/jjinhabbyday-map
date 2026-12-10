@@ -26,7 +26,7 @@
       <path d="M19 43C19 43 3 28 3 17a16 16 0 0 1 32 0c0 11-16 26-16 26z" fill="${k.color}" stroke="#fff" stroke-width="2.5"/>
       <g transform="translate(19 17) scale(1.15) translate(${-k.c[0]} ${-k.c[1]})">${k.glyph("#fff", k.color)}</g></svg>`;
   };
-  const pinHtml = (p) => `<div class="pin" data-id="${esc(p.id)}">${pinSvg(p.kind, 40)}</div>`;
+  const pinHtml = (p) => `<div class="pin" data-id="${esc(p.id)}">${pinSvg(p.kind, 28)}</div>`;
   const labelHtml = (p) => `<div class="pin-label">${esc(p.name)}</div>`;
   const svgUri = (kind, w) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(pinSvg(kind, w));
 
@@ -53,7 +53,7 @@
         border: "3px solid #fff", textAlign: "center", fontWeight: "800", lineHeight: "32px" }],
     });
     const icon = (p, big) => {
-      const w = big ? 56 : 40, h = Math.round((w * 44) / 38);
+      const w = big ? 40 : 28, h = Math.round((w * 44) / 38);
       return new km.MarkerImage(svgUri(p.kind, w), new km.Size(w, h), { offset: new km.Point(w / 2, h - 1) });
     };
     let markers = new Map(), byId = new Map(), me = null, active = null, label = null;
@@ -133,7 +133,7 @@
       setPlaces(places, onSelect) {
         cluster.clearLayers(); markers = new Map(); byId = new Map(); activeM = null;
         places.forEach((p) => {
-          const m = L.marker([p.lat, p.lng], { icon: L.divIcon({ html: pinHtml(p), className: "", iconSize: [40, 46], iconAnchor: [20, 45] }) })
+          const m = L.marker([p.lat, p.lng], { icon: L.divIcon({ html: pinHtml(p), className: "", iconSize: [28, 32], iconAnchor: [14, 31] }) })
             .on("click", () => onSelect(p));
           markers.set(p.id, m); byId.set(p.id, p); cluster.addLayer(m);
         });
@@ -183,7 +183,7 @@
       setPlaces(places, onSelect) {
         markers.forEach((m) => m.setMap(null)); markers = new Map(); byId = new Map();
         places.forEach((p) => {
-          const m = new nv.Marker({ position: new nv.LatLng(p.lat, p.lng), map, icon: { content: pinHtml(p), anchor: new nv.Point(20, 45) } });
+          const m = new nv.Marker({ position: new nv.LatLng(p.lat, p.lng), map, icon: { content: pinHtml(p), anchor: new nv.Point(14, 31) } });
           nv.Event.addListener(m, "click", () => onSelect(p));
           markers.set(p.id, m); byId.set(p.id, p);
         });

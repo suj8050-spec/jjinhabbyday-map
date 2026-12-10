@@ -71,10 +71,10 @@ button.link { border: 0; background: none; text-decoration: underline; color: va
 #panel footer small { color: var(--mute); font-size: 11px; }
 
 /* 핀: 단순 SVG 물방울 + 흰색 아이콘 */
-.pin { width: 40px; height: 46px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); transition: transform .15s; transform-origin: 50% 100%; cursor: pointer; }
+.pin { width: 28px; height: 32px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); transition: transform .15s; transform-origin: 50% 100%; cursor: pointer; }
 .pin svg { display: block; }
 .pin:hover { transform: scale(1.12); }
-.pin.active { transform: scale(1.4); z-index: 999; }
+.pin.active { transform: scale(1.35); z-index: 999; }
 /* 선택한 가게 이름: 네이버 지도처럼 핀 아래에 크게, 흰 테두리 글씨 */
 .pin-label { margin-top: 4px; font: 800 16px/1.2 var(--font); color: #2b2118; white-space: nowrap; text-align: center; pointer-events: none;
   text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff; }
