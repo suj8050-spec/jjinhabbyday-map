@@ -96,10 +96,6 @@ button.link { border: 0; background: none; text-decoration: underline; color: va
 .cta { display: flex; gap: 8px; }
 .cta a { flex: 1; text-align: center; padding: 11px; border-radius: 12px; border: 1.5px solid var(--line); font-weight: 700; font-size: 14px; text-decoration: none; }
 .cta a.primary { flex: 1.6; }
-.cta button.share { flex: .8; border: 1.5px solid var(--line); background: #fff; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; padding: 11px 6px; }
-.cta button.share:hover { border-color: var(--pop); color: var(--pop); }
-#toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: rgba(43,33,24,.92); color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 14px; font-weight: 700; z-index: 5000; opacity: 0; transition: opacity .2s; pointer-events: none; }
-#toast.show { opacity: 1; }
 #card .x { position: absolute; top: 8px; right: 8px; z-index: 2; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(0,0,0,.5); color: #fff; font-size: 18px; cursor: pointer; }
 .cm { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
 .cm h3 { margin: 0 0 8px; font-size: 14px; }
@@ -136,3 +132,41 @@ button.link { border: 0; background: none; text-decoration: underline; color: va
   .brand { padding-top: 22px; position: relative; }
   .brand::before { content: ""; position: absolute; top: 8px; left: 50%; width: 40px; height: 4px; margin-left: -20px; background: var(--line); border-radius: 4px; }
 }
+
+/* 카드 정보 줄: 위치(지하철·거리) / 영업시간. 누르면 아래로 펼쳐짐 */
+.revisit { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0 4px; font-size: 13px; font-weight: 800; color: var(--pop); background: #fff1e8; border-radius: 99px; padding: 3px 10px; }
+.revisit.no { color: var(--mute); background: #f1ece4; }
+.info { margin: 10px 0 14px; border-top: 1px solid var(--line); }
+.info .irow { border-bottom: 1px solid var(--line); }
+.rowbtn { display: flex; align-items: center; gap: 8px; width: 100%; background: none; border: 0; padding: 11px 2px; font: inherit; font-size: 14px; text-align: left; cursor: pointer; color: var(--ink); }
+.rowbtn .ic { flex: 0 0 22px; text-align: center; }
+.rowbtn .tx { flex: 1; min-width: 0; }
+.rowbtn .tx b { font-weight: 800; }
+.rowbtn small { color: var(--mute); }
+.rowbtn .chev { color: var(--mute); font-size: 22px; line-height: 1; margin-top: -8px; transition: transform .15s; }
+.irow.open .chev { transform: rotate(180deg); }
+.irow .more { display: none; padding: 0 2px 11px 32px; font-size: 13.5px; color: #5b4a3c; line-height: 1.55; }
+.irow.open .more { display: block; }
+.more table { border-collapse: collapse; width: 100%; }
+.more th { width: 28px; text-align: left; font-weight: 800; padding: 1px 0; line-height: 1.4; }
+.more td { padding: 1px 0; line-height: 1.4; }
+.more tr.today { color: var(--pop); font-weight: 800; }
+.lns { display: inline-flex; gap: 3px; margin-right: 6px; vertical-align: middle; }
+.ln { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; border-radius: 10px; color: #fff; font-style: normal; font-size: 11px; font-weight: 800; padding: 0 3px; }
+.ln.pill { padding: 0 7px; }
+.cta a, .cta button.share { flex: 1; }
+.cta button.share { border: 1.5px solid var(--line); background: #fff; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; padding: 11px 6px; color: var(--ink); }
+.cta button.share:hover { border-color: var(--pop); color: var(--pop); }
+/* 공유 창 (네이버 지도 공유처럼) */
+#shareModal { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 6000; display: flex; align-items: center; justify-content: center; }
+#shareModal .sheet { position: relative; background: #fff; width: min(92vw, 380px); border-radius: 20px; padding: 22px 20px 20px; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+#shareModal h3 { margin: 0 0 18px; text-align: center; font-size: 18px; }
+#shareModal .sx { position: absolute; top: 10px; right: 14px; border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; color: #666; }
+#shareModal .apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 6px; }
+#shareModal .app { border: 0; background: none; cursor: pointer; font: inherit; font-size: 12.5px; color: #555; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+#shareModal .ico { width: 52px; height: 52px; border-radius: 15px; border: 1px solid #e3e3e3; display: block; overflow: hidden; }
+#shareModal .ico svg { width: 100%; height: 100%; display: block; }
+#shareModal .urlbox { display: flex; margin-top: 20px; border: 1.5px solid #ddd; border-radius: 12px; overflow: hidden; }
+#shareModal .urlbox input { flex: 1; min-width: 0; border: 0; padding: 12px; font: inherit; font-size: 13px; font-weight: 700; color: #2b66c9; background: #fff; text-align: center; }
+#shareModal .cp { border: 0; border-left: 1.5px solid #ddd; background: #f3f3f3; padding: 0 16px; font: inherit; font-size: 14px; cursor: pointer; }
+@media (max-width: 820px) { #shareModal { align-items: flex-end; } #shareModal .sheet { width: 100%; border-radius: 20px 20px 0 0; } }

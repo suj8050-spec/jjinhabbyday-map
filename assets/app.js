@@ -105,12 +105,43 @@
         <img loading="lazy" src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
         <div>
           <strong>${esc(p.name)}</strong>
-          <span class="sub">${KIND_LABEL[p.kind] || ""}${p.cuisine ? " " + esc(p.cuisine) : ""} · ${esc(p.region)}${p._d != null && state.me ? " · " + fmtD(p._d) : ""}</span>
-          <span class="tags">${p.tags.slice(0, 3).map((t) => "#" + esc(t)).join(" ")}</span>
+          <span class="sub">${subLabel(p)} · ${esc(p.region)}${p._d != null && state.me ? " · " + fmtD(p._d) : ""}</span>
         </div>
       </li>`).join("") || `<li class="empty">조건에 맞는 곳이 아직 없어요 🥲<br>필터를 풀어보세요</li>`;
     ol.querySelectorAll(".item").forEach((li) => (li.onclick = () => select(ALL.find((p) => p.id === li.dataset.id), true)));
   }
+  // 카드·목록의 종류 표기: 맛집은 음식 종류만(양식), 카페·빵집은 그대로
+  const subLabel = (p) => (p.kind === "food" ? esc(p.cuisine && p.cuisine !== "기타" ? p.cuisine : "맛집") : p.kind === "cafe" ? "카페" : "빵집");
+  const DAYS = "일월화수목금토";
+  const lineBadge = (l) => {
+    const n = String(l.n || "");
+    const short = /^\d+호선$/.test(n) ? n.replace("호선", "") : n.replace(/선$/, "").slice(0, 4);
+    return `<i class="ln${/^\d+호선$/.test(n) ? "" : " pill"}" style="background:${esc(l.c || "#888")}">${esc(short)}</i>`;
+  };
+  const hhmm = (h) => `${h.start} ~ ${h.end}${h.brk ? ` <small>(쉬는 시간 ${esc(h.brk)})</small>` : ""}`;
+  function infoRows(p) {
+    const st = (p.subway || [])[0];
+    const loc = st
+      ? `<span class="lns">${st.lines.map(lineBadge).join("")}</span><b>${esc(st.station)}</b>에서 ${st.m}m`
+      : `<b>${esc(p.region)}</b>`;
+    let rows = `<div class="irow"><button type="button" class="rowbtn"><span class="ic">📍</span><span class="tx">${loc}</span><span class="chev">⌄</span></button>
+      <div class="more">${esc(p.address)}</div></div>`;
+    const hs = p.hours || [];
+    if (hs.length) {
+      const today = DAYS[new Date().getDay()];
+      const t = hs.find((h) => h.day === today) || hs[0];
+      const head = t.off ? `오늘 (${t.day}) <b>${esc(t.off)}</b>` : `오늘 (${t.day}) <b>${hhmm(t)}</b>`;
+      rows += `<div class="irow"><button type="button" class="rowbtn"><span class="ic">🕒</span><span class="tx">${head}</span><span class="chev">⌄</span></button>
+        <div class="more"><table>${hs.map((h) => `<tr class="${h.day === today ? "today" : ""}"><th>${h.day}</th><td>${h.off ? esc(h.off) : hhmm(h)}</td></tr>`).join("")}</table></div></div>`;
+    }
+    return rows;
+  }
+  const revisitHtml = (r) => {
+    if (!r) return "";
+    const txt = r.pct != null ? `재방문 의사 ${r.pct}%` : r.yes ? "재방문 의사 있음" : "재방문 의사 없음";
+    return `<div class="revisit${r.yes === false ? " no" : ""}"><span>🐷</span> ${txt}</div>`;
+  };
+  const naverMapUrl = (p) => `https://map.naver.com/p/search/${encodeURIComponent(p.name)}/place/${p.placeId}`;
   function showCard(p) {
     const c = $("#card");
     c.hidden = false;
@@ -118,39 +149,83 @@
       <button class="x" aria-label="닫기">×</button>
       <img src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">
       <div class="body">
-        <div class="sub">${KIND_LABEL[p.kind] || ""}${p.cuisine ? " " + esc(p.cuisine) : ""} · ${esc(p.region)} ${p.honest ? '<span class="stamp">내돈내산</span>' : ""}</div>
+        <div class="sub">${subLabel(p)} · ${esc(p.region)} ${p.honest ? '<span class="stamp">내돈내산</span>' : ""}</div>
         <h2>${esc(p.name)}</h2>
-        <p class="tags">${p.tags.map((t) => "#" + esc(t)).join(" ")}</p>
+        ${revisitHtml(p.revisit)}
         <p class="sum">${esc(p.summary)}</p>
-        <p class="addr">${esc(p.address)}</p>
+        <div class="info">${infoRows(p)}</div>
         <div class="cta">
           <a class="primary" href="${blogLink(p.url)}" target="_blank" rel="noopener">후기 보러가기 →</a>
-          <a href="https://map.naver.com/p/entry/place/${esc(p.placeId)}" target="_blank" rel="noopener">네이버지도</a>
-          <button type="button" class="share">🔗 공유</button>
+          <a href="${naverMapUrl(p)}" target="_blank" rel="noopener">네이버지도</a>
+          <button type="button" class="share">공유</button>
         </div>
         <section class="cm"></section>
       </div>`;
-    c.querySelector(".share").onclick = () => share(p);
+    c.querySelectorAll(".rowbtn").forEach((b) => (b.onclick = () => b.parentElement.classList.toggle("open")));
+    c.querySelector(".share").onclick = () => openShare(p);
     Comments.mount(c.querySelector(".cm"), p);
     c.querySelector(".x").onclick = () => { c.hidden = true; state.activeId = null; adapter.setActive(null); refresh(false); };
   }
 
-  // 공유: 네이버 지도 장소 주소. 폰은 공유 시트, 컴퓨터는 주소 복사
-  function toast(msg) {
-    let t = $("#toast");
-    if (!t) { t = document.createElement("div"); t.id = "toast"; document.body.appendChild(t); }
-    t.textContent = msg; t.classList.add("show");
-    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 1800);
+  // ───────── 공유: 네이버 지도의 공유 창처럼 칩 + 주소 복사. 공유되는 주소는 이 가게의 블로그 후기 ─────────
+  const ICON = {
+    blog: ["블로그", "#fff", '<svg viewBox="0 0 40 40"><text x="20" y="27" text-anchor="middle" font-size="22" font-weight="900" fill="#03c75a" font-family="Arial">b|</text></svg>'],
+    band: ["밴드", "#6cdc6b", '<svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="9" fill="none" stroke="#111" stroke-width="3.5"/><path d="M13 9v10" stroke="#111" stroke-width="3.5"/></svg>'],
+    line: ["LINE", "#06c755", '<svg viewBox="0 0 40 40"><text x="20" y="25" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="Arial">LINE</text></svg>'],
+    x: ["X", "#000", '<svg viewBox="0 0 40 40"><path d="M11 10l18 20M29 10L11 30" stroke="#fff" stroke-width="3.2"/></svg>'],
+    facebook: ["페이스북", "#1877f2", '<svg viewBox="0 0 40 40"><text x="22" y="34" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" font-family="Arial">f</text></svg>'],
+    kakao: ["카카오톡", "#fee500", '<svg viewBox="0 0 40 40"><ellipse cx="20" cy="19" rx="11" ry="9" fill="#3c1e1e"/><path d="M14 27l3-4 5 1z" fill="#3c1e1e"/></svg>'],
+  };
+  function loadKakao() {
+    if (window.Kakao) return Promise.resolve(window.Kakao);
+    return new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = "https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js";
+      s.onload = () => res(window.Kakao); s.onerror = rej; document.head.appendChild(s);
+    });
   }
-  async function share(p) {
-    const url = `https://map.naver.com/p/entry/place/${p.placeId}`;
-    if (navigator.share) {
-      try { await navigator.share({ title: p.name, text: `${p.name} (${p.region})`, url }); return; }
-      catch (e) { if (e.name === "AbortError") return; }
-    }
-    try { await navigator.clipboard.writeText(url); }
-    catch { const t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
-    toast("네이버 지도 주소를 복사했어요 🔗");
+  async function copyText(t) {
+    try { await navigator.clipboard.writeText(t); }
+    catch { const e = document.createElement("textarea"); e.value = t; document.body.appendChild(e); e.select(); document.execCommand("copy"); e.remove(); }
+  }
+  function openShare(p) {
+    const url = blogLink(p.url), title = `${p.name} · 돼동여지도`;
+    const u = encodeURIComponent(url), tt = encodeURIComponent(title);
+    const go = (href) => window.open(href, "_blank", "noopener,width=620,height=720");
+    const act = {
+      blog: () => go(`https://blog.naver.com/openapi/share?url=${u}&title=${tt}`),
+      band: () => go(`https://band.us/plugin/share?body=${encodeURIComponent(title + "\n" + url)}&route=${u}`),
+      line: () => go(`https://social-plugins.line.me/lineit/share?url=${u}`),
+      x: () => go(`https://twitter.com/intent/tweet?text=${tt}&url=${u}`),
+      facebook: () => go(`https://www.facebook.com/sharer/sharer.php?u=${u}`),
+      kakao: async () => {
+        try {
+          const K = await loadKakao();
+          if (!K.isInitialized()) K.init(CFG.KAKAO_JS_KEY);
+          K.Share.sendDefault({ objectType: "feed", content: { title: p.name, description: p.summary || `${p.region} 맛집·카페`, imageUrl: p.thumb, link: { mobileWebUrl: url, webUrl: url } },
+            buttons: [{ title: "후기 보러가기", link: { mobileWebUrl: url, webUrl: url } }] });
+        } catch (e) { if (navigator.share) navigator.share({ title, url }).catch(() => {}); else copyText(url); }
+      },
+    };
+    document.getElementById("shareModal")?.remove();
+    const m = document.createElement("div");
+    m.id = "shareModal";
+    m.innerHTML = `<div class="sheet" role="dialog" aria-label="공유하기">
+      <button type="button" class="sx" aria-label="닫기">×</button>
+      <h3>공유하기</h3>
+      <div class="apps">${Object.entries(ICON).map(([k, [n, bg, svg]]) => `<button type="button" class="app" data-k="${k}"><span class="ico" style="background:${bg}">${svg}</span>${n}</button>`).join("")}</div>
+      <div class="urlbox"><input readonly value="${esc(url)}"><button type="button" class="cp">복사</button></div></div>`;
+    document.body.appendChild(m);
+    const close = () => m.remove();
+    m.onclick = (e) => { if (e.target === m) close(); };
+    m.querySelector(".sx").onclick = close;
+    m.querySelectorAll(".app").forEach((b) => (b.onclick = () => act[b.dataset.k]()));
+    const inp = m.querySelector("input");
+    inp.onfocus = () => inp.select();
+    m.querySelector(".cp").onclick = async (e) => {
+      await copyText(url); inp.select();
+      e.target.textContent = "✓"; setTimeout(() => (e.target.textContent = "복사"), 1200);
+    };
   }
 
   // ───────── 동작 ─────────

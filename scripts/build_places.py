@@ -86,6 +86,17 @@ def region_of(addr: str) -> str:
     return t[1] if len(t) > 1 else t[0]  # 경기도 의정부시 → 의정부시
 
 
+def revisit_of(body: str):
+    """글머리 요약의 '재방문 의사' 표시를 읽는다: 100% 같은 숫자, 또는 ⭕/🙆(있음)·❌/🙅(없음)."""
+    m = re.search(r"재방문 ?의사 ?:? ?(\d{1,5}) ?%", body)
+    if m:
+        return {"pct": int(m.group(1))}
+    m = re.search(r"재방문 ?의사 ?:? ?(⭕|🙆|❌|🙅)", body)
+    if m:
+        return {"yes": m.group(1) in ("⭕", "🙆")}
+    return None
+
+
 def summarize(post) -> str:
     ex = [e for e in post["excerpt"] if e != post["title"] and not e.startswith(post["title"][:12])]
     checks = [re.sub(r"^[✔✅☑️•\-\s]+", "", e) for e in ex if re.match(r"^[✔✅☑]", e)]
@@ -94,7 +105,13 @@ def summarize(post) -> str:
     return s[:90] + ("…" if len(s) > 90 else "")
 
 
+def load_info():
+    f = Path(__file__).resolve().parent.parent / "data" / "place_info.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
 def main():
+    INFO = load_info()
     posts = json.loads(RAW.read_text())
     ovr = json.loads(OVR.read_text()) if OVR.exists() else {}
     best, reviews = {}, {}
@@ -137,7 +154,8 @@ def main():
             "date": f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}" if m else "",
             "thumb": re.sub(r"type=w\d+\w*", "type=w2", p["thumb"]),  # blogthumb 은 w2 만 지원
              "summary": summarize(p),
-            "honest": "내돈내산" in text, "category": cat,
+            "hours": (INFO.get(str(pid)) or {}).get("hours", []), "subway": (INFO.get(str(pid)) or {}).get("subway", []),
+            "honest": "내돈내산" in text, "revisit": revisit_of(p.get("body", "")), "category": cat,
         }
     for pid, p in best.items():
         p["reviews"] = reviews[pid]
