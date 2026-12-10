@@ -212,3 +212,5 @@ mark { background: linear-gradient(transparent 55%, #ffd84d 55%); color: inherit
 .item .sub { color: var(--accent); font-weight: 700; }
 .item .kw { color: #4a3f36; }
 #card .sub { color: var(--accent); font-weight: 700; }
+
+.chip.zero { opacity: .38; }

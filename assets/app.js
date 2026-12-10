@@ -30,13 +30,15 @@
     const dx = (b.lng - a.lng) * r * Math.cos(((a.lat + b.lat) / 2) * r), dy = (b.lat - a.lat) * r;
     return Math.hypot(dx, dy) * R;
   };
-  const matches = (p) => {
-    if (state.kind.length && !state.kind.includes(p.kind)) return false;
-    if (state.cuisine.length && p.kind === "food" && !state.cuisine.includes(p.cuisine)) return false;
-    if (state.tag.length && !p.tags.some((t) => state.tag.includes(t))) return false;
-    if (state.area.length && !state.area.includes(p.area)) return false;
-    if (p.area === "서울" && state.region.length && !state.region.includes(p.region)) return false;
-    if (p.area === "서울 외" && state.group.length && !state.group.includes(p.group)) return false;
+  // skip: 숫자를 셀 때 '그 칩이 속한 줄'의 선택은 빼고 계산한다 (그 칩을 눌렀을 때 나올 곳 수)
+  const matches = (p, skip = []) => {
+    const on = (k) => !skip.includes(k);
+    if (on("kind") && state.kind.length && !state.kind.includes(p.kind)) return false;
+    if (on("cuisine") && state.cuisine.length && p.kind === "food" && !state.cuisine.includes(p.cuisine)) return false;
+    if (on("tag") && state.tag.length && !p.tags.some((t) => state.tag.includes(t))) return false;
+    if (on("area") && state.area.length && !state.area.includes(p.area)) return false;
+    if (on("region") && p.area === "서울" && state.region.length && !state.region.includes(p.region)) return false;
+    if (on("group") && p.area === "서울 외" && state.group.length && !state.group.includes(p.group)) return false;
     if (state.q) {
       const hay = (p.name + " " + p.address + " " + p.title + " " + p.tags.join(" ") + " " + p.region).toLowerCase();
       if (!state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
@@ -44,7 +46,7 @@
     return true;
   };
   const filtered = () => {
-    const l = ALL.filter(matches);
+    const l = ALL.filter((p) => matches(p));
     if (state.me) l.forEach((p) => (p._d = distance(state.me, p)));
     return state.me ? l.sort((a, b) => a._d - b._d) : l.sort((a, b) => b.date.localeCompare(a.date));
   };
@@ -71,46 +73,51 @@
         return b;
       }));
 
+    // 숫자 = 이 칩을 눌렀을 때 실제로 나오는 곳 수. 0이면 흐리게
+    const cnt = (skip, pred) => ALL.filter((p) => matches(p, skip) && pred(p)).length;
+    const dim = (b, n, on) => { if (!n && !on) b.classList.add("zero"); return b; };
+
     // 맛집이 켜져 있으면 음식 종류 한 줄
-    const inKind = ALL.filter((p) => !state.kind.length || state.kind.includes(p.kind));
     const cEl = $("#cuisineChips");
     const showC = state.kind.includes("food");
     cEl.hidden = !showC;
     if (showC) {
-      const cc = counts("cuisine", inKind.filter((p) => p.kind === "food"));
+      const isF = (p) => p.kind === "food";
       cEl.replaceChildren(
-        chip(`전체 ${cc.total ?? Object.values(cc).reduce((s, n) => s + n, 0)}`, !state.cuisine.length, () => set({ cuisine: [] })),
-        ...CUISINES.filter(([c]) => cc[c]).map(([c, e]) => chip(`${e} ${c} ${cc[c]}`, has("cuisine", c), () => tog("cuisine", c))));
+        chip(`전체 ${cnt(["cuisine"], isF)}`, !state.cuisine.length, () => set({ cuisine: [] })),
+        ...CUISINES.map(([c, e]) => { const n = cnt(["cuisine"], (p) => isF(p) && p.cuisine === c);
+          return dim(chip(`${e} ${c} ${n}`, has("cuisine", c), () => tog("cuisine", c)), n, has("cuisine", c)); }));
     }
     // 상황·목적 태그: 켜진 종류에 맞는 것만
-    const base = inKind.filter((p) => p.kind !== "food" || !state.cuisine.length || state.cuisine.includes(p.cuisine));
-    const tc = counts("tags", base);
     const tagList = [...new Set(state.kind.flatMap((k) => TAGS_BY_KIND[k] || []))];
-    const tagChips = tagList.filter((t) => tc[t] || has("tag", t))
-      .map((t) => chip(`${TAG_LABEL[t] || "#" + t} ${tc[t] || 0}`, has("tag", t), () => tog("tag", t)));
+    const tagChips = tagList.map((t) => { const n = cnt(["tag"], (p) => p.tags.includes(t));
+      return dim(chip(`${TAG_LABEL[t] || "#" + t} ${n}`, has("tag", t), () => tog("tag", t)), n, has("tag", t)); });
     const tEl = $("#tagChips");
     tEl.hidden = !tagChips.length;
     tEl.dataset.label = state.kind.includes("food") && state.kind.includes("cafe") ? "상황·목적" : state.kind.includes("food") ? "상황" : "목적";
     cEl.dataset.label = "음식 종류";
     tEl.replaceChildren(...tagChips);
 
-    // 지역: 서울 / 서울 외 (여러 개 가능) → 서울이면 구, 서울 외면 시·도 묶음
-    const ac = counts("area");
-    const areaAll = chip(`전체 ${ALL.length}`, !state.area.length, () => set({ area: [], region: [], group: [] }));
+    // 지역: 서울 / 서울 외 (하나만) → 서울이면 구, 서울 외면 시·도 묶음
+    const A = ["area", "region", "group"];
+    const areaAll = chip(`전체 ${cnt(A, () => true)}`, !state.area.length, () => set({ area: [], region: [], group: [] }));
     areaAll.classList.add("all");
     $("#areaChips").replaceChildren(areaAll,
-      ...["서울", "서울 외"].filter((v) => ac[v]).map((v) => chip(`${v} ${ac[v]}`, has("area", v), () => {
-        const on = has("area", v); // 서울 / 서울 외 는 하나만
-        set({ area: on ? [] : [v], region: [], group: [] });
-      })));
+      ...["서울", "서울 외"].map((v) => { const n = cnt(A, (p) => p.area === v);
+        return dim(chip(`${v} ${n}`, has("area", v), () => {
+          const on = has("area", v); // 서울 / 서울 외 는 하나만
+          set({ area: on ? [] : [v], region: [], group: [] });
+        }), n, has("area", v)); }));
     const rEl = $("#regionChips"), kids = [];
     if (has("area", "서울")) {
-      const rc = Object.entries(counts("region", ALL.filter((p) => p.area === "서울"))).sort((x, y) => y[1] - x[1]);
-      kids.push(...rc.map(([r, n]) => chip(`${r} ${n}`, has("region", r), () => tog("region", r))));
+      const order = Object.entries(counts("region", ALL.filter((p) => p.area === "서울"))).sort((x, y) => y[1] - x[1]);
+      kids.push(...order.map(([r]) => { const n = cnt(["region"], (p) => p.area === "서울" && p.region === r);
+        return dim(chip(`${r} ${n}`, has("region", r), () => tog("region", r)), n, has("region", r)); }));
     }
     if (has("area", "서울 외")) {
-      const gc = Object.entries(counts("group", ALL.filter((p) => p.area === "서울 외"))).sort((x, y) => y[1] - x[1]);
-      kids.push(...gc.map(([g, n]) => chip(`${g} ${n}`, has("group", g), () => tog("group", g))));
+      const order = Object.entries(counts("group", ALL.filter((p) => p.area === "서울 외"))).sort((x, y) => y[1] - x[1]);
+      kids.push(...order.map(([g]) => { const n = cnt(["group"], (p) => p.area === "서울 외" && p.group === g);
+        return dim(chip(`${g} ${n}`, has("group", g), () => tog("group", g)), n, has("group", g)); }));
     }
     rEl.hidden = !kids.length;
     rEl.replaceChildren(...kids);
