@@ -76,11 +76,22 @@
         map.setBounds(b, 60, 60, 60, 60);
       },
       overview(lat, lng) { map.setLevel(4); map.setCenter(new km.LatLng(lat, lng)); },
+      // 동네·건물 이름 → 좌표 (우리 가게 목록에 없는 곳도 찾아가기 위해 카카오 장소검색 사용)
+      geocode(q) {
+        return new Promise((res) => {
+          try {
+            new km.services.Places().keywordSearch(q, (data, st) => {
+              if (st !== km.services.Status.OK || !data.length) return res(null);
+              res({ lat: +data[0].y, lng: +data[0].x, name: data[0].place_name });
+            }, { size: 1 });
+          } catch (e) { res(null); }
+        });
+      },
       focus(p, dx = 0, dy = 0) {
         // 샤아악 확대: 해당 가게를 기준으로 부드럽게 줌인한 뒤, 카드에 안 가리게 살짝 밀어준다
         const pos = new km.LatLng(p.lat, p.lng);
-        const already = map.getLevel() <= 1;
-        if (already) { map.panTo(pos); } else { map.setLevel(1, { anchor: pos, animate: { duration: 700 } }); }
+        const already = map.getLevel() <= 2;
+        if (already) { map.panTo(pos); } else { map.setLevel(2, { anchor: pos, animate: { duration: 700 } }); }
         setTimeout(() => { map.setCenter(pos); if (dx || dy) map.panBy(dx, dy); }, already ? 350 : 760);
       },
       setActive(id) {
@@ -147,7 +158,7 @@
       focus(p, dx = 0, dy = 0) {
         const m = markers.get(p.id);
         const go = () => {
-          map.setView([p.lat, p.lng], 18, { animate: false });
+          map.setView([p.lat, p.lng], 17, { animate: false });
           if (dx || dy) map.panBy([dx, dy], { animate: false });
         };
         if (m) cluster.zoomToShowLayer(m, go); else go();
@@ -196,7 +207,7 @@
         map.fitBounds(b, { top: 60, right: 60, bottom: 60, left: 60 });
       },
       overview(lat, lng) { map.setCenter(new nv.LatLng(lat, lng)); map.setZoom(16); },
-      focus(p, dx = 0, dy = 0) { map.setCenter(new nv.LatLng(p.lat, p.lng)); map.setZoom(19, true); if (dx || dy) map.panBy(new nv.Point(dx, dy)); },
+      focus(p, dx = 0, dy = 0) { map.setCenter(new nv.LatLng(p.lat, p.lng)); map.setZoom(17, true); if (dx || dy) map.panBy(new nv.Point(dx, dy)); },
       setActive(id) {
         toggleActiveDom(id);
         if (labelM) { labelM.setMap(null); labelM = null; }

@@ -6,9 +6,9 @@
   const KIND_LABEL = { cafe: "카페", food: "음식점", bakery: "빵집" };
 
   // 칩은 여러 개 고를 수 있다(같은 줄 안에서는 '또는', 줄끼리는 '그리고'). 홈 = 마포구(가장 많은 곳)
-  const home = () => ({ kind: [], cuisine: [], tag: [], area: ["서울"], region: ["마포구"], group: [], q: "" });
+  const home = () => ({ kind: [], cuisine: [], tag: [], area: ["서울"], region: ["마포구"], group: [], q: "", qp: null, saved: null });
   const state = { ...home(), me: null, activeId: null };
-  const none = () => ({ kind: [], cuisine: [], tag: [], area: [], region: [], group: [], q: "" });
+  const none = () => ({ kind: [], cuisine: [], tag: [], area: [], region: [], group: [], q: "", qp: null, saved: null });
   const has = (k, v) => state[k].includes(v);
   const tog = (k, v) => set({ [k]: has(k, v) ? state[k].filter((x) => x !== v) : [...state[k], v] });
   // 종류별로 보여줄 보조 필터. 처음엔 항상 '전체'
@@ -51,19 +51,20 @@
     if (on("kind") && state.kind.length && !state.kind.includes(p.kind)) return false;
     if (on("cuisine") && state.cuisine.length && p.kind === "food" && !state.cuisine.includes(p.cuisine)) return false;
     if (on("tag") && state.tag.length && !state.tag.some((t) => tagHit(p, t))) return false;
-    if (on("area") && state.area.length && !state.area.includes(p.area)) return false;
-    if (on("region") && p.area === "서울" && state.region.length && !state.region.includes(p.region)) return false;
-    if (on("group") && p.area === "서울 외" && state.group.length && !state.group.includes(p.group)) return false;
-    if (state.q) {
-      const hay = (p.name + " " + p.address + " " + p.title + " " + p.tags.join(" ") + " " + p.region).toLowerCase();
-      if (!state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
+    const geoQ = state.qp && state.qp.geo; // 검색어에 동네가 있으면 지역 칩보다 검색어가 우선
+    if (!geoQ) {
+      if (on("area") && state.area.length && !state.area.includes(p.area)) return false;
+      if (on("region") && p.area === "서울" && state.region.length && !state.region.includes(p.region)) return false;
+      if (on("group") && p.area === "서울 외" && state.group.length && !state.group.includes(p.group)) return false;
     }
+    if (state.qp && !Search.test(state.qp, p)) return false;
     return true;
   };
   const filtered = () => {
     const l = ALL.filter((p) => matches(p));
-    if (state.me) l.forEach((p) => (p._d = distance(state.me, p)));
-    return state.me ? l.sort((a, b) => a._d - b._d) : l.sort((a, b) => b.date.localeCompare(a.date));
+    const g = state.qp && state.qp.geo, c = state.me || (g && g.lat != null ? g : null);
+    if (c) { l.forEach((p) => (p._d = distance(c, p))); return l.sort((a, b) => a._d - b._d); }
+    return l.sort((a, b) => b.date.localeCompare(a.date));
   };
 
   // ───────── 칩 ─────────
@@ -312,18 +313,24 @@
   }
   const isHome = () => !state.q && !state.kind.length && !state.cuisine.length && !state.tag.length && !state.group.length &&
     state.area.length === 1 && state.area[0] === "서울" && state.region.length === 1 && state.region[0] === "마포구";
-  function refresh(fit = true) {
+  function refresh(fit = true, anchorMe = false) {
     const list = filtered();
     $("#countShown").textContent = `${list.length}곳 보는 중`;
-    const where0 = [...state.region, ...state.group].join("·") || state.area.join("·");
+    const where0 = state.qp ? state.qp.label : [...state.region, ...state.group].join("·") || state.area.join("·");
     $("#tagline").innerHTML = `직접 다녀온 ${where0 ? `<mark>${esc(where0)}</mark> ` : ""}<b>${list.length}</b>곳만 콕콕!`;
-    const where = [...state.region, ...state.group].join("·") || state.area.join("·");
+    const where = state.qp && state.qp.geo ? state.qp.geo.label : [...state.region, ...state.group].join("·") || state.area.join("·");
     $("#pickT").innerHTML = where ? `결정장애 온 날, <mark>${esc(where)}</mark>에서 대신 골라드려요` : "결정장애 온 날, 대신 골라드려요";
     renderChips(); renderList(list);
     adapter.setPlaces(list, (p) => select(p, false));
     if (state.activeId) adapter.setActive(state.activeId);
-    if (fit && list.length) {
-      if (isHome() && adapter.overview) {
+    if (anchorMe && state.me) {
+      // 내 위치에서 카페·음식점 칩을 누른 경우: 동네로 옮겨가지 않고 내 위치를 중심으로 그대로 둔다
+      adapter.showMe(state.me.lat, state.me.lng);
+    } else if (fit && list.length) {
+      const g = state.qp && state.qp.geo;
+      if (g && g.lat != null && list.length < 4) adapter.overview(g.lat, g.lng);
+      else if (list.length === 1) adapter.overview(list[0].lat, list[0].lng);
+      else if (isHome() && adapter.overview) {
         // 홈: 마포구에서 가게가 가장 몰려 있는 곳을 중심으로, 핀이 한눈에 보이는 크기로
         let best = list[0], bn = -1;
         list.forEach((p) => { const n = list.filter((q) => distance(p, q) < 600).length; if (n > bn) { bn = n; best = p; } });
@@ -331,7 +338,16 @@
       } else adapter.fit(list);
     }
   }
-  function set(patch) { Object.assign(state, patch); refresh(); }
+  function set(patch, o = {}) {
+    const geoKeys = ["area", "region", "group", "q"], geoChange = geoKeys.some((k) => k in patch);
+    // 지역 칩을 직접 누르면 검색어는 내려놓는다
+    if (!("q" in patch) && ["area", "region", "group"].some((k) => k in patch) && state.q) { patch = { ...patch, q: "" }; }
+    if ("q" in patch && !patch.q) { patch = { ...patch, qp: null, saved: null }; qEl.value = ""; qClear.hidden = true; }
+    const anchor = !!state.me && !geoChange;
+    if (geoChange && !o.keepMe) state.me = null;
+    Object.assign(state, patch);
+    refresh(true, anchor);
+  }
 
   // ───────── 검색창: 지우기(X) + 자동완성(동네·가게)
   const qEl = $("#q"), qClear = $("#qClear"), sugg = $("#sugg");
@@ -349,42 +365,84 @@
     pin: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
     search: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',
   };
+  // 검색어 적용: 동네·종류·분위기는 필터로, 남는 글자는 가게 이름·메뉴·주소 검색으로
+  function setQuery(raw, fit = false) {
+    raw = raw.trim();
+    if (!raw) { // 지우면 검색 전 화면으로 돌아간다
+      const back = state.saved || {};
+      Object.assign(state, { q: "", qp: null, saved: null }, back);
+      qClear.hidden = true; refresh(true); return;
+    }
+    if (!state.q && !state.saved) state.saved = { kind: [...state.kind], cuisine: [...state.cuisine], tag: [...state.tag], area: [...state.area], region: [...state.region], group: [...state.group] };
+    const qp = Search.parse(raw, ALL);
+    Object.assign(state, { q: raw, qp, kind: qp.kind, cuisine: qp.cuisine, tag: qp.tag, area: [], region: [], group: [], me: null });
+    refresh(fit);
+  }
+  // 엔터·자동완성 선택: 지도를 그 결과로 옮긴다. 우리 가게 중에 없는 장소(서울숲, 코엑스…)면 지도 검색으로 위치를 찾아간다
+  let geoSeq = 0;
+  function commitQuery() {
+    refresh(true);
+    const qp = state.qp, my = ++geoSeq;
+    if (!qp || filtered().length) return;
+    const g0 = qp.geo;
+    if (g0 && g0.lat != null) { // 그 동네에 가게가 없으면 반경을 넓혀 가까운 곳을 보여주고, 그래도 없으면 지도만 그쪽으로
+      for (const r of [2000, 4000]) { g0.r2 = r; if (filtered().length) { refresh(true); return; } }
+      adapter.overview(g0.lat, g0.lng); return;
+    }
+    if (!adapter.geocode) return;
+    const place = qp.terms.join(" ") || qp.raw;
+    adapter.geocode(place).then((r) => {
+      if (!r || my !== geoSeq || state.qp !== qp) return;
+      const near = (rad) => { const g = { label: r.name, lat: r.lat, lng: r.lng, r: rad }; state.qp = { ...qp, geo: g, terms: [], label: [r.name, ...qp.tag, ...qp.kind.map((k) => Search.KIND_LABEL[k])].join(" ") }; return filtered().length; };
+      if (!near(1500)) near(4000);
+      refresh(false);
+      adapter.overview(r.lat, r.lng);
+    });
+  }
   const hideSugg = () => { sugg.hidden = true; sIdx = -1; };
   const buildSugg = () => {
     const q = qEl.value.trim();
     qClear.hidden = !qEl.value;
     if (!q) return hideSugg();
-    const nq = normS(q);
-    const regions = [...new Set(ALL.map((p) => p.region).filter((r) => r && normS(r).includes(nq)))].slice(0, 2)
-      .map((r) => ({ type: "kw", text: r, sub: ALL.filter((p) => p.region === r).length + "곳" }));
+    const nq = normS(q), qp = Search.parse(q, ALL);
+    const n = ALL.filter((p) => (!qp.kind.length || qp.kind.includes(p.kind)) && (!qp.cuisine.length || p.kind !== "food" || qp.cuisine.includes(p.cuisine)) &&
+      (!qp.tag.length || qp.tag.some((t) => tagHit(p, t))) && Search.test(qp, p)).length;
+    const head = { type: "kw", text: q, sub: n ? (qp.geo ? `${qp.label} · ${n}곳` : `${n}곳`) : (qp.geo ? `${qp.label} 주변` : adapter && adapter.geocode ? "지도에서 찾기" : "검색") };
+    const areas = /\s/.test(q) ? [] : Search.suggestAreas(q, ALL).filter((a) => normS(a.text) !== nq)
+      .map((a) => ({ type: "kw", text: a.text, area: true, sub: ALL.filter((p) => Search.test({ geo: a.geo, terms: [] }, p)).length + "곳" }));
     const places = ALL.filter((p) => normS(p.name).includes(nq) || normS(p.address).includes(nq) || normS(p.summary).includes(nq))
       .sort((a, b) => (normS(b.name).startsWith(nq) - normS(a.name).startsWith(nq)) || (normS(b.name).includes(nq) - normS(a.name).includes(nq)))
       .slice(0, 6).map((p) => ({ type: "place", p, text: p.name }));
-    sItems = [{ type: "kw", text: q, sub: "검색" }, ...regions.filter((r) => r.text !== q), ...places];
+    sItems = [head, ...areas, ...places];
     sIdx = -1;
     sugg.innerHTML = sItems.map((it, i) => it.type === "kw"
-      ? `<li data-i="${i}" role="option"><span class="si">${SI.search}</span><span class="st">${hl(it.text, q)}</span><span class="sk">${esc(it.sub)}</span></li>`
+      ? `<li data-i="${i}" role="option"><span class="si">${it.area ? SI.pin : SI.search}</span><span class="st">${hl(it.text, q)}</span><span class="sk">${esc(it.sub)}</span></li>`
       : `<li class="place" data-i="${i}" role="option"><span class="si">${SI.pin}</span><span class="st">${hl(it.p.name, q)}</span><span class="sk">${esc(KIND_LABEL[it.p.kind] || "")}</span><span class="sa">${esc(it.p.address || "")}</span></li>`).join("");
     sugg.hidden = false;
   };
   const pickSugg = (i) => {
     const it = sItems[i]; if (!it) return;
     hideSugg();
-    if (it.type === "kw") { qEl.value = it.text; set({ q: it.text }); return; }
-    qEl.value = it.p.name; set({ q: it.p.name }); select(it.p, true);
+    if (it.type === "kw") { qEl.value = it.text; setQuery(it.text); commitQuery(); return; }
+    qEl.value = it.p.name; setQuery(it.p.name); select(it.p, true);
   };
-  qEl.addEventListener("input", () => { set({ q: qEl.value.trim() }); buildSugg(); });
+  let qTimer = 0;
+  qEl.addEventListener("input", () => {
+    setQuery(qEl.value); buildSugg();
+    clearTimeout(qTimer); qTimer = setTimeout(() => { if (state.q) commitQuery(); }, 650); // 치다가 멈추면 그 결과로 지도 이동
+  });
   qEl.addEventListener("focus", buildSugg);
   qEl.addEventListener("keydown", (e) => {
-    if (sugg.hidden) { if (e.key === "Escape") { qEl.value = ""; set({ q: "" }); qClear.hidden = true; } return; }
+    if (e.key === "Enter" && (sugg.hidden || sIdx < 0)) { e.preventDefault(); clearTimeout(qTimer); hideSugg(); if (state.q) commitQuery(); qEl.blur(); return; }
+    if (sugg.hidden) { if (e.key === "Escape") { qEl.value = ""; setQuery(""); } return; }
     const mv = (d) => { e.preventDefault(); sIdx = (sIdx + d + sItems.length) % sItems.length; [...sugg.children].forEach((li, k) => li.classList.toggle("on", k === sIdx)); };
     if (e.key === "ArrowDown") mv(1); else if (e.key === "ArrowUp") mv(-1);
-    else if (e.key === "Enter") { if (sIdx >= 0) { e.preventDefault(); pickSugg(sIdx); } else hideSugg(); }
+    else if (e.key === "Enter") { e.preventDefault(); pickSugg(sIdx); }
     else if (e.key === "Escape") hideSugg();
   });
   sugg.addEventListener("mousedown", (e) => { e.preventDefault(); const li = e.target.closest("li"); if (li) pickSugg(+li.dataset.i); });
   qEl.addEventListener("blur", () => setTimeout(hideSugg, 120));
-  qClear.onclick = () => { qEl.value = ""; set({ q: "" }); hideSugg(); qClear.hidden = true; qEl.focus(); };
+  qClear.onclick = () => { qEl.value = ""; setQuery(""); hideSugg(); qClear.hidden = true; qEl.focus(); };
   // '돼동여지도' = 홈 버튼: 마포구 기본 화면으로
   const goHome = () => { $("#q").value = ""; $("#qClear").hidden = true; $("#card").hidden = true; state.activeId = null; adapter.setActive(null); set({ ...home() }); };
   $("#home").onclick = goHome;
@@ -410,7 +468,7 @@
       const where = !near ? {} : near.area === "서울"
         ? { area: ["서울"], region: [near.region], group: [] }
         : { area: ["서울 외"], group: [near.group], region: [] };
-      set({ kind: [], cuisine: [], tag: [], q: "", ...where });
+      set({ kind: [], cuisine: [], tag: [], q: "", ...where }, { keepMe: true });
       adapter.showMe(me.lat, me.lng);
     }, () => { if (!auto) alert("위치 권한을 허용하면 가까운 순으로 보여드려요"); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
   }
