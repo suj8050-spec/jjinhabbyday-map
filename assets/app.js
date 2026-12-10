@@ -333,12 +333,63 @@
   }
   function set(patch) { Object.assign(state, patch); refresh(); }
 
-  $("#q").addEventListener("input", (e) => set({ q: e.target.value.trim() }));
+  // ───────── 검색창: 지우기(X) + 자동완성(동네·가게)
+  const qEl = $("#q"), qClear = $("#qClear"), sugg = $("#sugg");
+  let sItems = [], sIdx = -1;
+  const normS = (s) => String(s || "").toLowerCase().replace(/\s/g, "");
+  const hl = (text, q) => {
+    const i = normS(text).indexOf(normS(q));
+    if (i < 0 || !q.trim()) return esc(text);
+    // 공백을 뺀 위치 → 원문 위치로 되돌려 강조
+    let n = 0, s = -1, e = -1; const target = normS(q).length;
+    for (let k = 0; k < text.length; k++) { if (/\s/.test(text[k])) continue; if (n === i) s = k; n++; if (n === i + target) { e = k + 1; break; } }
+    return s < 0 || e < 0 ? esc(text) : esc(text.slice(0, s)) + "<mark>" + esc(text.slice(s, e)) + "</mark>" + esc(text.slice(e));
+  };
+  const SI = {
+    pin: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',
+  };
+  const hideSugg = () => { sugg.hidden = true; sIdx = -1; };
+  const buildSugg = () => {
+    const q = qEl.value.trim();
+    qClear.hidden = !qEl.value;
+    if (!q) return hideSugg();
+    const nq = normS(q);
+    const regions = [...new Set(ALL.map((p) => p.region).filter((r) => r && normS(r).includes(nq)))].slice(0, 2)
+      .map((r) => ({ type: "kw", text: r, sub: ALL.filter((p) => p.region === r).length + "곳" }));
+    const places = ALL.filter((p) => normS(p.name).includes(nq) || normS(p.address).includes(nq) || normS(p.summary).includes(nq))
+      .sort((a, b) => (normS(b.name).startsWith(nq) - normS(a.name).startsWith(nq)) || (normS(b.name).includes(nq) - normS(a.name).includes(nq)))
+      .slice(0, 6).map((p) => ({ type: "place", p, text: p.name }));
+    sItems = [{ type: "kw", text: q, sub: "검색" }, ...regions.filter((r) => r.text !== q), ...places];
+    sIdx = -1;
+    sugg.innerHTML = sItems.map((it, i) => it.type === "kw"
+      ? `<li data-i="${i}" role="option"><span class="si">${SI.search}</span><span class="st">${hl(it.text, q)}</span><span class="sk">${esc(it.sub)}</span></li>`
+      : `<li class="place" data-i="${i}" role="option"><span class="si">${SI.pin}</span><span class="st">${hl(it.p.name, q)}</span><span class="sk">${esc(KIND_LABEL[it.p.kind] || "")}</span><span class="sa">${esc(it.p.address || "")}</span></li>`).join("");
+    sugg.hidden = false;
+  };
+  const pickSugg = (i) => {
+    const it = sItems[i]; if (!it) return;
+    hideSugg();
+    if (it.type === "kw") { qEl.value = it.text; set({ q: it.text }); return; }
+    qEl.value = it.p.name; set({ q: it.p.name }); select(it.p, true);
+  };
+  qEl.addEventListener("input", () => { set({ q: qEl.value.trim() }); buildSugg(); });
+  qEl.addEventListener("focus", buildSugg);
+  qEl.addEventListener("keydown", (e) => {
+    if (sugg.hidden) { if (e.key === "Escape") { qEl.value = ""; set({ q: "" }); qClear.hidden = true; } return; }
+    const mv = (d) => { e.preventDefault(); sIdx = (sIdx + d + sItems.length) % sItems.length; [...sugg.children].forEach((li, k) => li.classList.toggle("on", k === sIdx)); };
+    if (e.key === "ArrowDown") mv(1); else if (e.key === "ArrowUp") mv(-1);
+    else if (e.key === "Enter") { if (sIdx >= 0) { e.preventDefault(); pickSugg(sIdx); } else hideSugg(); }
+    else if (e.key === "Escape") hideSugg();
+  });
+  sugg.addEventListener("mousedown", (e) => { e.preventDefault(); const li = e.target.closest("li"); if (li) pickSugg(+li.dataset.i); });
+  qEl.addEventListener("blur", () => setTimeout(hideSugg, 120));
+  qClear.onclick = () => { qEl.value = ""; set({ q: "" }); hideSugg(); qClear.hidden = true; qEl.focus(); };
   // '돼동여지도' = 홈 버튼: 마포구 기본 화면으로
-  const goHome = () => { $("#q").value = ""; $("#card").hidden = true; state.activeId = null; adapter.setActive(null); set({ ...home() }); };
+  const goHome = () => { $("#q").value = ""; $("#qClear").hidden = true; $("#card").hidden = true; state.activeId = null; adapter.setActive(null); set({ ...home() }); };
   $("#home").onclick = goHome;
   $("#home").onkeydown = (e) => { if (e.key === "Enter") goHome(); };
-  $("#resetBtn").onclick = () => { $("#q").value = ""; set(none()); };
+  $("#resetBtn").onclick = () => { $("#q").value = ""; $("#qClear").hidden = true; set(none()); };
   $("#randomBtn").onclick = () => {
     const pool = filtered(); if (!pool.length) return;
     select(pool[Math.floor(Math.random() * pool.length)], true);
@@ -348,10 +399,58 @@
     if (!navigator.geolocation) return alert("이 브라우저는 위치 기능을 지원하지 않아요");
     navigator.geolocation.getCurrentPosition((pos) => {
       state.me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-      adapter.showMe(state.me.lat, state.me.lng); refresh(false);
+      // 내 위치에서 가장 가까운 가게의 동네로 지역을 자동 선택하고, 카페·음식점·빵집은 모두 보여준다
+      const d2 = (p) => (p.lat - state.me.lat) ** 2 + ((p.lng - state.me.lng) * Math.cos(state.me.lat * Math.PI / 180)) ** 2;
+      const near = ALL.reduce((b, p) => (!b || d2(p) < d2(b) ? p : b), null);
+      $("#q").value = ""; $("#qClear").hidden = true;
+      const where = !near ? {} : near.area === "서울"
+        ? { area: ["서울"], region: [near.region], group: [] }
+        : { area: ["서울 외"], group: [near.group], region: [] };
+      set({ kind: [], cuisine: [], tag: [], q: "", ...where });
+      adapter.showMe(state.me.lat, state.me.lng);
     }, () => alert("위치 권한을 허용하면 가까운 순으로 보여드려요"));
   };
   $("#sheetBtn").onclick = () => document.body.classList.toggle("sheet-open");
+
+  // ───────── 새 댓글 알림 (종 모양)
+  (function () {
+    const C = window.Comments, bell = $("#bell"), pop = $("#bellPop"), bdg = bell && bell.querySelector(".bdg");
+    if (!C || !C.enabled() || !bell) return;
+    bell.hidden = false;
+    let items = [];
+    const nameOf = (c) => c.placeName || (ALL.find((p) => p.id === c.placeId) || {}).name || "어느 가게";
+    const unseen = () => items.filter((c) => c.at > C.seenAt() && !C.mine(c.name));
+    const paint = () => {
+      const n = unseen().length;
+      bdg.hidden = !n; bdg.textContent = n > 99 ? "99+" : n;
+      bell.classList.toggle("ring", n > 0);
+    };
+    const load = () => C.recent(30).then((r) => { items = r; paint(); if (!pop.hidden) draw(); }).catch(() => {});
+    const draw = () => {
+      const seen = C.SESSION_SEEN;
+      pop.innerHTML = `<h4>💬 새 댓글 <button type="button" id="bellRead">모두 읽음</button></h4><ul>` + (items.length
+        ? items.map((c, i) => `<li data-i="${i}" role="button" tabindex="0"><div class="pl">${esc(nameOf(c))}${c.at > seen && !C.mine(c.name) ? '<em class="new">NEW</em>' : ""}</div><span class="who">${esc(c.name)}</span><time>${esc(C.ago(c.at))}</time><p>${esc(c.text)}</p></li>`).join("")
+        : '<li><div class="empty">아직 댓글이 없어요</div></li>') + "</ul>";
+    };
+    bell.onclick = (e) => {
+      e.stopPropagation();
+      pop.hidden = !pop.hidden;
+      if (!pop.hidden) { draw(); C.markSeen(); paint(); }
+    };
+    pop.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (e.target.id === "bellRead") { C.markSeen(); paint(); return; }
+      const li = e.target.closest("li[data-i]"); if (!li) return;
+      const c = items[+li.dataset.i], p = ALL.find((x) => x.id === c.placeId);
+      pop.hidden = true;
+      if (p) { $("#q").value = ""; $("#qClear").hidden = true; set({ ...none(), q: "" }); select(p, true); }
+    });
+    document.addEventListener("click", (e) => { if (!pop.hidden && !e.target.closest("#bellPop")) pop.hidden = true; });
+    load();
+    setInterval(() => { if (!document.hidden) load(); }, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+    window.addEventListener("comment-posted", load);
+  })();
 
   MapAdapter.create($("#map"), CFG).then((a) => {
     adapter = a; document.body.dataset.provider = a.provider;

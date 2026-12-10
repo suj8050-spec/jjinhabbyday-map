@@ -231,3 +231,43 @@ mark { background: linear-gradient(transparent 55%, #ffd84d 55%); color: inherit
 /* 클릭할 수 있는 곳도 손가락 대신 기본 화살표 (지도를 끌 때의 잡는 손은 그대로) */
 a, button, [role="button"], .item, .chip, label, summary, select, input[type="checkbox"], input[type="radio"],
 #map [style*="cursor: pointer"], #map [style*="cursor:pointer"], #map area { cursor: default !important; }
+
+/* 검색창: 돋보기 + 지우기(X) + 자동완성 */
+.sbox { position: relative; }
+.sbox .sico { position: absolute; left: 15px; top: 50%; margin-top: -10px; color: var(--pop); pointer-events: none; }
+#q { padding-left: 44px; padding-right: 46px; }
+#q::-webkit-search-cancel-button, #q::-webkit-search-decoration { display: none; -webkit-appearance: none; }
+#qClear { position: absolute; right: 12px; top: 50%; margin-top: -11px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: #b9aa9a; display: grid; place-items: center; padding: 0; }
+#qClear:hover { background: var(--pop); }
+#sugg { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 12px 30px rgba(60,35,10,.18); max-height: 340px; overflow-y: auto; }
+#sugg li { display: grid; grid-template-columns: 22px 1fr auto; column-gap: 10px; align-items: center; padding: 9px 10px; border-radius: 12px; }
+#sugg li.on, #sugg li:hover { background: #fff3e6; }
+#sugg .si { color: #a39385; display: grid; place-items: center; grid-row: span 2; }
+#sugg li.place .si { color: var(--pop); }
+#sugg .st { font-size: 15px; font-weight: 600; letter-spacing: -.02em; }
+#sugg .st mark { background: none; color: var(--pop); font-weight: 800; }
+#sugg .sk { font-size: 11.5px; color: #a8998a; }
+#sugg .sa { grid-column: 2 / 4; font-size: 12px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 새 댓글 알림 */
+.brand-r { display: flex; align-items: center; gap: 8px; }
+#bell { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; display: grid; place-items: center; color: var(--ink); padding: 0; }
+#bell:hover { background: #fff3e6; }
+#bell .bdg { position: absolute; top: -5px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: #ef4a3c; color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; border: 2px solid var(--bg); }
+#bell.ring svg { animation: bellRing 1.6s ease-in-out infinite; transform-origin: 50% 10%; }
+@keyframes bellRing { 0%,60%,100% { transform: rotate(0) } 65% { transform: rotate(14deg) } 72% { transform: rotate(-12deg) } 80% { transform: rotate(8deg) } 88% { transform: rotate(-4deg) } }
+#bellPop { position: absolute; right: 12px; top: 64px; z-index: 50; width: min(340px, calc(100% - 24px)); max-height: 60vh; overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 14px 34px rgba(60,35,10,.22); }
+.tools { position: relative; }
+#bellPop h4 { margin: 0; padding: 14px 16px 8px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+#bellPop h4 button { border: 0; background: none; color: var(--mute); font-size: 12px; text-decoration: underline; padding: 0; }
+#bellPop ul { list-style: none; margin: 0; padding: 0 6px 8px; }
+#bellPop li { padding: 10px; border-radius: 12px; }
+#bellPop li:hover { background: #fff3e6; }
+#bellPop li .pl { font-size: 12px; font-weight: 800; color: var(--accent); }
+#bellPop li .who { font-size: 12.5px; font-weight: 700; }
+#bellPop li time { font-size: 11.5px; color: var(--mute); margin-left: 6px; }
+#bellPop li p { margin: 3px 0 0; font-size: 13.5px; line-height: 1.4; word-break: break-all; }
+#bellPop li .empty { color: var(--mute); text-align: center; padding: 18px 0; }
+em.new { font-style: normal; font-size: 10px; font-weight: 800; color: #fff; background: #ef4a3c; border-radius: 99px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
+
+#bell[hidden], #bell .bdg[hidden], #qClear[hidden], #sugg[hidden], #bellPop[hidden] { display: none !important; }

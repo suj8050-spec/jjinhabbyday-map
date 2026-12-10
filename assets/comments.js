@@ -20,6 +20,27 @@
     }).sort((a, b) => b.at.localeCompare(a.at));
   }
 
+  // 최근 댓글 (모든 가게). 알림 종 모양에 쓴다
+  async function recent(limit = 30) {
+    const r = await fetch(`${base()}:runQuery?key=${F().apiKey}`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "comments" }], orderBy: [{ field: { fieldPath: "createdAt" }, direction: "DESCENDING" }], limit } }),
+    });
+    if (!r.ok) throw new Error("recent " + r.status);
+    return (await r.json()).filter((x) => x.document).map((x) => {
+      const f = x.document.fields;
+      return { placeId: f.placeId?.stringValue || "", placeName: f.placeName?.stringValue || "", name: f.name?.stringValue || "익명",
+        text: f.text?.stringValue || "", at: f.createdAt?.timestampValue || "" };
+    });
+  }
+
+  // 마지막으로 알림을 확인한 시각 (처음 오는 기기는 일주일 전부터 새 댓글로 본다)
+  const SEEN = "cm_seen";
+  const seenAt = () => localStorage.getItem(SEEN) || new Date(Date.now() - 7 * 864e5).toISOString();
+  const markSeen = () => localStorage.setItem(SEEN, new Date().toISOString());
+  const SESSION_SEEN = seenAt(); // 이번 방문 동안은 '새 댓글' 표시를 유지한다
+  const mine = (nick) => nick && nick === localStorage.getItem("cm_nick");
+
   async function post(fields) {
     return fetch(`${base()}/comments?key=${F().apiKey}`, {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields }),
@@ -59,7 +80,7 @@
     const render = (items) => {
       n.textContent = items.length ? items.length : "";
       ul.innerHTML = items.length
-        ? items.map((c) => `<li><b>${esc(c.name)}</b> <time>${esc(ago(c.at))}</time><p>${esc(c.text)}</p></li>`).join("")
+        ? items.map((c) => `<li><b>${esc(c.name)}</b> <time>${esc(ago(c.at))}</time>${c.at > SESSION_SEEN && !mine(c.name) ? '<em class="new">NEW</em>' : ""}<p>${esc(c.text)}</p></li>`).join("")
         : `<li class="muted">첫 댓글을 남겨주세요 ✍️</li>`;
     };
     const load = () => list(place.id).then(render).catch(() => (ul.innerHTML = `<li class="muted">댓글을 불러오지 못했어요</li>`));
@@ -78,11 +99,11 @@
       try {
         await add(place.id, place.name, nick, text);
         localStorage.setItem("cm_last", Date.now()); localStorage.setItem("cm_nick", f.nick.value.trim());
-        f.text.value = ""; cnt.textContent = "0/100"; await load();
+        f.text.value = ""; cnt.textContent = "0/100"; await load(); window.dispatchEvent(new Event("comment-posted"));
       } catch { msg.textContent = "등록에 실패했어요. 잠시 후 다시 시도해주세요"; }
       f.querySelector("button").disabled = false;
     };
   }
 
-  window.Comments = { enabled, mount };
+  window.Comments = { enabled, mount, recent, seenAt, markSeen, mine, ago, SESSION_SEEN };
 })();
