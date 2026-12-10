@@ -227,3 +227,7 @@ mark { background: linear-gradient(transparent 55%, #ffd84d 55%); color: inherit
 .item .sub { font-size: 13px; margin-top: 3px; }
 .item .kw { font-size: 13.5px; line-height: 1.45; margin-top: 4px; color: #3f352d; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .item .mtags { margin-top: 5px; }
+
+/* 클릭할 수 있는 곳도 손가락 대신 기본 화살표 (지도를 끌 때의 잡는 손은 그대로) */
+a, button, [role="button"], .item, .chip, label, summary, select, input[type="checkbox"], input[type="radio"],
+#map [style*="cursor: pointer"], #map [style*="cursor:pointer"], #map area { cursor: default !important; }
