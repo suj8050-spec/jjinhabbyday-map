@@ -3,8 +3,9 @@
   "cuisine": "한식"
  },
  "1241173822": {
-  "kind": "bakery",
-  "cuisine": ""
+  "kind": "food",
+  "cuisine": "간식",
+  "tags": []
  },
  "1639200492": {
   "cuisine": "한식"
@@ -204,5 +205,156 @@
  "1536393355": {
   "kind": "food",
   "cuisine": "간식"
+ },
+ "1664919176": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "1000086526": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "1106273286": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "1624486282": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "1353863868": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "1232726331": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "1073773686": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "1260869063": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "2002940779": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "1632026047": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": []
+ },
+ "1843657031": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": []
+ },
+ "1354502757": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "2017542462": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "37468319": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "2007849053": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "1809234302": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "1497634414": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "12851539": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "1018181364": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "1010768419": {
+  "kind": "cafe",
+  "cuisine": "",
+  "tags": [
+   "디저트"
+  ]
+ },
+ "1469453847": {
+  "kind": "food",
+  "cuisine": "간식",
+  "tags": []
+ },
+ "1864942755": {
+  "kind": "food",
+  "cuisine": "간식",
+  "tags": []
+ },
+ "1737753721": {
+  "kind": "food",
+  "cuisine": "양식",
+  "tags": []
  }
 }

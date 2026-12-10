@@ -971,11 +971,10 @@
   "lng": 127.0816263,
   "placeId": "2017542462",
   "tel": "0507-1360-2416",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
-   "디저트",
-   "웨이팅"
+   "디저트"
   ],
   "region": "광진구",
   "area": "서울",
@@ -1361,7 +1360,7 @@
   "lng": 126.9246977,
   "placeId": "37468319",
   "tel": "0507-1401-4823",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
    "디저트"
@@ -1629,7 +1628,7 @@
   "lng": 126.9673349,
   "placeId": "2007849053",
   "tel": "0507-1424-3078",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
    "디저트"
@@ -2966,11 +2965,10 @@
   "lng": 126.9791184,
   "placeId": "1809234302",
   "tel": "02-2251-8378",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
-   "디저트",
-   "웨이팅"
+   "디저트"
   ],
   "region": "종로구",
   "area": "서울",
@@ -4416,7 +4414,7 @@
   "lng": 127.0267278,
   "placeId": "1497634414",
   "tel": "0507-1497-5535",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
    "디저트"
@@ -6220,7 +6218,7 @@
   "lng": 127.001938,
   "placeId": "12851539",
   "tel": "0507-1416-9505",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
    "디저트"
@@ -7313,11 +7311,9 @@
   "lng": 127.8857379,
   "placeId": "1632026047",
   "tel": "055-812-7788",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
-  "tags": [
-   "선물"
-  ],
+  "tags": [],
   "region": "남해군",
   "area": "서울 외",
   "group": "경상",
@@ -9952,7 +9948,7 @@
   "lng": 126.9257232,
   "placeId": "1018181364",
   "tel": "0507-1425-0428",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
    "디저트"
@@ -10577,7 +10573,7 @@
   "lng": 126.9230376,
   "placeId": "1010768419",
   "tel": "0507-1351-7370",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
    "디저트"
@@ -11689,11 +11685,9 @@
   "lng": 126.5991916,
   "placeId": "1864942755",
   "tel": null,
-  "kind": "bakery",
-  "cuisine": "",
-  "tags": [
-   "선물"
-  ],
+  "kind": "food",
+  "cuisine": "간식",
+  "tags": [],
   "region": "제주 제주시",
   "area": "서울 외",
   "group": "제주",
@@ -11926,11 +11920,10 @@
   "lng": 126.5435647,
   "placeId": "1000086526",
   "tel": "0507-1384-5575",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
-   "디저트",
-   "가성비"
+   "디저트"
   ],
   "region": "제주 제주시",
   "area": "서울 외",
@@ -13469,9 +13462,11 @@
   "lng": 127.0554106,
   "placeId": "2002940779",
   "tel": "070-7450-1028",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
-  "tags": [],
+  "tags": [
+   "디저트"
+  ],
   "region": "강남구",
   "area": "서울",
   "group": "서울",
@@ -13789,11 +13784,10 @@
   "lng": 126.9251486,
   "placeId": "1260869063",
   "tel": "0507-1355-9243",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
-   "디저트",
-   "가성비"
+   "디저트"
   ],
   "region": "마포구",
   "area": "서울",
@@ -14945,8 +14939,8 @@
   "lng": 127.037178,
   "placeId": "1469453847",
   "tel": "0507-1472-0370",
-  "kind": "bakery",
-  "cuisine": "",
+  "kind": "food",
+  "cuisine": "간식",
   "tags": [],
   "region": "의정부시",
   "area": "서울 외",
@@ -16760,10 +16754,10 @@
   "lng": 126.962771,
   "placeId": "1073773686",
   "tel": "0507-1347-2815",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
-   "선물"
+   "디저트"
   ],
   "region": "용산구",
   "area": "서울",
@@ -17979,7 +17973,7 @@
   "lng": 126.8810007,
   "placeId": "1354502757",
   "tel": "1522-3232",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
    "디저트"
@@ -18090,8 +18084,8 @@
   "lng": 126.924872,
   "placeId": "1737753721",
   "tel": "070-8691-1474",
-  "kind": "bakery",
-  "cuisine": "",
+  "kind": "food",
+  "cuisine": "양식",
   "tags": [],
   "region": "마포구",
   "area": "서울",
@@ -18177,7 +18171,7 @@
   "lng": 126.878041,
   "placeId": "1232726331",
   "tel": "02-854-7200",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
    "디저트"
@@ -21308,7 +21302,7 @@
   "lng": 126.9259443,
   "placeId": "1353863868",
   "tel": "0507-1361-6925",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
    "디저트"
@@ -22491,7 +22485,7 @@
   "lng": 126.9199555,
   "placeId": "1624486282",
   "tel": "0507-1447-6011",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
    "디저트"
@@ -23962,11 +23956,10 @@
   "lng": 126.9259345,
   "placeId": "1106273286",
   "tel": "02-6405-3877",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [
-   "디저트",
-   "웨이팅"
+   "디저트"
   ],
   "region": "마포구",
   "area": "서울",
@@ -28461,8 +28454,8 @@
   "lng": 127.0776318,
   "placeId": "1241173822",
   "tel": "0507-1356-4377",
-  "kind": "bakery",
-  "cuisine": "",
+  "kind": "food",
+  "cuisine": "간식",
   "tags": [],
   "region": "노원구",
   "area": "서울",
@@ -29831,7 +29824,7 @@
   "lng": 127.0070798,
   "placeId": "1843657031",
   "tel": "0507-1431-5156",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
   "tags": [],
   "region": "중구",
@@ -39739,9 +39732,11 @@
   "lng": 126.5331297,
   "placeId": "1664919176",
   "tel": "0507-1445-3444",
-  "kind": "bakery",
+  "kind": "cafe",
   "cuisine": "",
-  "tags": [],
+  "tags": [
+   "디저트"
+  ],
   "region": "제주 제주시",
   "area": "서울 외",
   "group": "제주",
