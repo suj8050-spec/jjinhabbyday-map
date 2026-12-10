@@ -69,6 +69,59 @@
     };
   }
 
+  // ───────── 카카오맵 (JavaScript 키 필요) ─────────
+  async function createKakao(el, cfg) {
+    await loadScript(`https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(cfg.KAKAO_JS_KEY)}&autoload=false&libraries=clusterer`);
+    await new Promise((r) => kakao.maps.load(r));
+    const km = kakao.maps;
+    const map = new km.Map(el, { center: new km.LatLng(cfg.CENTER[0], cfg.CENTER[1]), level: Math.max(1, 19 - cfg.ZOOM) });
+    map.addControl(new km.ZoomControl(), km.ControlPosition.TOPRIGHT);
+    const clusterer = new km.MarkerClusterer({
+      map, averageCenter: true, minLevel: 5,
+      styles: [{ width: "38px", height: "38px", background: "#2b2118", color: "#fff", borderRadius: "50%",
+        border: "3px solid #fff", textAlign: "center", fontWeight: "800", lineHeight: "32px" }],
+    });
+    const icon = (p, big) => {
+      const k = KIND[p.kind] || KIND.food, s = big ? 52 : 38;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s + 6}" viewBox="0 0 38 44">
+        <path d="M19 43C19 43 3 28 3 17a16 16 0 0 1 32 0c0 11-16 26-16 26z" fill="${k.color}" stroke="#fff" stroke-width="3"/>
+        <text x="19" y="23" font-size="15" text-anchor="middle">${k.emoji}</text></svg>`;
+      return new km.MarkerImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
+        new km.Size(s, s + 6), { offset: new km.Point(s / 2, s + 4) });
+    };
+    let markers = new Map(), byId = new Map(), me = null, active = null;
+    return {
+      provider: "kakao",
+      setPlaces(places, onSelect) {
+        clusterer.clear(); markers = new Map(); byId = new Map();
+        const list = places.map((p) => {
+          const m = new km.Marker({ position: new km.LatLng(p.lat, p.lng), image: icon(p, false), title: p.name });
+          km.event.addListener(m, "click", () => onSelect(p));
+          markers.set(p.id, m); byId.set(p.id, p); return m;
+        });
+        clusterer.addMarkers(list);
+      },
+      fit(places) {
+        if (!places.length) return;
+        const b = new km.LatLngBounds();
+        places.forEach((p) => b.extend(new km.LatLng(p.lat, p.lng)));
+        map.setBounds(b, 60, 60, 60, 60);
+      },
+      focus(p) { map.setLevel(3); map.setCenter(new km.LatLng(p.lat, p.lng)); },
+      setActive(id) {
+        if (active && markers.get(active)) markers.get(active).setImage(icon(byId.get(active), false));
+        active = markers.has(id) ? id : null;
+        if (active) { const m = markers.get(id); m.setImage(icon(byId.get(id), true)); m.setZIndex(999); }
+      },
+      showMe(lat, lng) {
+        if (me) me.setMap(null);
+        me = new km.CustomOverlay({ position: new km.LatLng(lat, lng), content: '<div class="me"></div>', map });
+        map.setLevel(4); map.setCenter(new km.LatLng(lat, lng));
+      },
+      resize() { map.relayout(); },
+    };
+  }
+
   // ───────── 네이버 지도 (Client ID 필요) ─────────
   async function createNaver(el, cfg) {
     await loadScript(`https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(cfg.NAVER_MAP_CLIENT_ID)}`);
@@ -114,6 +167,10 @@
 
   window.MapAdapter = {
     async create(el, cfg) {
+      if (cfg.KAKAO_JS_KEY) {
+        try { return await createKakao(el, cfg); }
+        catch (e) { console.warn("카카오맵 로드 실패 → 다음 지도로 대체", e); }
+      }
       if (cfg.NAVER_MAP_CLIENT_ID) {
         try { return await createNaver(el, cfg); }
         catch (e) { console.warn("네이버 지도 로드 실패 → OSM으로 대체", e); }
