@@ -126,6 +126,57 @@
     }).observe(card, { attributes: true, attributeFilter: ["hidden"] });
   }
 
+  // 가게 카드도 시트처럼 잡고 올리고 내린다: 낮게(이름·태그만) / 중간(기본) / 크게(전체)
+  if (card) {
+    let cs = "mid", ch = 0, c0 = null, cdrag = false;
+    const CH = () => { const top = (document.querySelector("#mTop") || {}).offsetHeight || 112;
+      return { low: 168, mid: Math.round(window.innerHeight * 0.46), full: window.innerHeight - top - 6 }; };
+    const setH = (h, animate) => {
+      ch = h; card.classList.toggle("sliding", !animate);
+      card.style.setProperty("--ch", h + "px");
+    };
+    const goCard = (s, animate = true) => {
+      cs = s; const h = CH()[s]; setH(h, animate);
+      card.style.overflowY = s === "full" ? "auto" : "hidden";
+      if (s !== "full") card.scrollTop = 0;
+    };
+    new MutationObserver(() => { if (!card.hidden && mq.matches) goCard("mid", false); }).observe(card, { attributes: true, attributeFilter: ["hidden"] });
+    // 카드 내용이 새로 그려지면(다른 가게) 중간 높이로
+    new MutationObserver(() => { if (!card.hidden && mq.matches && !cdrag) goCard("mid", false); }).observe(card, { childList: true });
+    card.addEventListener("touchstart", (e) => {
+      if (!mq.matches || e.touches.length !== 1 || e.target.closest("a, input, textarea, button:not(.x)")) { c0 = null; return; }
+      const t = e.touches[0], r = card.getBoundingClientRect();
+      c0 = { y: t.clientY, h: ch || CH().mid, mode: null, head: t.clientY - r.top < 64, t: Date.now(), ly: t.clientY, lt: Date.now(), v: 0 };
+    }, { passive: true });
+    card.addEventListener("touchmove", (e) => {
+      if (!c0) return;
+      const y = e.touches[0].clientY, dy = c0.y - y, B = CH(), now = Date.now();
+      c0.v = (c0.ly - y) / Math.max(1, now - c0.lt); c0.ly = y; c0.lt = now;
+      if (!c0.mode) {
+        if (Math.abs(dy) < 6) return;
+        const atTop = card.scrollTop <= 0;
+        if (c0.head) c0.mode = "drag";
+        else if (dy > 0 && cs !== "full") c0.mode = "drag";               // 위로: 먼저 카드를 키운다
+        else if (dy < 0 && atTop && (cs !== "low")) c0.mode = "drag";     // 아래로(맨 위일 때): 카드를 줄인다
+        else c0.mode = "scroll";
+        if (c0.mode === "drag") { cdrag = true; card.style.overflowY = "hidden"; }
+      }
+      if (c0.mode !== "drag") return;
+      e.preventDefault();
+      setH(Math.max(B.low - 20, Math.min(B.full, c0.h + dy)), false);
+    }, { passive: false });
+    const cend = () => {
+      if (!c0 || c0.mode !== "drag") { c0 = null; return; }
+      const B = CH(), v = c0.v, order = ["low", "mid", "full"];
+      let i = order.indexOf(cs);
+      if (Math.abs(v) > 0.5) i = Math.max(0, Math.min(2, i + (v > 0 ? 1 : -1)));
+      else i = order.reduce((b, k, n) => (Math.abs(B[k] - ch) < Math.abs(B[order[b]] - ch) ? n : b), 0);
+      c0 = null; cdrag = false; goCard(order[i], true);
+    };
+    card.addEventListener("touchend", cend); card.addEventListener("touchcancel", cend);
+    window.addEventListener("resize", () => { if (mq.matches && !card.hidden && !cdrag) goCard(cs, false); });
+  }
+
   // 검색창에 글자를 쓰기 시작하면 시트를 절반까지 올려 결과 목록이 보이게
   const q = document.querySelector("#q");
   if (q) q.addEventListener("input", () => { if (mq.matches && q.value.trim() && state === "peek") go("mid"); });

@@ -241,8 +241,9 @@
   function showCard(p) {
     const c = $("#card");
     c.hidden = false;
+    c.style.removeProperty("--ch"); c.style.overflowY = ""; // 모바일: 새로 열 때는 기본(중간) 높이부터
     c.innerHTML = `
-      <div class="chead"><span class="cname">${esc(p.name)}</span><button class="x" aria-label="닫기">×</button></div>
+      <div class="chead"><i class="grip"></i><span class="cname">${esc(p.name)}</span><button class="x" aria-label="닫기">×</button></div>
       <div class="body">
         <div class="sub">${subLabel(p) ? subLabel(p) + " · " : ""}${esc(p.region)} ${p.honest ? '<span class="stamp">내돈내산</span>' : ""}</div>
         <h2>${esc(p.name)}</h2>
