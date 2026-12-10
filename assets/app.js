@@ -3,7 +3,7 @@
   const ALL = (window.PLACES || []).filter((p) => p.lat && p.lng);
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const KIND_LABEL = { cafe: "☕ 카페", food: "🍚 맛집", bakery: "🥐 빵집" };
+  const KIND_LABEL = { cafe: "카페", food: "음식점", bakery: "빵집" };
 
   // 칩은 여러 개 고를 수 있다(같은 줄 안에서는 '또는', 줄끼리는 '그리고'). 홈 = 마포구(가장 많은 곳)
   const home = () => ({ kind: [], cuisine: [], tag: [], area: ["서울"], region: ["마포구"], group: [], q: "" });
@@ -58,14 +58,18 @@
   function renderChips() {
     // 종류 (여러 개 가능)
     const kc = counts("kind");
-    const allChip = chip(`전체 ${ALL.length}`, !state.kind.length, () => set({ kind: [], cuisine: [], tag: [] }));
+    const allChip = chip("전체", !state.kind.length, () => set({ kind: [], cuisine: [], tag: [] }));
     allChip.classList.add("all");
     $("#kindChips").replaceChildren(allChip,
-      ...Object.keys(KIND_LABEL).filter((k) => kc[k]).map((k) => chip(`${KIND_LABEL[k]} ${kc[k]}`, has("kind", k), () => {
+      ...Object.keys(KIND_LABEL).filter((k) => kc[k]).map((k) => {
+        const b = chip("", has("kind", k), () => {
         const kind = has("kind", k) ? state.kind.filter((x) => x !== k) : [...state.kind, k];
         const okTags = kind.flatMap((x) => TAGS_BY_KIND[x] || []);
         set({ kind, cuisine: kind.includes("food") ? state.cuisine : [], tag: state.tag.filter((t) => okTags.includes(t)) });
-      })));
+        });
+        b.innerHTML = `${window.kindIcon(k, 22)}<span>${KIND_LABEL[k]}</span>`;
+        return b;
+      }));
 
     // 맛집이 켜져 있으면 음식 종류 한 줄
     const inKind = ALL.filter((p) => !state.kind.length || state.kind.includes(p.kind));
@@ -307,7 +311,7 @@
     const pool = filtered(); if (!pool.length) return;
     select(pool[Math.floor(Math.random() * pool.length)], true);
   };
-  $("#locBtn").innerHTML = ICONS.cross;
+  $("#locBtn").innerHTML = ICONS.cross + '<span class="tip">내 위치로 슝~<br><small>지도에서 지금 계신 곳을 찾아드려요</small></span>';
   $("#locBtn").onclick = () => {
     if (!navigator.geolocation) return alert("이 브라우저는 위치 기능을 지원하지 않아요");
     navigator.geolocation.getCurrentPosition((pos) => {

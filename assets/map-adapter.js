@@ -2,12 +2,20 @@
 //   create(el) → { setPlaces(places, onSelect), fit(places), focus(place), setActive(id), showMe(lat,lng), resize(), provider }
 (function () {
   // 종류별 핀 색 + 흰색 단순 아이콘(이모지 대신 SVG)
+  // 꽉 찬(면) 실루엣 아이콘: 선 굵기에 흔들리지 않고 작게 봐도 또렷하다. fg=아이콘색, bg=칼집·무늬 색
+  const GLYPH = {
+    cafe: (fg, bg) => `<path fill="${fg}" d="M3 8h13v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"/><path fill="none" stroke="${fg}" stroke-width="2.4" stroke-linecap="round" d="M16 10h1.2a2.8 2.8 0 0 1 0 5.600H15.800"/><path fill="${fg}" d="M6.500 2.500a1 1 0 0 1 2 0c0 1.200-1 1.500-1 2.700h-1c0-1.700 1-1.900 1-2.700zM10.500 2.500a1 1 0 0 1 2 0c0 1.200-1 1.500-1 2.700h-1c0-1.700 1-1.900 1-2.700z"/>`,
+    food: (fg, bg) => `<ellipse fill="${fg}" cx="6.500" cy="7.500" rx="3.500" ry="5"/><path fill="${fg}" d="M5.300 11.500h2.400V21.500a1.200 1.200 0 0 1-2.400 0z"/><path fill="${fg}" d="M13 2.500h1.700v5.200h.9V2.500h1.700v5.200h.9V2.500H20v6.600a3.300 3.300 0 0 1-2.400 3.200v9.200a1.300 1.300 0 0 1-2.600 0v-9.200A3.300 3.300 0 0 1 13 9.100z"/>`,
+    bakery: (fg, bg) => `<path fill="${fg}" d="M2.500 11.500A5 5 0 0 1 7.500 6.500h9a5 5 0 0 1 5 5c0 1.500-.8 2.600-1.800 3.100V19a1.500 1.500 0 0 1-1.500 1.500H5.800A1.500 1.500 0 0 1 4.300 19v-4.400c-1-.5-1.800-1.600-1.800-3.100z"/><path fill="none" stroke="${bg}" stroke-width="1.800" stroke-linecap="round" d="M8.500 10l-1.200 3.500M12.500 10l-1.200 3.500M16.500 10l-1.200 3.500"/>`,
+  };
   const KIND = {
-    cafe:   { color: "#3b82f6", glyph: '<path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 9.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v2M11 3.5v2"/>' },
-    food:   { color: "#ff5a3c", glyph: '<path d="M7 3v7a2 2 0 0 0 4 0V3M9 3v18"/><path d="M16 21V3c-2.5 1.3-3.5 4-3.5 7.5H16"/>' },
-    bakery: { color: "#f59e0b", glyph: '<path d="M4.5 11A3.5 3.5 0 0 1 8 7.5h8a3.5 3.5 0 0 1 3.5 3.5 1.5 1.5 0 0 1-1.5 1.5V19a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-6.5A1.5 1.5 0 0 1 4.5 11z"/>' },
+    cafe:   { color: "#3b82f6", glyph: GLYPH.cafe },
+    food:   { color: "#ff5a3c", glyph: GLYPH.food },
+    bakery: { color: "#f59e0b", glyph: GLYPH.bakery },
   };
   window.KIND = KIND;
+  // 칩 등에서 쓰는 아이콘 (kind 색으로 채움)
+  window.kindIcon = (kind, size = 20) => { const k = KIND[kind]; return `<svg class="kico" width="${size}" height="${size}" viewBox="0 0 24 24">${k.glyph(k.color, "#fff")}</svg>`; };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // 38x44 물방울 핀. w = 가로 픽셀
@@ -15,7 +23,7 @@
     const k = KIND[kind] || KIND.food;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${Math.round((w * 44) / 38)}" viewBox="0 0 38 44">
       <path d="M19 43C19 43 3 28 3 17a16 16 0 0 1 32 0c0 11-16 26-16 26z" fill="${k.color}" stroke="#fff" stroke-width="2.5"/>
-      <g transform="translate(10 8) scale(.75)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${k.glyph}</g></svg>`;
+      <g transform="translate(8.600 6.600) scale(.8)">${k.glyph("#fff", k.color)}</g></svg>`;
   };
   const pinHtml = (p) => `<div class="pin" data-id="${esc(p.id)}">${pinSvg(p.kind, 34)}</div>`;
   const labelHtml = (p) => `<div class="pin-label">${esc(p.name)}</div>`;
@@ -68,8 +76,9 @@
       focus(p, dx = 0, dy = 0) {
         // 샤아악 확대: 해당 가게를 기준으로 부드럽게 줌인한 뒤, 카드에 안 가리게 살짝 밀어준다
         const pos = new km.LatLng(p.lat, p.lng);
-        if (map.getLevel() <= 3) { map.panTo(pos); } else { map.setLevel(3, { anchor: pos, animate: { duration: 700 } }); }
-        setTimeout(() => { map.setCenter(pos); if (dx || dy) map.panBy(dx, dy); }, map.getLevel() <= 3 ? 350 : 760);
+        const already = map.getLevel() <= 1;
+        if (already) { map.panTo(pos); } else { map.setLevel(1, { anchor: pos, animate: { duration: 700 } }); }
+        setTimeout(() => { map.setCenter(pos); if (dx || dy) map.panBy(dx, dy); }, already ? 350 : 760);
       },
       setActive(id) {
         if (active && markers.get(active)) { markers.get(active).setImage(icon(byId.get(active), false)); markers.get(active).setZIndex(0); }
@@ -134,7 +143,7 @@
       focus(p, dx = 0, dy = 0) {
         const m = markers.get(p.id);
         const go = () => {
-          map.setView([p.lat, p.lng], Math.max(map.getZoom(), 16), { animate: false });
+          map.setView([p.lat, p.lng], 18, { animate: false });
           if (dx || dy) map.panBy([dx, dy], { animate: false });
         };
         if (m) cluster.zoomToShowLayer(m, go); else go();
@@ -182,7 +191,7 @@
         places.forEach((p) => b.extend(new nv.LatLng(p.lat, p.lng)));
         map.fitBounds(b, { top: 60, right: 60, bottom: 60, left: 60 });
       },
-      focus(p, dx = 0, dy = 0) { map.setCenter(new nv.LatLng(p.lat, p.lng)); map.setZoom(17, true); if (dx || dy) map.panBy(new nv.Point(dx, dy)); },
+      focus(p, dx = 0, dy = 0) { map.setCenter(new nv.LatLng(p.lat, p.lng)); map.setZoom(19, true); if (dx || dy) map.panBy(new nv.Point(dx, dy)); },
       setActive(id) {
         toggleActiveDom(id);
         if (labelM) { labelM.setMap(null); labelM = null; }
