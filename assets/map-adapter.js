@@ -24,7 +24,7 @@
     const k = KIND[kind] || KIND.food;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${Math.round((w * 44) / 38)}" viewBox="0 0 38 44">
       <path d="M19 43C19 43 3 28 3 17a16 16 0 0 1 32 0c0 11-16 26-16 26z" fill="${k.color}" stroke="#fff" stroke-width="2.5"/>
-      <g transform="translate(19 17) scale(1.15) translate(${-k.c[0]} ${-k.c[1]})">${k.glyph("#fff", k.color)}</g></svg>`;
+      <g transform="translate(19 17) scale(.88) translate(${-k.c[0]} ${-k.c[1]})">${k.glyph("#fff", k.color)}</g></svg>`;
   };
   const pinHtml = (p) => `<div class="pin" data-id="${esc(p.id)}">${pinSvg(p.kind, 28)}</div>`;
   const labelHtml = (p) => `<div class="pin-label">${esc(p.name)}</div>`;
