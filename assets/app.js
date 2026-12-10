@@ -8,9 +8,10 @@
   const state = { kind: "", cuisine: "", tag: "", area: "", region: "", group: "", q: "", me: null, activeId: null };
   // 종류별로 보여줄 보조 필터. 처음엔 항상 '전체'
   const CUISINES = [["한식", "🍚"], ["일식", "🍣"], ["중식", "🥟"], ["양식", "🍝"], ["아시안", "🍜"], ["주점", "🍺"], ["기타", "🍽"]];
-  const TAG_LABEL = { 노트북: "💻 노트북", 커피: "☕ 커피 맛집", 디저트: "🍰 디저트", "뷰·감성": "🌿 뷰·감성", 조용한: "🤫 조용한" };
-  // 하위 칩: 카페만 목적 태그, 맛집은 음식 종류만, 빵집·전체는 없음 (지역 칩은 항상 아래에)
-  const TAGS_BY_KIND = { cafe: ["노트북", "커피", "디저트", "뷰·감성", "조용한"] };
+  const TAG_LABEL = { 노트북: "💻 노트북", 커피: "☕ 커피 맛집", 디저트: "🍰 디저트", "뷰·감성": "🌿 뷰·감성", 조용한: "🤫 조용한",
+    혼밥: "🙋 혼밥", "모임·회식": "👥 모임·회식", 데이트: "💕 데이트", 가성비: "💸 가성비" };
+  // 하위 칩: 카페는 목적, 맛집은 음식 종류 + 상황(혼밥·모임·회식…), 빵집·전체는 없음 (지역 칩은 항상 아래에)
+  const TAGS_BY_KIND = { cafe: ["노트북", "커피", "디저트", "뷰·감성", "조용한"], food: ["혼밥", "모임·회식", "데이트", "가성비"] };
   let adapter = null;
 
   // 블로그로 보내는 모든 링크에 출처 표시 (네이버 블로그 통계 > 유입분석에서 확인 가능)
@@ -74,6 +75,8 @@
     const tagChips = (TAGS_BY_KIND[state.kind] || []).filter((t) => tc[t] || state.tag === t)
       .map((t) => chip(`${TAG_LABEL[t] || "#" + t} ${tc[t] || 0}`, state.tag === t, () => set({ tag: state.tag === t ? "" : t })));
     $("#tagChips").hidden = !tagChips.length;
+    $("#tagChips").dataset.label = state.kind === "food" ? "상황" : "목적";
+    cEl.dataset.label = "음식 종류";
     $("#tagChips").replaceChildren(...tagChips);
     // 지역: 전체 / 서울 / 서울 외 → 서울이면 구, 서울 외면 시·도 묶음(경기·인천, 제주, 강원 …)
     const ac = counts("area");
@@ -123,11 +126,31 @@
         <div class="cta">
           <a class="primary" href="${blogLink(p.url)}" target="_blank" rel="noopener">후기 보러가기 →</a>
           <a href="https://map.naver.com/p/entry/place/${esc(p.placeId)}" target="_blank" rel="noopener">네이버지도</a>
+          <button type="button" class="share">🔗 공유</button>
         </div>
         <section class="cm"></section>
       </div>`;
+    c.querySelector(".share").onclick = () => share(p);
     Comments.mount(c.querySelector(".cm"), p);
     c.querySelector(".x").onclick = () => { c.hidden = true; state.activeId = null; adapter.setActive(null); refresh(false); };
+  }
+
+  // 공유: 네이버 지도 장소 주소. 폰은 공유 시트, 컴퓨터는 주소 복사
+  function toast(msg) {
+    let t = $("#toast");
+    if (!t) { t = document.createElement("div"); t.id = "toast"; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+  async function share(p) {
+    const url = `https://map.naver.com/p/entry/place/${p.placeId}`;
+    if (navigator.share) {
+      try { await navigator.share({ title: p.name, text: `${p.name} (${p.region})`, url }); return; }
+      catch (e) { if (e.name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(url); }
+    catch { const t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    toast("네이버 지도 주소를 복사했어요 🔗");
   }
 
   // ───────── 동작 ─────────
@@ -135,7 +158,11 @@
     if (!p) return;
     state.activeId = p.id;
     showCard(p); adapter.setActive(p.id);
-    if (pan) adapter.focus(p);
+    // 카드가 선택한 핀을 가리지 않도록, 카드 위치를 재서 핀이 보이는 빈 공간 가운데로 지도를 민다
+    // (모바일: 카드가 아래를 덮음 → 핀을 위로 / 데스크톱: 카드가 왼쪽 아래 → 핀을 오른쪽으로)
+    const cr = $("#card").getBoundingClientRect(), wr = $("#mapWrap").getBoundingClientRect();
+    const wide = cr.width > wr.width * 0.8;
+    adapter.focus(p, wide ? 0 : -Math.round((cr.right - wr.left) / 2), wide ? Math.round((wr.bottom - cr.top) / 2 - 10) : 0);
     document.querySelectorAll(".item").forEach((li) => li.classList.toggle("on", li.dataset.id === p.id));
     document.body.classList.remove("sheet-open");
     history.replaceState(null, "", "#" + p.id);

@@ -28,17 +28,30 @@ CUISINE = [
 ]
 TAGS = [
     ("노트북", r"노트북|작업하기|작업 ?하기|공부하기|콘센트|독서"),
-    ("커피", r"원두|로스팅|로스터|핸드드립|바리스타|에스프레소|커피 ?맛집|커피 ?강추|커피가|산미|스페셜티|감별사|아메리카노 ?맛집"),
+    ("커피", r"원두|로스팅|로스터|핸드드립|스페셜티|산미|바리스타|커피 ?맛집|커피 ?강추|커피가 ?(?:맛있|진하|고소|일품|좋)|커피 ?(?:전문|퀄리티)"),
     ("디저트", r"디저트|케이크|스콘|타르트|구움과자|마들렌|크루아상|빙수|쿠키|푸딩|와플"),
     ("뷰·감성", r"통창|뷰가|숲 ?뷰|숲길|감성|인테리어|분위기|루프탑|테라스|한옥"),
-    ("혼밥", r"혼밥|혼자"),
-    ("데이트", r"데이트"),
-    ("웨이팅", r"줄 ?서|웨이팅|오픈런"),
+    ("혼밥", r"혼밥|혼자 (?:먹|가|오|방문|식사|왔|갔)|1인 ?(?:석|식사|메뉴|손님|샤브|세트)|혼술|카운터석|바 ?좌석"),
+    ("모임·회식", r"회식|모임|단체석|단체 ?(?:예약|손님|이용)|룸 ?(?:석|예약|있|완비)|별실|프라이빗|상견례|가족 ?(?:외식|식사|모임)|송년회|워크샵"),
+    ("데이트", r"데이트|소개팅|기념일|프로포즈|분위기 ?(?:좋|맛집|있)"),
+    ("웨이팅", r"줄 ?(?:을 )?서|오픈런|웨이팅 ?(?:이 ?)?(?:있|길|많|필수|\d|했|해서)|웨이팅 ?(?:\d)"),
     ("조용한", r"조용|한적|여유|잔잔|쾌적"),
     ("선물", r"선물"),
-    ("가성비", r"가성비|만 ?원"),
+    ("가성비", r"가성비|저렴|합리적|착한 ?가격|만 ?원 ?(?:대|이하|으로|에)"),
     ("반려견", r"상주견|강아지|댕댕|반려"),
 ]
+
+
+# 본문 전체에서 찾으면 거의 모든 글에 걸리는 태그는 제목·앞부분만 본다
+HEAD_ONLY = {"디저트", "뷰·감성", "조용한", "선물", "반려견"}
+
+
+# 종류별로 보여줄 태그만 남긴다 (예: 카페에 혼밥·회식 태그는 의미 없음)
+TAGS_FOR = {
+    "cafe": {"노트북", "커피", "디저트", "뷰·감성", "조용한", "반려견"},
+    "food": {"혼밥", "모임·회식", "데이트", "가성비", "웨이팅", "조용한", "뷰·감성"},
+    "bakery": {"웨이팅", "선물", "디저트", "가성비"},
+}
 
 
 def cuisine_of(title: str, body: str) -> str:
@@ -103,7 +116,8 @@ def main():
         reviews[pid] = reviews.get(pid, 0) + 1
         if pid in best:
             continue
-        text = p["title"] + " " + " ".join(p["excerpt"])
+        head = p["title"] + " " + " ".join(p["excerpt"])
+        text = head + " " + p.get("body", "")
         if re.search(r"노트북", p["title"]):
             kind = "cafe"
         elif BAKERY.search(p["title"]):
@@ -117,7 +131,7 @@ def main():
             "id": pid, "name": pl["name"], "address": pl["address"], "lat": lat, "lng": lng,
             "placeId": pl["placeId"], "tel": pl["tel"], "kind": kind,
             "cuisine": cuisine_of(p["title"], " ".join(p["excerpt"])) if kind == "food" else "",
-            "tags": [t for t, rx in TAGS if re.search(rx, text)],
+            "tags": [t for t, rx in TAGS if t in TAGS_FOR[kind] and re.search(rx, head if t in HEAD_ONLY else text)],
             "region": region_of(pl["address"]),
             "area": "서울" if group == "서울" else "서울 외", "group": group, "title": p["title"], "url": p["url"],
             "date": f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}" if m else "",

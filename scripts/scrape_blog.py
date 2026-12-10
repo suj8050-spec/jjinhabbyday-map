@@ -58,7 +58,8 @@ def parse_post(log_no):
     paras = [p for p in paras if len(p) > 8 and "​" not in p[:1]]
     return {"logNo": log_no, "url": f"https://blog.naver.com/{BLOG}/{log_no}",
             "title": title, "category": cat, "date": date, "thumb": thumb,
-            "places": places, "excerpt": paras[:6]}
+            "places": places, "excerpt": paras[:6],
+            "body": " ".join(paras)[:4000]}  # 본문 전체(태그·상황 분류용)
 
 
 def main():
@@ -67,7 +68,7 @@ def main():
     listing = list_posts()
     print(f"블로그 글 {len(listing)}개 / 기수집 {len(done)}개", flush=True)
     for i, it in enumerate(listing, 1):
-        if it["logNo"] in done:
+        if it["logNo"] in done and "body" in done[it["logNo"]]:  # 본문까지 수집된 글만 건너뜀
             continue
         try:
             done[it["logNo"]] = parse_post(it["logNo"])

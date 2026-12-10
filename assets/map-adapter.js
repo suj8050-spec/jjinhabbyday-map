@@ -1,73 +1,35 @@
-// 지도 어댑터: Leaflet(OSM) ↔ 네이버 지도를 같은 인터페이스로 감싼다.
-//   create(el) → { setPlaces(places, onSelect), fit(places), focus(place), setActive(id), showMe(lat,lng), provider }
+// 지도 어댑터: 카카오맵 / 네이버 지도 / Leaflet(OSM)을 같은 인터페이스로 감싼다.
+//   create(el) → { setPlaces(places, onSelect), fit(places), focus(place), setActive(id), showMe(lat,lng), resize(), provider }
 (function () {
+  // 종류별 핀 색 + 흰색 단순 아이콘(이모지 대신 SVG)
   const KIND = {
-    cafe:   { emoji: "☕", color: "#2f6fed" },
-    food:   { emoji: "🍚", color: "#ff5a3c" },
-    bakery: { emoji: "🥐", color: "#f2a900" },
+    cafe:   { color: "#3b82f6", glyph: '<path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 9.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v2M11 3.5v2"/>' },
+    food:   { color: "#ff5a3c", glyph: '<path d="M7 3v7a2 2 0 0 0 4 0V3M9 3v18"/><path d="M16 21V3c-2.5 1.3-3.5 4-3.5 7.5H16"/>' },
+    bakery: { color: "#f59e0b", glyph: '<path d="M4.5 11A3.5 3.5 0 0 1 8 7.5h8a3.5 3.5 0 0 1 3.5 3.5 1.5 1.5 0 0 1-1.5 1.5V19a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-6.5A1.5 1.5 0 0 1 4.5 11z"/>' },
   };
   window.KIND = KIND;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const pinHtml = (p) => {
-    const k = KIND[p.kind] || KIND.food;
-    return `<div class="pin" data-id="${p.id}" style="--c:${k.color}"><span>${k.emoji}</span></div>`;
+  // 38x44 물방울 핀. w = 가로 픽셀
+  const pinSvg = (kind, w) => {
+    const k = KIND[kind] || KIND.food;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${Math.round((w * 44) / 38)}" viewBox="0 0 38 44">
+      <path d="M19 43C19 43 3 28 3 17a16 16 0 0 1 32 0c0 11-16 26-16 26z" fill="${k.color}" stroke="#fff" stroke-width="2.5"/>
+      <g transform="translate(10 8) scale(.75)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${k.glyph}</g></svg>`;
   };
+  const pinHtml = (p) => `<div class="pin" data-id="${esc(p.id)}">${pinSvg(p.kind, 34)}</div>`;
+  const labelHtml = (p) => `<div class="pin-label">${esc(p.name)}</div>`;
+  const svgUri = (kind, w) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(pinSvg(kind, w));
 
   const loadScript = (src) => new Promise((res, rej) => {
     const s = document.createElement("script");
     s.src = src; s.onload = res; s.onerror = () => rej(new Error("load fail " + src));
     document.head.appendChild(s);
   });
-
-  // ───────── Leaflet + OpenStreetMap (키 불필요) ─────────
-  async function createLeaflet(el, cfg) {
-    await loadScript("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js");
-    await loadScript("https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js");
-    const map = L.map(el, { zoomControl: false }).setView(cfg.CENTER, cfg.ZOOM);
-    L.control.zoom({ position: "topright" }).addTo(map);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19, attribution: "© OpenStreetMap",
-    }).addTo(map);
-    const cluster = L.markerClusterGroup({
-      showCoverageOnHover: false, maxClusterRadius: 44,
-      iconCreateFunction: (c) => L.divIcon({
-        html: `<div class="cluster">${c.getChildCount()}</div>`, className: "", iconSize: [38, 38],
-      }),
-    });
-    map.addLayer(cluster);
-    let markers = new Map(), me = null;
-    return {
-      provider: "osm",
-      setPlaces(places, onSelect) {
-        cluster.clearLayers(); markers = new Map();
-        places.forEach((p) => {
-          const m = L.marker([p.lat, p.lng], {
-            icon: L.divIcon({ html: pinHtml(p), className: "", iconSize: [36, 36], iconAnchor: [18, 34] }),
-          }).on("click", () => onSelect(p));
-          markers.set(p.id, m); cluster.addLayer(m);
-        });
-      },
-      fit(places) {
-        if (!places.length) return;
-        map.fitBounds(L.latLngBounds(places.map((p) => [p.lat, p.lng])), { padding: [60, 60], maxZoom: 15 });
-      },
-      focus(p) {
-        const m = markers.get(p.id);
-        const go = () => map.setView([p.lat, p.lng], Math.max(map.getZoom(), 16), { animate: true });
-        if (m) cluster.zoomToShowLayer(m, go); else go();
-      },
-      setActive(id) {
-        document.querySelectorAll(".pin.active").forEach((n) => n.classList.remove("active"));
-        document.querySelectorAll(`.pin[data-id="${id}"]`).forEach((n) => n.classList.add("active"));
-      },
-      showMe(lat, lng) {
-        if (me) map.removeLayer(me);
-        me = L.circleMarker([lat, lng], { radius: 8, color: "#fff", weight: 3, fillColor: "#2f6fed", fillOpacity: 1 }).addTo(map);
-        map.setView([lat, lng], 15);
-      },
-      resize() { map.invalidateSize(); },
-    };
-  }
+  const toggleActiveDom = (id) => {
+    document.querySelectorAll(".pin.active").forEach((n) => n.classList.remove("active"));
+    if (id != null) document.querySelectorAll(`.pin[data-id="${CSS.escape(String(id))}"]`).forEach((n) => n.classList.add("active"));
+  };
 
   // ───────── 카카오맵 (JavaScript 키 필요) ─────────
   async function createKakao(el, cfg) {
@@ -82,14 +44,10 @@
         border: "3px solid #fff", textAlign: "center", fontWeight: "800", lineHeight: "32px" }],
     });
     const icon = (p, big) => {
-      const k = KIND[p.kind] || KIND.food, s = big ? 52 : 38;
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s + 6}" viewBox="0 0 38 44">
-        <path d="M19 43C19 43 3 28 3 17a16 16 0 0 1 32 0c0 11-16 26-16 26z" fill="${k.color}" stroke="#fff" stroke-width="3"/>
-        <text x="19" y="23" font-size="15" text-anchor="middle">${k.emoji}</text></svg>`;
-      return new km.MarkerImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
-        new km.Size(s, s + 6), { offset: new km.Point(s / 2, s + 4) });
+      const w = big ? 48 : 34, h = Math.round((w * 44) / 38);
+      return new km.MarkerImage(svgUri(p.kind, w), new km.Size(w, h), { offset: new km.Point(w / 2, h - 1) });
     };
-    let markers = new Map(), byId = new Map(), me = null, active = null;
+    let markers = new Map(), byId = new Map(), me = null, active = null, label = null;
     return {
       provider: "kakao",
       setPlaces(places, onSelect) {
@@ -107,11 +65,15 @@
         places.forEach((p) => b.extend(new km.LatLng(p.lat, p.lng)));
         map.setBounds(b, 60, 60, 60, 60);
       },
-      focus(p) { map.setLevel(3); map.setCenter(new km.LatLng(p.lat, p.lng)); },
+      focus(p, dx = 0, dy = 0) { map.setLevel(3); map.setCenter(new km.LatLng(p.lat, p.lng)); if (dx || dy) map.panBy(dx, dy); },
       setActive(id) {
-        if (active && markers.get(active)) markers.get(active).setImage(icon(byId.get(active), false));
+        if (active && markers.get(active)) { markers.get(active).setImage(icon(byId.get(active), false)); markers.get(active).setZIndex(0); }
+        if (label) { label.setMap(null); label = null; }
         active = markers.has(id) ? id : null;
-        if (active) { const m = markers.get(id); m.setImage(icon(byId.get(id), true)); m.setZIndex(999); }
+        if (!active) return;
+        const p = byId.get(id), m = markers.get(id);
+        m.setImage(icon(p, true)); m.setZIndex(999);
+        label = new km.CustomOverlay({ position: new km.LatLng(p.lat, p.lng), content: labelHtml(p), xAnchor: 0.5, yAnchor: 0, zIndex: 1000, map });
       },
       showMe(lat, lng) {
         if (me) me.setMap(null);
@@ -119,6 +81,59 @@
         map.setLevel(4); map.setCenter(new km.LatLng(lat, lng));
       },
       resize() { map.relayout(); },
+    };
+  }
+
+  // ───────── Leaflet + OpenStreetMap (키 불필요) ─────────
+  async function createLeaflet(el, cfg) {
+    await loadScript("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js");
+    await loadScript("https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js");
+    const map = L.map(el, { zoomControl: false }).setView(cfg.CENTER, cfg.ZOOM);
+    L.control.zoom({ position: "topright" }).addTo(map);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+    const cluster = L.markerClusterGroup({
+      showCoverageOnHover: false, maxClusterRadius: 44,
+      iconCreateFunction: (c) => L.divIcon({ html: `<div class="cluster">${c.getChildCount()}</div>`, className: "", iconSize: [38, 38] }),
+    });
+    map.addLayer(cluster);
+    let markers = new Map(), byId = new Map(), me = null, activeM = null;
+    return {
+      provider: "osm",
+      setPlaces(places, onSelect) {
+        cluster.clearLayers(); markers = new Map(); byId = new Map(); activeM = null;
+        places.forEach((p) => {
+          const m = L.marker([p.lat, p.lng], { icon: L.divIcon({ html: pinHtml(p), className: "", iconSize: [34, 39], iconAnchor: [17, 38] }) })
+            .on("click", () => onSelect(p));
+          markers.set(p.id, m); byId.set(p.id, p); cluster.addLayer(m);
+        });
+      },
+      fit(places) {
+        if (!places.length) return;
+        map.fitBounds(L.latLngBounds(places.map((p) => [p.lat, p.lng])), { padding: [60, 60], maxZoom: 15 });
+      },
+      focus(p, dx = 0, dy = 0) {
+        const m = markers.get(p.id);
+        const go = () => {
+          map.setView([p.lat, p.lng], Math.max(map.getZoom(), 16), { animate: false });
+          if (dx || dy) map.panBy([dx, dy], { animate: false });
+        };
+        if (m) cluster.zoomToShowLayer(m, go); else go();
+      },
+      setActive(id) {
+        if (activeM) { activeM.unbindTooltip(); activeM = null; }
+        toggleActiveDom(id);
+        const m = markers.get(id);
+        if (m) {
+          activeM = m;
+          m.bindTooltip(labelHtml(byId.get(id)), { permanent: true, direction: "bottom", offset: [0, 2], className: "pin-tip" }).openTooltip();
+        }
+      },
+      showMe(lat, lng) {
+        if (me) map.removeLayer(me);
+        me = L.circleMarker([lat, lng], { radius: 8, color: "#fff", weight: 3, fillColor: "#2f6fed", fillOpacity: 1 }).addTo(map);
+        map.setView([lat, lng], 15);
+      },
+      resize() { map.invalidateSize(); },
     };
   }
 
@@ -130,18 +145,15 @@
       center: new nv.LatLng(cfg.CENTER[0], cfg.CENTER[1]), zoom: cfg.ZOOM + 1,
       zoomControl: true, zoomControlOptions: { position: nv.Position.TOP_RIGHT },
     });
-    let markers = new Map(), me = null;
+    let markers = new Map(), byId = new Map(), me = null, labelM = null;
     return {
       provider: "naver",
       setPlaces(places, onSelect) {
-        markers.forEach((m) => m.setMap(null)); markers = new Map();
+        markers.forEach((m) => m.setMap(null)); markers = new Map(); byId = new Map();
         places.forEach((p) => {
-          const m = new nv.Marker({
-            position: new nv.LatLng(p.lat, p.lng), map,
-            icon: { content: pinHtml(p), anchor: new nv.Point(18, 34) },
-          });
+          const m = new nv.Marker({ position: new nv.LatLng(p.lat, p.lng), map, icon: { content: pinHtml(p), anchor: new nv.Point(17, 38) } });
           nv.Event.addListener(m, "click", () => onSelect(p));
-          markers.set(p.id, m);
+          markers.set(p.id, m); byId.set(p.id, p);
         });
       },
       fit(places) {
@@ -150,15 +162,17 @@
         places.forEach((p) => b.extend(new nv.LatLng(p.lat, p.lng)));
         map.fitBounds(b, { top: 60, right: 60, bottom: 60, left: 60 });
       },
-      focus(p) { map.setCenter(new nv.LatLng(p.lat, p.lng)); map.setZoom(17, true); },
+      focus(p, dx = 0, dy = 0) { map.setCenter(new nv.LatLng(p.lat, p.lng)); map.setZoom(17, true); if (dx || dy) map.panBy(new nv.Point(dx, dy)); },
       setActive(id) {
-        document.querySelectorAll(".pin.active").forEach((n) => n.classList.remove("active"));
-        document.querySelectorAll(`.pin[data-id="${id}"]`).forEach((n) => n.classList.add("active"));
+        toggleActiveDom(id);
+        if (labelM) { labelM.setMap(null); labelM = null; }
+        const p = byId.get(id);
+        if (p) labelM = new nv.Marker({ position: new nv.LatLng(p.lat, p.lng), map, zIndex: 999, clickable: false,
+          icon: { content: `<div style="transform:translateX(-50%)">${labelHtml(p)}</div>`, anchor: new nv.Point(0, 0) } });
       },
       showMe(lat, lng) {
         if (me) me.setMap(null);
-        me = new nv.Marker({ position: new nv.LatLng(lat, lng), map,
-          icon: { content: '<div class="me"></div>', anchor: new nv.Point(9, 9) } });
+        me = new nv.Marker({ position: new nv.LatLng(lat, lng), map, icon: { content: '<div class="me"></div>', anchor: new nv.Point(9, 9) } });
         map.setCenter(new nv.LatLng(lat, lng)); map.setZoom(16, true);
       },
       resize() { nv.Event.trigger(map, "resize"); },

@@ -47,7 +47,7 @@
   async function mount(el, place) {
     if (!enabled()) return;
     el.innerHTML = `
-      <h3>💬 다녀온 분들 한마디 <span class="n"></span></h3>
+      <h3>💬 쩝쩝 담소 <span class="n"></span></h3>
       <form autocomplete="off">
         <input name="nick" maxlength="20" required placeholder="닉네임 (필수)" value="${esc(localStorage.getItem("cm_nick") || "")}">
         <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
