@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>찐해삐데이 맛집지도 · 직접 다녀온 서울 맛집·카페</title>
+<meta name="description" content="직접 다녀와서 쓴 후기만 지도에 콕콕. 찐해삐데이 블로그의 서울 맛집·카페·노트북 카페를 한눈에.">
+<meta property="og:title" content="찐해삐데이 맛집지도">
+<meta property="og:description" content="직접 다녀와서 쓴 후기만 지도에 콕콕 찍었어요.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <header class="brand">
+      <div class="brand-top">
+        <h1><span class="logo">📍</span> 찐해삐데이 <em>맛집지도</em></h1>
+        <a class="blog-link" id="blogLink" target="_blank" rel="noopener">블로그 →</a>
+      </div>
+      <p class="tagline">직접 다녀온 곳만 콕콕. <b id="countAll">0</b>곳 <span class="stamp">찐후기</span></p>
+    </header>
+
+    <div class="tools">
+      <input id="q" type="search" placeholder="가게·동네·메뉴 검색 (예: 연남, 스콘)" autocomplete="off">
+      <div class="chips" id="kindChips" aria-label="종류"></div>
+      <div class="chips" id="tagChips" aria-label="취향"></div>
+      <div class="chips small" id="regionChips" aria-label="지역"></div>
+      <div class="row">
+        <button id="randomBtn" class="primary">🎲 오늘 뭐 먹지?</button>
+        <button id="locBtn">📍 내 주변</button>
+      </div>
+      <div class="meta"><span id="countShown"></span><button id="resetBtn" class="link">필터 초기화</button></div>
+    </div>
+
+    <ol id="list"></ol>
+    <footer>
+      <a id="blogLink2" target="_blank" rel="noopener">후기 전문은 블로그에서 →</a>
+      <small>지도 데이터 © OpenStreetMap · 장소 정보 © NAVER</small>
+    </footer>
+  </aside>
+
+  <main id="mapWrap">
+    <div id="map"></div>
+    <button id="sheetBtn" aria-label="목록 열기">☰ 목록</button>
+    <article id="card" hidden></article>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script src="data/places.js"></script>
+<script src="assets/map-adapter.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
