@@ -99,6 +99,9 @@ button.link { border: 0; background: none; text-decoration: underline; color: va
 .cm .hp { position: absolute; left: -9999px; }
 .cm .fr { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .cm .fr small { color: var(--pop); font-size: 12px; }
+.cm .fr .msg { flex: 1; }
+.cm .fr .cnt { color: var(--mute); }
+.cm .fr .cnt.over { color: var(--pop); font-weight: 700; }
 .cm button.primary { border: 0; border-radius: 10px; padding: 8px 18px; font-weight: 800; cursor: pointer; }
 .cm button:disabled { opacity: .5; }
 .cl { list-style: none; margin: 10px 0 0; padding: 0; max-height: 180px; overflow-y: auto; }

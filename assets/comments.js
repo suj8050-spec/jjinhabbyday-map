@@ -43,10 +43,10 @@
     el.innerHTML = `
       <h3>💬 다녀온 분들 한마디 <span class="n"></span></h3>
       <form autocomplete="off">
-        <input name="nick" maxlength="20" placeholder="닉네임 (비우면 익명)" value="${esc(localStorage.getItem("cm_nick") || "")}">
+        <input name="nick" maxlength="20" required placeholder="닉네임 (필수)" value="${esc(localStorage.getItem("cm_nick") || "")}">
         <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <textarea name="text" maxlength="300" rows="2" placeholder="가보셨나요? 한 줄 후기·팁을 남겨주세요 (300자)"></textarea>
-        <div class="fr"><small class="msg"></small><button type="submit" class="primary">등록</button></div>
+        <textarea name="text" maxlength="100" rows="2" required placeholder="가보셨나요? 한 줄 후기·팁을 남겨주세요 (100자 이내)"></textarea>
+        <div class="fr"><small class="msg"></small><small class="cnt">0/100</small><button type="submit" class="primary">등록</button></div>
       </form>
       <ul class="cl"><li class="muted">불러오는 중…</li></ul>`;
     const ul = el.querySelector(".cl"), msg = el.querySelector(".msg"), n = el.querySelector(".n");
@@ -58,17 +58,21 @@
     };
     const load = () => list(place.id).then(render).catch(() => (ul.innerHTML = `<li class="muted">댓글을 불러오지 못했어요</li>`));
     load();
+    const ta = el.querySelector("textarea"), cnt = el.querySelector(".cnt");
+    ta.oninput = () => { cnt.textContent = ta.value.length + "/100"; cnt.classList.toggle("over", ta.value.length >= 100); };
     el.querySelector("form").onsubmit = async (e) => {
       e.preventDefault();
-      const f = e.target, text = f.text.value.trim(), nick = f.nick.value.trim() || "익명";
+      const f = e.target, text = f.text.value.trim(), nick = f.nick.value.trim();
       if (f.website.value) return;                                  // 봇(허니팟)
+      if (!nick) { msg.textContent = "닉네임을 입력해주세요"; f.nick.focus(); return; }
+      if (text.length > 100) { msg.textContent = "100자 이내로 적어주세요"; return; }
       if (text.length < 2) { msg.textContent = "두 글자 이상 적어주세요"; return; }
       if (Date.now() - Number(localStorage.getItem("cm_last") || 0) < 20000) { msg.textContent = "잠깐만요, 20초 뒤에 다시 남길 수 있어요"; return; }
       f.querySelector("button").disabled = true; msg.textContent = "";
       try {
         await add(place.id, nick, text);
         localStorage.setItem("cm_last", Date.now()); localStorage.setItem("cm_nick", f.nick.value.trim());
-        f.text.value = ""; await load();
+        f.text.value = ""; cnt.textContent = "0/100"; await load();
       } catch { msg.textContent = "등록에 실패했어요. 잠시 후 다시 시도해주세요"; }
       f.querySelector("button").disabled = false;
     };
