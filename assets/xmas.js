@@ -26,22 +26,23 @@
     #xSnow b { position: absolute; top: -16px; background: #ffd24d; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: xFall linear infinite; }
     @keyframes xFall { 0% { transform: translate3d(0,-10px,0) rotate(0) } 50% { transform: translate3d(var(--dx),50dvh,0) rotate(90deg) } 100% { transform: translate3d(calc(var(--dx) * -.6),104dvh,0) rotate(180deg) } }
     /* 전구 줄 */
-    #xLights { position: absolute; left: 0; right: 0; top: 0; height: 36px; pointer-events: none; overflow: hidden; }
-    #xLights svg { width: 100%; height: 36px; display: block; }
+    #xLights { position: absolute; left: 0; right: 0; top: 0; height: 48px; pointer-events: none; overflow: visible; }
+    #xLights svg { width: 100%; height: 48px; display: block; overflow: visible; }
+    #xLights .xd { filter: none; }
     #xLights .bu { animation: xLit 2.3s ease-in-out infinite; animation-delay: inherit; fill: var(--off); }
-    #xLights .gl { animation: xGlow 2.3s ease-in-out infinite; animation-delay: inherit; opacity: 0; filter: blur(4px); }
+    #xLights .gl { animation: xGlow 2.3s ease-in-out infinite; animation-delay: inherit; opacity: 0; filter: blur(3px); }
     #xLights .b { animation-delay: inherit; }
     @keyframes xLit { 0%,100% { fill: var(--off) } 40%,60% { fill: var(--on) } }
     @keyframes xGlow { 0%,100% { opacity: 0 } 40%,60% { opacity: .5 } }
     /* 트리 */
-    #xTree { position: absolute; right: 16px; top: 62px; width: 58px; height: 64px; pointer-events: none; transform-origin: 50% 100%; animation: xSway 4s ease-in-out infinite; }
+    #xTree { position: absolute; right: 18px; top: 70px; width: 50px; height: 55px; pointer-events: none; transform-origin: 50% 100%; animation: xSway 4s ease-in-out infinite; }
     #xTree .st { animation: xTwinkle 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     @keyframes xSway { 0%,100% { transform: rotate(-2deg) } 50% { transform: rotate(2deg) } }
     @keyframes xTwinkle { 0%,100% { transform: scale(1) } 50% { transform: scale(1.22) } }
     /* 산타 모자 */
     #xHat { position: absolute; left: -6px; top: -20px; width: 40px; height: 32px; pointer-events: none; transform: rotate(-12deg); }
     html.xmas h1 { position: relative; }
-    html.xmas .brand { position: relative; padding-top: 32px; padding-bottom: 40px; }
+    html.xmas .brand { position: relative; padding-top: 32px; padding-bottom: 58px; }
     html.xmas .tagline { padding-right: 76px; }
     html.xmas .brand::before { top: 12px; }
     @media (max-width: 820px) { html.xmas .brand { padding-top: 38px; } #xLights { top: 18px; } #xSnow .box { height: 78dvh; } }
@@ -59,19 +60,22 @@
   const ON = ["#ff6f5e", "#ffc93c", "#5fd08a", "#5fb4ff", "#ff7fb8"];
   const OFF = ["#ebcfc8", "#efe3bf", "#cde3d4", "#cbdcec", "#ecd0de"];
   let bulbs = "";
+  const lineY = (px) => 4 + 3 * Math.sin((Math.PI * px) / 400); // 줄의 높이 (살짝 처짐)
+  let pts = "";
+  for (let px = -4; px <= 404; px += 12) pts += `${px === -4 ? "M" : "L"}${px} ${lineY(px).toFixed(2)} `;
   for (let k = 0; k < 10; k++) {
-    const x = 20 + k * 40, y = 5 + Math.sin((k / 9) * Math.PI) * 4 + (k % 2) * 2;
-    bulbs += `<g class="b" style="--on:${ON[k % 5]};--off:${OFF[k % 5]};animation-delay:${((k * 7) % 10) * 0.23}s"><circle class="gl" cx="${x}" cy="${y + 15}" r="10" fill="${ON[k % 5]}"/><rect x="${x - 3}" y="${y}" width="6" height="5" rx="1.5" fill="#b9a89a" ${L} stroke-width="1.6"/><path class="bu" d="M${x} ${y + 5} c-6 2 -6 11 0 13 c6 -2 6 -11 0 -13z" ${L} stroke-width="2"/><circle cx="${x - 1.8}" cy="${y + 11}" r="1.5" fill="#fff" opacity=".85"/></g>`;
+    const x = 20 + k * 40, y = lineY(x) - 1; // 소켓 윗부분이 줄에 딱 붙는다
+    bulbs += `<g class="b" style="--on:${ON[k % 5]};--off:${OFF[k % 5]};animation-delay:${((k * 7) % 10) * 0.23}s"><circle class="gl" cx="${x}" cy="${y + 14}" r="9" fill="${ON[k % 5]}"/><rect x="${x - 3}" y="${y}" width="6" height="5" rx="1.5" fill="#b9a89a" ${L} stroke-width="1.6"/><path class="bu" d="M${x} ${y + 5} c-6 2 -6 11 0 13 c6 -2 6 -11 0 -13z" ${L} stroke-width="2"/><circle cx="${x - 1.8}" cy="${y + 11}" r="1.5" fill="#fff" opacity=".85"/></g>`;
   }
   const lights = document.createElement("div");
   lights.id = "xLights";
-  lights.innerHTML = `<svg class="xd" viewBox="0 0 400 36" preserveAspectRatio="none"><path d="M-4 3 Q 100 12 200 7 T 404 4" fill="none" ${L} stroke-width="2.2"/>${bulbs}</svg>`;
+  lights.innerHTML = `<svg class="xd" viewBox="0 0 400 48" preserveAspectRatio="none"><path d="${pts}" fill="none" ${L} stroke-width="2.2"/>${bulbs}</svg>`;
   brand.prepend(lights);
 
   // 트리 (볼터치 있는 말랑한 트리 + 선물)
   const tree = document.createElement("div");
   tree.id = "xTree";
-  tree.innerHTML = `<svg class="xd" viewBox="0 0 58 64" width="58" height="64" aria-hidden="true">
+  tree.innerHTML = `<svg class="xd" viewBox="0 0 58 64" width="50" height="55" aria-hidden="true">
     <rect x="24" y="48" width="9" height="9" rx="2" fill="#d9a877" ${L}/>
     <path d="M29 11 C24 18 15 24 13 29 C11 33 15 33 18 33 H40 C43 33 47 33 45 29 C43 24 34 18 29 11z" fill="#8fd6a2" ${L}/>
     <path d="M29 22 C22 30 11 36 9 42 C7 47 12 47 16 47 H42 C46 47 51 47 49 42 C47 36 36 30 29 22z" fill="#74c58d" ${L}/>
