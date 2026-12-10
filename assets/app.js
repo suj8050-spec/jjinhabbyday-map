@@ -395,21 +395,26 @@
     select(pool[Math.floor(Math.random() * pool.length)], true);
   };
   $("#locBtn").innerHTML = ICONS.cross + '<span class="tip">내 위치로 슝~<br><small>지도에서 지금 계신 곳을 찾아드려요</small></span>';
-  $("#locBtn").onclick = () => {
-    if (!navigator.geolocation) return alert("이 브라우저는 위치 기능을 지원하지 않아요");
+  // 내 위치로: 가장 가까운 가게의 동네를 자동 선택하고 카페·음식점·빵집을 모두 보여준다.
+  // auto=true(모바일에서 처음 열 때)면 조용히 시도하고, 거절·실패·너무 먼 곳이면 기본 화면(마포구)을 그대로 둔다.
+  function locate(auto) {
+    if (!navigator.geolocation) { if (!auto) alert("이 브라우저는 위치 기능을 지원하지 않아요"); return; }
     navigator.geolocation.getCurrentPosition((pos) => {
-      state.me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-      // 내 위치에서 가장 가까운 가게의 동네로 지역을 자동 선택하고, 카페·음식점·빵집은 모두 보여준다
-      const d2 = (p) => (p.lat - state.me.lat) ** 2 + ((p.lng - state.me.lng) * Math.cos(state.me.lat * Math.PI / 180)) ** 2;
+      const me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      const d2 = (p) => (p.lat - me.lat) ** 2 + ((p.lng - me.lng) * Math.cos(me.lat * Math.PI / 180)) ** 2;
       const near = ALL.reduce((b, p) => (!b || d2(p) < d2(b) ? p : b), null);
+      const km = near ? Math.sqrt(d2(near)) * 111 : Infinity;
+      if (auto && km > 25) return; // 가게가 하나도 없는 먼 지역이면 기본 화면 유지
+      state.me = me;
       $("#q").value = ""; $("#qClear").hidden = true;
       const where = !near ? {} : near.area === "서울"
         ? { area: ["서울"], region: [near.region], group: [] }
         : { area: ["서울 외"], group: [near.group], region: [] };
       set({ kind: [], cuisine: [], tag: [], q: "", ...where });
-      adapter.showMe(state.me.lat, state.me.lng);
-    }, () => alert("위치 권한을 허용하면 가까운 순으로 보여드려요"));
-  };
+      adapter.showMe(me.lat, me.lng);
+    }, () => { if (!auto) alert("위치 권한을 허용하면 가까운 순으로 보여드려요"); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
+  }
+  $("#locBtn").onclick = () => locate(false);
   $("#sheetBtn").onclick = (e) => { e.stopPropagation(); document.body.classList.toggle("sheet-open"); }; // 지도 클릭 핸들러(시트 닫기)로 번지지 않게
 
   // ───────── 새 댓글 알림 (종 모양)
@@ -455,6 +460,11 @@
   MapAdapter.create($("#map"), CFG).then((a) => {
     adapter = a; document.body.dataset.provider = a.provider;
     refresh(true); // 첫 화면은 홈(마포구)에 맞춰 이동
+    // 폰(모바일 화면)에서 처음 열면 네이버 지도처럼 현재 위치 기준으로 시작한다. 주소에 #가게가 있거나 위치를 막아 둔 경우는 제외
+    if (matchMedia("(max-width: 820px)").matches && !location.hash && !new URLSearchParams(location.search).has("noloc")) {
+      const go = () => locate(true);
+      if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: "geolocation" }).then((r) => { if (r.state !== "denied") go(); }).catch(go); else go();
+    }
     document.querySelector("#mapWrap").addEventListener("click", (e) => { if (!e.target.closest("#card")) document.body.classList.remove("sheet-open"); });
     const hash = decodeURIComponent(location.hash.slice(1));
     const p = ALL.find((x) => x.id === hash);
