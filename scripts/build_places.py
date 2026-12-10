@@ -97,6 +97,7 @@ def revisit_of(body: str):
     return None
 
 
+TIME = re.compile(r"\d{1,2} ?: ?\d{2}|\d{1,2}시 ?(?:~|-|부터)")
 INFO_LINE = re.compile(r"^(?:[\W_]*)(영업 ?시간|화장실|위치 ?정보|주차|재방문|휴무|휴일|브레이크|라스트|웨이팅|주소|전화|메뉴 ?가격)")
 MENU_KEY = re.compile(r"추천|필수|강추|시그니처|인기|대표|꼭 ?(?:먹|드)|맛있는|메뉴")
 PROVINCE = r"(?:서울|경기|인천|부산|대구|대전|광주|울산|세종|강원|충북|충남|전북|전남|경북|경남|제주)"
@@ -104,8 +105,8 @@ PROVINCE = r"(?:서울|경기|인천|부산|대구|대전|광주|울산|세종|�
 
 def check_lines(post):
     ex = [e for e in post["excerpt"] if e != post["title"] and not e.startswith(post["title"][:12])]
-    checks = [re.sub(r"^[✔✅☑️•\-\s]+", "", e) for e in ex if re.match(r"^[✔✅☑]", e)]
-    plain = [e for e in ex if not INFO_LINE.match(e) and len(e) >= 8]
+    checks = [re.sub(r"^[✔✅☑️•\-\s]+", "", e) for e in ex if re.match(r"^[✔✅☑]", e) and not TIME.search(e)]
+    plain = [e for e in ex if not INFO_LINE.match(e) and not TIME.search(e) and len(e) >= 8]
     return checks, plain
 
 
@@ -162,6 +163,8 @@ def load_info():
 
 def main():
     INFO = load_info()
+    RMF = Path(__file__).resolve().parent.parent / "data" / "removed.json"
+    REMOVED = {r["id"] for r in json.loads(RMF.read_text())} if RMF.exists() else set()
     posts = json.loads(RAW.read_text())
     ovr = json.loads(OVR.read_text()) if OVR.exists() else {}
     best, reviews = {}, {}
@@ -208,6 +211,9 @@ def main():
             "hours": (INFO.get(str(pid)) or {}).get("hours", []), "subway": (INFO.get(str(pid)) or {}).get("subway", []),
             "honest": "내돈내산" in text, "revisit": {"pct": revisit_pct(p)[0], "est": revisit_pct(p)[1]}, "category": cat,
         }
+    for pid in list(best):
+        if str(pid) in REMOVED:
+            del best[pid]
     for pid, p in best.items():
         p["reviews"] = reviews[pid]
         p.update(ovr.get(pid, {}))

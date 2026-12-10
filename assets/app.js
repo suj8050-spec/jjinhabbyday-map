@@ -23,7 +23,6 @@
   const blogLink = (url) => url;
 
   $("#blogLink").href = blogLink(CFG.BLOG_URL);
-  $("#countAll").textContent = ALL.length;
 
   // ───────── 필터 ─────────
   const distance = (a, b) => {
@@ -122,13 +121,20 @@
         <img loading="lazy" src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
         <div>
           <strong>${esc(p.name)}</strong>
-          <span class="sub">${subLabel(p)} · ${esc(p.region)}${p._d != null && state.me ? " · " + fmtD(p._d) : ""}</span>
+          <span class="sub">${subLabel(p)} · ${esc(p.region)}</span>
+          <span class="kw">${keyword(p)}</span>
         </div>
       </li>`).join("") || `<li class="empty">조건에 맞는 곳이 아직 없어요 🥲<br>필터를 풀어보세요</li>`;
     ol.querySelectorAll(".item").forEach((li) => (li.onclick = () => select(ALL.find((p) => p.id === li.dataset.id), true)));
   }
   // 카드·목록의 종류 표기: 맛집은 음식 종류만(양식), 카페·빵집은 그대로
-  const subLabel = (p) => (p.kind === "food" ? esc(p.cuisine && p.cuisine !== "기타" ? p.cuisine : "맛집") : p.kind === "cafe" ? "카페" : "빵집");
+  const subLabel = (p) => {
+    const t = p.tags || [];
+    if (p.kind === "food") return esc(p.cuisine && p.cuisine !== "기타" ? p.cuisine : "음식점");
+    if (p.kind === "bakery") return t.includes("선물") ? "선물하기 좋은 빵집" : t.includes("디저트") ? "디저트 · 베이커리" : "베이커리";
+    return t.includes("노트북") ? "작업하기 좋은 카페" : t.includes("커피") ? "커피 전문 카페" : t.includes("디저트") ? "디저트 카페" : t.includes("조용한") ? "조용한 카페" : t.includes("뷰·감성") ? "감성 카페" : "카페";
+  };
+  const keyword = (p) => esc(((p.summary || "").split(" · ")[0] || "").slice(0, 34));
   const DAYS = "일월화수목금토";
   const lineBadge = (l) => {
     const n = String(l.n || "");
@@ -179,7 +185,7 @@
         <div class="sub">${subLabel(p)} · ${esc(p.region)} ${p.honest ? '<span class="stamp">내돈내산</span>' : ""}</div>
         <h2>${esc(p.name)}</h2>
         ${revisitHtml(p.revisit)}
-        <p class="sum">${esc(p.summary)}</p>
+        ${p.summary ? `<p class="sum">${esc(p.summary)}</p>` : ""}
         <div class="info">${infoRows(p)}</div>
         <div class="cta">
           <a class="primary" href="${blogLink(p.url)}" target="_blank" rel="noopener">후기 보러가기 →</a>
@@ -280,8 +286,10 @@
   function refresh(fit = true) {
     const list = filtered();
     $("#countShown").textContent = `${list.length}곳 보는 중`;
+    const where0 = [...state.region, ...state.group].join("·") || state.area.join("·");
+    $("#tagline").innerHTML = `직접 다녀온 ${where0 ? `<mark>${esc(where0)}</mark> ` : ""}<b>${list.length}</b>곳만 콕콕!`;
     const where = [...state.region, ...state.group].join("·") || state.area.join("·");
-    $("#pickT").textContent = where ? `결정장애 온 날, ${where}에서 대신 골라드려요` : "결정장애 온 날, 대신 골라드려요";
+    $("#pickT").innerHTML = where ? `결정장애 온 날, <mark>${esc(where)}</mark>에서 대신 골라드려요` : "결정장애 온 날, 대신 골라드려요";
     renderChips(); renderList(list);
     adapter.setPlaces(list, (p) => select(p, false));
     if (state.activeId) adapter.setActive(state.activeId);

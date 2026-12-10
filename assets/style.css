@@ -184,6 +184,12 @@ footer small { display: block; font-size: 11px; color: var(--mute); white-space:
 .ico { width: 20px; height: 20px; display: block; }
 .rowbtn .tx b { font-weight: 400; }
 .rowbtn.static { cursor: default; }
-#locBtn { position: absolute; right: 10px; top: 96px; z-index: 5; width: 36px; height: 36px; border-radius: 8px; border: 1px solid #c9c9c9; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: pointer; padding: 6px; color: #444; }
+.searchrow { display: flex; gap: 8px; align-items: center; }
+.searchrow #q { flex: 1; min-width: 0; }
+#locBtn { flex: 0 0 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; cursor: pointer; padding: 9px; color: var(--ink); }
 #locBtn:hover { color: var(--pop); }
 .pick button { width: 100%; flex: 1 1 100%; }
+
+mark { background: linear-gradient(transparent 55%, #ffd84d 55%); color: inherit; padding: 0 2px; font-weight: 800; }
+.pick-t mark { background: #ff5a3c; color: #fff; border-radius: 6px; padding: 1px 6px; }
+.item .kw { display: block; font-size: 12.5px; color: #6b5a4b; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

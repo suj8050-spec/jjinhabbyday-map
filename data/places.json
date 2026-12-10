@@ -725,40 +725,6 @@
   "reviews": 1
  },
  {
-  "id": "1047755990",
-  "name": "오치교반 종로본점",
-  "address": "서울특별시 종로구 삼일대로20길 13 1층",
-  "lat": 37.5698176,
-  "lng": 126.9886511,
-  "placeId": "1047755990",
-  "tel": "0507-1408-6806",
-  "kind": "food",
-  "cuisine": "한식",
-  "tags": [
-   "혼밥",
-   "웨이팅"
-  ],
-  "region": "종로구",
-  "area": "서울",
-  "group": "서울",
-  "title": "종로3가 맛집 오치교반 종로본점 비린맛 없는 장어비빔밥 후기",
-  "url": "https://blog.naver.com/jjinhabbyday/224351342978",
-  "date": "2026-07-21",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNjA3MTlfMTY5/MDAxNzg0NDY2ODQ4NDY1.9zz_IouPvdABuRvywE_iaPlTXjoebPbnePipRjCZ3IAg.6XloM3xlH22GzbPTReeiASjxSX0OP1rc7VXZ4oHZLTkg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "종로 귀금속거리 근처 장어비빔밥 맛집 · 7번 구워내어 비릿함이 없는 장어",
-  "pick": "'한국식 장어비빔밥 + 비빔 고추장' 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1562184080",
   "name": "호안끼엠",
   "address": "서울특별시 마포구 동교로46길 42-9",
@@ -5345,39 +5311,6 @@
   "reviews": 1
  },
  {
-  "id": "1490841787",
-  "name": "노티드 강남역",
-  "address": "서울특별시 서초구 강남대로 429 3층",
-  "lat": 37.5008052,
-  "lng": 127.0257918,
-  "placeId": "1490841787",
-  "tel": "070-8869-9377",
-  "kind": "bakery",
-  "cuisine": "",
-  "tags": [
-   "디저트"
-  ],
-  "region": "서초구",
-  "area": "서울",
-  "group": "서울",
-  "title": "강남 카페 | 노티드 강남역 (핫한 두바이 도넛 & 진한 말차 도넛 내돈내산)",
-  "url": "https://blog.naver.com/jjinhabbyday/224157745614",
-  "date": "2026-01-27",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNjAxMjRfNzQg/MDAxNzY5MTkxMjE3NzA4.TiPFb7WAtQiuIft0I3_1xA4ipXzb9P_tD24IiwD6S7sg.0Mv5FnbpIm5SqmKBqPwCxIiy2I4EH8e8mb_W2cHz-Z0g.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "강남 디저트 카페 추천",
-  "pick": "두바이 초콜릿, 딸기 등 트렌디한 신메뉴가 많음",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": true,
-  "revisit": {
-   "pct": 85,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1992606492",
   "name": "쿄다이텐동",
   "address": "서울특별시 마포구 동교로38길 33 지1층 2호",
@@ -7724,39 +7657,6 @@
   "reviews": 1
  },
  {
-  "id": "1213912086",
-  "name": "숨바꼭질쿠키",
-  "address": "서울특별시 노원구 동일로178길 19-10 1층 숨바꼭질쿠키",
-  "lat": 37.621695,
-  "lng": 127.0757327,
-  "placeId": "1213912086",
-  "tel": "0507-1352-2685",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "디저트"
-  ],
-  "region": "노원구",
-  "area": "서울",
-  "group": "서울",
-  "title": "두바이쫀득쿠키 | 숨바꼭질쿠키 (내돈내산 솔직리뷰·공리단길 공릉도깨비시장 카페)",
-  "url": "https://blog.naver.com/jjinhabbyday/224105174821",
-  "date": "2025-12-11",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTEyMTBfMTcg/MDAxNzY1MzU5NDY2MjMz.hTjhWoHnCx6LE_YZqey-jXvw7I7k35g1azr_x47JaVYg.smH1kRZTrsLHAais5_WyaLCQSpfl3a4FQG8tl3v57Vgg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "피스타치오 덕후라면 무조건 좋아할 진한 풍미! · 태릉입구역 근처 쿠키 맛집",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": true,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1148866905",
   "name": "퀸즈베리도넛하우스 신당본점",
   "address": "서울특별시 중구 다산로19길 29 1층",
@@ -8924,40 +8824,6 @@
   "reviews": 1
  },
  {
-  "id": "2002854677",
-  "name": "아크 홍대점",
-  "address": "서울특별시 마포구 신촌로2길 5-8 1층",
-  "lat": 37.5577905,
-  "lng": 126.9278002,
-  "placeId": "2002854677",
-  "tel": null,
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "커피",
-   "조용한"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "홍대 연남동 카페 | 아크 홍대점 (말차라떼)",
-  "url": "https://blog.naver.com/jjinhabbyday/224077229608",
-  "date": "2025-11-19",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTExMTVfMTcx/MDAxNzYzMjE2NjMyNzA5.19xjhprnpALsQ2neiYES2uwlaCnQTS5vCo9iSaUSftog.UVWFzlcfvxKELDXyjIZtmUGpx-zqsjYfcDzoWcje60kg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "홍대입구역에서 가까움",
-  "pick": "조용하고 차분한 카페 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1300378937",
   "name": "팽페르뒤 연남",
   "address": "서울특별시 마포구 동교로38길 12 2층",
@@ -9403,39 +9269,6 @@
    "est": true
   },
   "category": "맛집/카페",
-  "reviews": 1
- },
- {
-  "id": "18662187",
-  "name": "청하식당",
-  "address": "서울특별시 종로구 자하문로10길 25",
-  "lat": 37.5794749,
-  "lng": 126.9728999,
-  "placeId": "18662187",
-  "tel": "02-730-6638",
-  "kind": "food",
-  "cuisine": "한식",
-  "tags": [
-   "혼밥"
-  ],
-  "region": "종로구",
-  "area": "서울",
-  "group": "서울",
-  "title": "종로구 경복궁역 맛집 | 청하식당 (50년 전통 서촌 한식 맛집 | 제육볶음·청국장 조합 강추)",
-  "url": "https://blog.naver.com/jjinhabbyday/224054525858",
-  "date": "2025-10-27",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTEwMjZfMjQ5/MDAxNzYxNDc4NDU2MzA3.vG8-nqpg1fTVZooDRuY339BYzFLvDnIuyzet-KiJkE4g.FmF-rs5zLlG59u50ViKSx1QpWHOAJp4ZcQa77VgBsJYg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "청국장, 제육볶음, 쭈꾸미볶음 인생 맛집 · 1974년부터 이어진 서촌의 집밥",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -9957,37 +9790,6 @@
   "reviews": 1
  },
  {
-  "id": "1290545531",
-  "name": "애월빵공장 가산점",
-  "address": "서울특별시 금천구 디지털로10길 37 아스크타워 S동",
-  "lat": 37.476961,
-  "lng": 126.8895798,
-  "placeId": "1290545531",
-  "tel": "0507-1342-4545",
-  "kind": "bakery",
-  "cuisine": "",
-  "tags": [],
-  "region": "금천구",
-  "area": "서울",
-  "group": "서울",
-  "title": "가디 카페 | 애월빵공장 가산점 (마리오아울렛 근처 대형 카페·월넛브레드)",
-  "url": "https://blog.naver.com/jjinhabbyday/224038612473",
-  "date": "2025-10-14",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTEwMTJfNDEg/MDAxNzYwMjQyNzgwODUy.G45HdFv27zKVKcSwhPSIGpPDljR_0kjj7UCDsoiYAyAg.YHrF3QCI87vdw-F9i8pA25Hcvx0_FhRNovuGqcqk0NEg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "제주 감성 가득한 베이커리 카페 · 현대아울렛 바로 옆, 쇼핑 후 들르기 딱",
-  "pick": "시그니처 월넛 브레드 & 시원한 아아 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 85,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1929517117",
   "name": "봉림대패 홍대점",
   "address": "서울특별시 마포구 양화로18안길 22 1층",
@@ -10255,43 +10057,6 @@
    "est": true
   },
   "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1845553891",
-  "name": "타키 합정점",
-  "address": "서울특별시 마포구 독막로 27 1층",
-  "lat": 37.548477,
-  "lng": 126.9165169,
-  "placeId": "1845553891",
-  "tel": "0507-1423-6881",
-  "kind": "food",
-  "cuisine": "일식",
-  "tags": [
-   "뷰·감성",
-   "혼밥",
-   "모임·회식",
-   "데이트",
-   "웨이팅"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "마포구 합정역 맛집 | 타키 합정점 (일본 감성 철판야끼 & 하이볼)",
-  "url": "https://blog.naver.com/jjinhabbyday/224035228287",
-  "date": "2025-10-09",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTEwMDhfNzUg/MDAxNzU5OTM0NDUzODE3.ghd99a7ZFKfyocxhgxtAZEikoBctPnoM-rNdyndulk8g.Zo-XCP3ui_OOAlN2Jko3yYoZUktcoKsVZggtarAZIHsg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "친구들이랑 회식, 데이트, 생일 모임 어디든 찰떡!",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -10922,40 +10687,6 @@
   "reviews": 1
  },
  {
-  "id": "1731578245",
-  "name": "코웍커즈 여의도샛강점",
-  "address": "서울특별시 영등포구 국제금융로8길 25 B1층 102호",
-  "lat": 37.5203231,
-  "lng": 126.9284866,
-  "placeId": "1731578245",
-  "tel": "0507-1317-2245",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [
-   "뷰·감성",
-   "혼밥"
-  ],
-  "region": "영등포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "영등포 여의도 맛집 | 코웍커즈 여의도샛강점 (여의도 샛강 다이어트 도시락·샐러드)",
-  "url": "https://blog.naver.com/jjinhabbyday/224019257820",
-  "date": "2025-09-24",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA5MjNfMTMx/MDAxNzU4NjI4Mjg3NDY3.eAgK0pXldaa4APkxF8-jqnAiUYciGlIz6i99hPWtfMAg.6dRacodPDfJXBoSxyRBbKgWWx53KJJ-rnMQ5LqFKpmQg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "건강하면서도 푸짐한 다이어트 한 끼 · 혼밥하기 좋은 깔끔한 분위기",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 95,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1916597325",
   "name": "바이앤드커피",
   "address": "서울특별시 마포구 잔다리로3안길 44 2층 우측호, 3층",
@@ -11039,39 +10770,6 @@
    "est": true
   },
   "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1117290857",
-  "name": "아야멘 홍대점",
-  "address": "서울특별시 마포구 동교로 220-5 1층",
-  "lat": 37.5596318,
-  "lng": 126.9241798,
-  "placeId": "1117290857",
-  "tel": "0507-1337-8739",
-  "kind": "food",
-  "cuisine": "일식",
-  "tags": [
-   "혼밥"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "홍대 연남동 맛집 | 아야멘 홍대점 (혼밥·직장인 점심 메뉴 추천)",
-  "url": "https://blog.naver.com/jjinhabbyday/224006477900",
-  "date": "2025-09-22",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA5MTNfNTkg/MDAxNzU3NzM5NzIyMjMz.jBMiH9r5oN8jt-W6YJEHbCwg7XHJDW4I1Dk9W8J55pgg.8bY15dliK0QmmV3-kia5mtSD0z-VwV2xIqnwE8zO4X0g.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "혼밥하기 좋은 홍대 라멘집 · 쇼유는 진하고 담백, 시오는 깔끔하고 시원",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -11213,39 +10911,6 @@
   "honest": false,
   "revisit": {
    "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1271021223",
-  "name": "본가집춘천닭갈비 연남점",
-  "address": "서울특별시 마포구 연희로1길 40-3 지1층",
-  "lat": 37.5606735,
-  "lng": 126.9260387,
-  "placeId": "1271021223",
-  "tel": "02-332-4788",
-  "kind": "food",
-  "cuisine": "일식",
-  "tags": [
-   "모임·회식"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "홍대 연남동 맛집 | 본가집춘천닭갈비 연남점 (치즈+우동사리+볶음밥까지 완벽 코스)",
-  "url": "https://blog.naver.com/jjinhabbyday/224005853668",
-  "date": "2025-09-17",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA5MTJfMTYx/MDAxNzU3NjgyMTgzNDUw.dCxUOr1QLFTM-QNAd4M0r2MD3_H__8cI5wq58ONMfh4g.Rvs1Q3GM33ivlDwCIYrpTkxtY5ILGBv94eEvY_XErpIg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "볶음밥까지 먹어야 완벽한 마무리 · 치즈 닭갈비 + 우동사리 조합은 무조건",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 95,
    "est": true
   },
   "category": "서울 맛집",
@@ -11784,39 +11449,6 @@
   "reviews": 1
  },
  {
-  "id": "1871154622",
-  "name": "카츠공방 충무로역점",
-  "address": "서울특별시 중구 필동로 3 1층",
-  "lat": 37.5612527,
-  "lng": 126.9961443,
-  "placeId": "1871154622",
-  "tel": "0507-1374-2588",
-  "kind": "food",
-  "cuisine": "일식",
-  "tags": [
-   "혼밥"
-  ],
-  "region": "중구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 중구 | 충무로역] 카츠공방 충무로역점 (데미그라스카츠 솔직리뷰 | 동국대학교 근처 맛집 추천)",
-  "url": "https://blog.naver.com/jjinhabbyday/223980864351",
-  "date": "2025-09-05",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA4MjNfMjQ2/MDAxNzU1OTQ3OTYyNDYx.Ym2Yf3sUWcWGJojZm1Xbpl_CTehA3o1wpKph7IA-uoQg.Z95Nvjgz2u361ePlWOgU0gIRUIZI-aD7BdAHq6Xzgqkg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "충무로역 1분 거리 맛집",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 95,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1351670584",
   "name": "성산봄죽칼국수 성산점",
   "address": "제주특별자치도 서귀포시 성산읍 해맞이해안로 2725",
@@ -11834,7 +11466,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223991636003",
   "date": "2025-09-04",
   "thumb": "https://blogthumb.pstatic.net/MjAyNTA5MDFfMjQw/MDAxNzU2NzI5MTcwNTUx.ODHU3b_cdczni6x-c88Ki8xBHtefLHoywgSZWapgbNkg.Emt6gJFY8wr1SJXlX6XCVI9MiApRhLPc-gojMs-0Vewg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "JTBC 드라마 런온 촬영지 · 오전 7시부터 아침식사 가능",
+  "summary": "JTBC 드라마 런온 촬영지 · 스누피가든, 빛의 벙커, 우도 근처",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -13263,40 +12895,6 @@
   "reviews": 1
  },
  {
-  "id": "1850642692",
-  "name": "니커버커베이글 잠실점",
-  "address": "서울특별시 송파구 석촌호수로 268 1층 109~112호",
-  "lat": 37.5097487,
-  "lng": 127.1056523,
-  "placeId": "1850642692",
-  "tel": "0507-1393-8808",
-  "kind": "bakery",
-  "cuisine": "",
-  "tags": [
-   "디저트",
-   "웨이팅"
-  ],
-  "region": "송파구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 송파] 니커버커베이글 잠실점 (뉴욕에서 날아온 베이글 | 서울 3대 베이글 | 석촌호수 카페 추천)",
-  "url": "https://blog.naver.com/jjinhabbyday/223964845682",
-  "date": "2025-08-11",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA4MDlfMTE2/MDAxNzU0NzIyMDEyMTA4.-d9lY1yTl4L1YB2CULYM1LDcNYezY4o12LaG6-padi4g.9098mDFns0xOq-yshlaSLMksizZadnJ3DxoJWp4IG3gg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "뉴욕 타임즈 선정 베이글 · 서울 3대 베이글 맛집",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "36132719",
   "name": "이케아 광명점",
   "address": "경기도 광명시 일직로 17 IKEA광명점",
@@ -13314,8 +12912,8 @@
   "url": "https://blog.naver.com/jjinhabbyday/223957539593",
   "date": "2025-08-08",
   "thumb": "https://blogthumb.pstatic.net/MjAyNTA4MDNfMTAx/MDAxNzU0MjE2OTQ5MTkz.TsKpJAd3cwS-_CCMCuqX2MXIEDEpXWRW0X1kxVzaT3Mg.6yX8InMB_VBz-9hm95T5DK8FhoOVPzfYKzTGSTOcWkAg.PNG/%C1%A6%C7%B0_%BA%E4%C6%BC_%BD%E6%B3%DA_%BA%B9%BB%E7%BA%BB.png?type=w2",
-  "summary": "이케아 레스토랑 오전 9시 30분 오픈 · 이케아 레스토랑 '닭고기 스테이크' 추천",
-  "pick": "주말 방문 시 오전 10시~11시 사이 방문 추천",
+  "summary": "이케아 레스토랑 오전 9시 30분 오픈",
+  "pick": "이케아 레스토랑 '닭고기 스테이크' 추천",
   "hoursText": null,
   "hours": [
    {
@@ -13373,40 +12971,6 @@
    "est": true
   },
   "category": "맛집/카페",
-  "reviews": 1
- },
- {
-  "id": "1204218359",
-  "name": "연남동 아메리칸 하우스",
-  "address": "서울특별시 마포구 동교로38길 23 1층 아메리칸 하우스 연남",
-  "lat": 37.5618484,
-  "lng": 126.9254958,
-  "placeId": "1204218359",
-  "tel": "0507-1306-7729",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "커피",
-   "뷰·감성"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 연남동 아메리칸 하우스 (브런치 카페 추천 | 빠네 맛집)",
-  "url": "https://blog.naver.com/jjinhabbyday/223948141708",
-  "date": "2025-08-07",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA3MjZfMjI4/MDAxNzUzNTM3MjQ1ODMx.ym_mSx71yE-ueSLpCdspWi0zQ49zbaINuPZ0GglxwBMg.pJ_yuiOLJvvwBObBsDaOldMcji4F1RALfkVlzK4atqog.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "연남동 브런치의 끝판왕",
-  "pick": "'아메리칸 브레드 볼' 강추",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 95,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -14128,7 +13692,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223938980970",
   "date": "2025-07-25",
   "thumb": "https://blogthumb.pstatic.net/MjAyNTA3MTlfMTU5/MDAxNzUyODUwODQ1NzM1.t_dOa46S1YpkqoG3oxVvLeBpNrKlav2--ZwyVILalaIg.-D1UzdWxBiGsOGCRxUy0o9fYy71XX_Ik48Bro3CU9WYg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "10:00 ~ 14:00 런치 할인 · 느끼하지 않고, 고기 질도 훌륭",
+  "summary": "느끼하지 않고, 고기 질도 훌륭 · 조용한 골목에 있어 혼밥도 부담 없음",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -15434,7 +14998,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223907952855",
   "date": "2025-06-24",
   "thumb": "https://blogthumb.pstatic.net/MjAyNTA2MjJfOCAg/MDAxNzUwNTkxODkyMzM5.aknHWU_mhoJQXFbQQLinnZH4uvWC1f9nzcx5InK6Fqgg.c6MS3nDeok3EEYE_0QLML0BPFrr01GtEdLzjToaXWJMg.PNG/%C1%A6%C7%B0_%BA%E4%C6%BC_%BD%E6%B3%DA.png?type=w2",
-  "summary": "10:00-24:000 · 경기 의정부시 시민로19번길 22-9 1층 그릭당",
+  "summary": "경기 의정부시 시민로19번길 22-9 1층 그릭당 · 오늘은 무가당에 수분 함량이 적어,",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -15810,37 +15374,6 @@
    "est": true
   },
   "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1858722325",
-  "name": "치즈당 낙성대역점",
-  "address": "서울특별시 관악구 남부순환로 1921-1 1층 102호",
-  "lat": 37.4775891,
-  "lng": 126.9628935,
-  "placeId": "1858722325",
-  "tel": "0507-1469-8334",
-  "kind": "bakery",
-  "cuisine": "",
-  "tags": [],
-  "region": "관악구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[베이커리 | 관악구 | 낙성대역] 치즈당 낙성대역점 (대왕 카스테라 맛집)",
-  "url": "https://blog.naver.com/jjinhabbyday/223896202734",
-  "date": "2025-06-12",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA2MTFfNzMg/MDAxNzQ5NjQ1MjEyMjQ5.Qjb0fQdRo3DgcHQKDBI9AZVCE5rZGfuxiW2XtKxQ7xYg.GTUPCAsU2zC1JU3e37UOrWlICI7wt0OGR87OxSP5A_0g.PNG/%C1%A6%C7%B0_%BA%E4%C6%BC_%BD%E6%B3%DA.png?type=w2",
-  "summary": "11:00 - 21:30 · 서울 관악구 남부순환로 1921-1 1층 102호",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "간식",
   "reviews": 1
  },
  {
@@ -16670,72 +16203,6 @@
   "reviews": 1
  },
  {
-  "id": "1007129024",
-  "name": "원더트위스트 현대시티아울렛 동대문점",
-  "address": "서울특별시 중구 장충단로13길 20 지하2층",
-  "lat": 37.5689651,
-  "lng": 127.0076312,
-  "placeId": "1007129024",
-  "tel": null,
-  "kind": "bakery",
-  "cuisine": "",
-  "tags": [
-   "디저트"
-  ],
-  "region": "중구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 중구] 원더트위스트 현대시티아울렛 동대문점 (겉바속쫀 꽈배기의 정석 | 설탕 대신 스테비아 사용 | 동대문 디저트 추천)",
-  "url": "https://blog.naver.com/jjinhabbyday/223876717159",
-  "date": "2025-05-26",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA1MjRfMTEg/MDAxNzQ4MDkzNTg5NzQy.m3_L0PG24fhRPV48-PTj4dBgyxR097vvP3wAG5iso9Yg.Iv3Zd8Ov6k1_KBUdWL6T5BLYjzSx0h6Enq_ZsiNyS2Ig.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "기름기 ZERO! 오븐처럼 바삭한 꽈배기 · 부담 없는 가격, 만족은 두 배",
-  "pick": "겉보다 속! 반죽이 맛있는 꽈배기집",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1902874356",
-  "name": "제스티살룬 연남",
-  "address": "서울특별시 마포구 연희로 31 연남빌딩 지층 제스티살룬",
-  "lat": 37.5616611,
-  "lng": 126.9267907,
-  "placeId": "1902874356",
-  "tel": "0507-1446-2622",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [
-   "혼밥"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 제스티살룬 연남 (이영자 추천 맛집 | 연남동 수제버거)",
-  "url": "https://blog.naver.com/jjinhabbyday/223869951698",
-  "date": "2025-05-22",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA1MTlfMTYz/MDAxNzQ3NTgwNzE5ODg2.iect1GNNtyvpy7Nn7p9e8BfibnSgXLsmy6bncm4g9N8g.WheZLjYDElqu2KURQQDxDYI7gbkf1QOSyxa8qEb6Q4Eg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "탱글한 새우가 살아있는, 제스티살룬 새우버거 · 이영자 추천 맛집",
-  "pick": "연남동 수제버거 맛집 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1133049892",
   "name": "육회바른연어 홍대점",
   "address": "서울특별시 서대문구 신촌로 21 1층",
@@ -16876,40 +16343,6 @@
    "est": true
   },
   "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1968951094",
-  "name": "산산 베이커리 카페 서촌",
-  "address": "서울특별시 종로구 자하문로 81",
-  "lat": 37.5832594,
-  "lng": 126.9701062,
-  "placeId": "1968951094",
-  "tel": "0507-1408-7568",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "노트북",
-   "조용한"
-  ],
-  "region": "종로구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 종로] 산산 베이커리 카페 서촌 (노트북하기 좋은 카페 | 경복궁/청와대 카페)",
-  "url": "https://blog.naver.com/jjinhabbyday/223869784789",
-  "date": "2025-05-19",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA1MThfNTEg/MDAxNzQ3NTY3NzYwMTAz.6uS2ZexpOWT-G4VYIRYOMqOojRo85qY2RTmR6nkB7Rwg.RyKilfSmPtJQR4ewSLxqS8nIKG4V5VEpL5mF7wTfa_cg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "서촌, 경복궁, 청와대 근처 대형 카페",
-  "pick": "시그니처 메뉴; 북악산 라떼, 인왕산 라떼",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 카페",
   "reviews": 1
  },
  {
@@ -17060,37 +16493,6 @@
   "reviews": 1
  },
  {
-  "id": "1954802485",
-  "name": "퍼먼트 안국",
-  "address": "서울특별시 종로구 창덕궁1길 36 1층",
-  "lat": 37.5794134,
-  "lng": 126.9872457,
-  "placeId": "1954802485",
-  "tel": "0507-1441-7846",
-  "kind": "bakery",
-  "cuisine": "",
-  "tags": [],
-  "region": "종로구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 종로] 퍼먼트 안국 (북촌 베이커리 카페 | 카스테라 퀸아망 | 빵지순례)",
-  "url": "https://blog.naver.com/jjinhabbyday/223861605871",
-  "date": "2025-05-14",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA1MTBfMTA5/MDAxNzQ2ODg2MTU5NTY5.QzLg9306EhDKthrJrZzzIqsvsoSBqbIyCELSAx9c-Zwg.VyRQa784xDgpM4HIygUJPGFUjdIypp16y73Mj7c8EOMg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "북촌 산책 중 방문하기 좋은 카페 · 매일 아침, 정성껏 구운 빵이 가득한 베이커리 카페",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "17929286",
   "name": "티테라피",
   "address": "서울특별시 종로구 윤보선길 74",
@@ -17168,41 +16570,6 @@
   "revisit": {
    "pct": 10000,
    "est": false
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1468216098",
-  "name": "카페리",
-  "address": "서울특별시 서대문구 신촌로 11-5 1층",
-  "lat": 37.5586719,
-  "lng": 126.9282951,
-  "placeId": "1468216098",
-  "tel": null,
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "노트북",
-   "뷰·감성",
-   "조용한"
-  ],
-  "region": "서대문구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 카페리 (신상 카페 | 연트럴파크 근처 동교동 신상 카페)",
-  "url": "https://blog.naver.com/jjinhabbyday/223861171788",
-  "date": "2025-05-12",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA1MTBfODgg/MDAxNzQ2ODU2NTg2MTI3.eXNPNh6g3i6tnvQVoGNzF8s8CHNm-0IVc15i96oLJegg.W4WGVJZLVJfzhKWv9DflmnKSbWkP2IuEgJ3vsnkTkBUg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "넓고 쾌적하고 조용한 카페",
-  "pick": "여름에 마시기 좋은 '큰일라토' 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 80,
-   "est": true
   },
   "category": "서울 카페",
   "reviews": 1
@@ -17480,40 +16847,6 @@
   "honest": false,
   "revisit": {
    "pct": 80,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1510998772",
-  "name": "코야코히",
-  "address": "서울특별시 마포구 월드컵북로1길 74 1층",
-  "lat": 37.5534719,
-  "lng": 126.9178015,
-  "placeId": "1510998772",
-  "tel": "0507-1334-5583",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "디저트",
-   "조용한"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 합정] 코야코히 (책 읽기 좋은 조용한 카페)",
-  "url": "https://blog.naver.com/jjinhabbyday/223844342825",
-  "date": "2025-04-24",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA0MjdfNTEg/MDAxNzQ1NjgzMzA0Nzg4.xfv2vPHwidPGx738Zmp3xgoWIE6XG6ME9Zz5_qUIGQMg.MaE7wYR74L4fHMrWmijf-E3A7j_M4rpurBpIkUwvFUgg.PNG/%BD%E6%B3%D7%C0%CF.png?type=w2",
-  "summary": "합정역 2번 출구 도보 5분 · 홍대입구역 1번 출구 도보 10분",
-  "pick": "상큼한 소르베 디저트 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
    "est": true
   },
   "category": "서울 카페",
@@ -18023,39 +17356,6 @@
   "reviews": 1
  },
  {
-  "id": "1840055599",
-  "name": "쥬리스 크림하우스 연남",
-  "address": "서울특별시 마포구 동교로46길 42-24 2층",
-  "lat": 37.561697,
-  "lng": 126.9265566,
-  "placeId": "1840055599",
-  "tel": "0507-1411-7707",
-  "kind": "bakery",
-  "cuisine": "",
-  "tags": [
-   "디저트"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대 | 연남동] 쥬리스 크림하우스 연남 (디저트 맛집 | 컵케이크)",
-  "url": "https://blog.naver.com/jjinhabbyday/223826795707",
-  "date": "2025-04-09",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA0MDhfMjI3/MDAxNzQ0MTIyMzQ5ODky.P9v1mDghUqw2ucnuXVG4sENkzAZGH_eX1X1LqTvhWtcg.HZdc8w39Wzf3rfUSCq_Ou95XI5vGYcH5Jf9ezgigpIgg.JPEG/IMG_7719.jpg?type=w2",
-  "summary": "사진 찍기 좋은 인스타 핫플",
-  "pick": "맛있는 디저트가 있는 카페",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1102241191",
   "name": "카츠디나인 신대방삼거리 본점",
   "address": "서울특별시 동작구 국사봉1길 12-5 1층",
@@ -18139,39 +17439,6 @@
    "est": true
   },
   "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1194549474",
-  "name": "펠어커피초코 노원점",
-  "address": "서울특별시 노원구 상계로3길 15 105호",
-  "lat": 37.6568368,
-  "lng": 127.0622018,
-  "placeId": "1194549474",
-  "tel": "0507-1414-3738",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "디저트"
-  ],
-  "region": "노원구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 노원] 펠어커피초코 노원점 (겉바속쫀 샌드쿠키 | 선물하기 좋은 디저트 추천 | 발렌타인 선물)",
-  "url": "https://blog.naver.com/jjinhabbyday/223822525380",
-  "date": "2025-04-05",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTA0MDRfMzcg/MDAxNzQzNzY4MzE4MDgy.mugPdKHatxExRD6HxcrY3gV8gnnJuCpLt7B1VMz529wg.SxECDLSQCaUTeYx42vOJpACi1v7QujPNajB-CJYly4Yg.JPEG/IMG_7278.jpg?type=w2",
-  "summary": "가벼운 집들이 선물로 강추 · 배달 가능 디저트 카페",
-  "pick": "기분을 UP시켜주는 '트리플베리, 솔티드카라멜' 핵강추",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 카페",
   "reviews": 1
  },
  {
@@ -19118,40 +18385,6 @@
   "reviews": 1
  },
  {
-  "id": "1161491510",
-  "name": "베따",
-  "address": "서울특별시 마포구 동교로46길 25 2, 3층",
-  "lat": 37.5623186,
-  "lng": 126.9261791,
-  "placeId": "1161491510",
-  "tel": "0507-1372-6561",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [
-   "모임·회식",
-   "데이트"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 베따 (연남동 양식 추천 | 인생 뇨끼 | 입에서 녹는 한우 스테이크)",
-  "url": "https://blog.naver.com/jjinhabbyday/223804165340",
-  "date": "2025-03-21",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTAzMTlfMiAg/MDAxNzQyMzg3MTIyMDg0.AgA2hW4OY20WyZ7C0u48ARFV1sbzyTmfPGaJEpQ4f2og.m5ajMv12kZeD-ve3Qo_k6NCBzoLXHhDJAkduke2G1BUg.JPEG/IMG_6659.jpg?type=w2",
-  "summary": "같이 방문한 동료들의 총평: 간을 기가맥히게 맞추신다",
-  "pick": "데이트 장소 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1516563685",
   "name": "헬로팬 홍대점",
   "address": "서울특별시 마포구 와우산로29라길 21 지층 102호",
@@ -19913,40 +19146,6 @@
    "est": true
   },
   "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1868894168",
-  "name": "솔트 포레스트",
-  "address": "서울특별시 마포구 동교로46길 18-3 1층 솔트 포레스트",
-  "lat": 37.5621237,
-  "lng": 126.9256913,
-  "placeId": "1868894168",
-  "tel": "0507-1333-1111",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "커피",
-   "조용한"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 솔트 포레스트 (소금 커피 맛집 | 조용한 카페 추천)",
-  "url": "https://blog.naver.com/jjinhabbyday/223781062067",
-  "date": "2025-03-06",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTAzMDJfOTYg/MDAxNzQwOTExMTQ3NTMz.aJ7al8gcz_SXBkth0f0QCvpsDTebQqcRcMkKFXTDgIIg.PS7XGH3zFwbIIi2eY04nK9uzFWMhgLOTyZA0s5XE7B0g.JPEG/IMG_5643.jpg?type=w2",
-  "summary": "조용한 골목 속, 특별한 커피 한 잔 · 솔트커피 핵추천",
-  "pick": "솔트 포레스트의 시그니처 '소금 크림'",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 95,
-   "est": true
-  },
-  "category": "서울 카페",
   "reviews": 1
  },
  {
@@ -20804,39 +20003,6 @@
   "honest": false,
   "revisit": {
    "pct": 80,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1870183298",
-  "name": "플디 도산점",
-  "address": "서울특별시 강남구 압구정로42길 24-5 로비스빌딩 4층",
-  "lat": 37.5272633,
-  "lng": 127.0346097,
-  "placeId": "1870183298",
-  "tel": "0507-1326-6341",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "디저트"
-  ],
-  "region": "강남구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 압구정로데오] 플디 도산점 (도산공원 디저트 카페)",
-  "url": "https://blog.naver.com/jjinhabbyday/223754427316",
-  "date": "2025-02-14",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTAyMDlfNDEg/MDAxNzM5MDk5OTUwNTY2.py8UYZG1TWeceFpzF8R_GuJtfHIMfyDWEn8UQR0ZRb4g.gAmF3ar8WmlSU-h8TdvqW2EjFfUl2-vLHQaVO57Fo3gg.JPEG/IMG_4664.jpg?type=w2",
-  "summary": "호텔 출신 파티시에들이 선보이는",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 70,
    "est": true
   },
   "category": "서울 카페",
@@ -22100,40 +21266,6 @@
   "reviews": 1
  },
  {
-  "id": "135080827",
-  "name": "수부니흐",
-  "address": "서울특별시 마포구 동교로38길 35 2층",
-  "lat": 37.5613297,
-  "lng": 126.9258374,
-  "placeId": "135080827",
-  "tel": "02-335-7472",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [
-   "모임·회식",
-   "데이트"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 수부니흐 (비프 웰링턴 맛집 | 6가지 메뉴 솔직 리뷰 | 데이트 장소 추천)",
-  "url": "https://blog.naver.com/jjinhabbyday/223722924782",
-  "date": "2025-01-14",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTAxMTFfNDMg/MDAxNzM2NjAyMDEzNTkx._xruK5wIc0RLT9EaXb31lc3hVC2qEgjMVdxTmja3h-cg.kG7JvxLRwxF2nsw7fJrfJBeytPUR8Q9BTY6sE318hDUg.JPEG/IMG_2391.jpg?type=w2",
-  "summary": "비프 웰링턴 맛집 · 연남동 데이트 장소",
-  "pick": "모임 장소 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1686401212",
   "name": "크레스타운 논현세관사거리점",
   "address": "서울특별시 강남구 언주로 652 1층 크레스타운커피",
@@ -22375,39 +21507,6 @@
   "reviews": 1
  },
  {
-  "id": "1270175094",
-  "name": "분짜라붐 가산디지털역점",
-  "address": "서울특별시 금천구 디지털로9길 47 1층 102호 분짜라붐",
-  "lat": 37.4796423,
-  "lng": 126.8860319,
-  "placeId": "1270175094",
-  "tel": "0507-1474-7037",
-  "kind": "food",
-  "cuisine": "아시안",
-  "tags": [
-   "모임·회식"
-  ],
-  "region": "금천구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 금천] 분짜라붐 가산디지털역점 (쌀국수 맛집 | 베트남 음식 전문점)",
-  "url": "https://blog.naver.com/jjinhabbyday/223714944584",
-  "date": "2025-01-08",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTAxMDVfMTA5/MDAxNzM2MDAyOTMzMzEw.YYZYHyQk6tfkMm1MQcl3feGAcLG1djn9RbPUJWFq9Ckg.lqVXs9f3rQb81JzqNOpvFOZ4tU8Ma83FI7jCtplc5PQg.JPEG/IMG_1937.jpg?type=w2",
-  "summary": "반꿔이 추천 · 세트 메뉴 추천",
-  "pick": "연말, 신년 회식 장소 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1398978539",
   "name": "아란",
   "address": "서울특별시 용산구 백범로 324-1 1층",
@@ -22573,76 +21672,6 @@
   "reviews": 1
  },
  {
-  "id": "1565396815",
-  "name": "리파인 연남점",
-  "address": "서울특별시 마포구 동교로 265 2층",
-  "lat": 37.5633606,
-  "lng": 126.925275,
-  "placeId": "1565396815",
-  "tel": "0507-1366-2979",
-  "kind": "food",
-  "cuisine": "한식",
-  "tags": [
-   "뷰·감성",
-   "모임·회식",
-   "데이트"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 리파인 연남점 (연말/신년 모임 장소 | 분위기 좋은 데이트 장소 | 10가지 메뉴 솔직리뷰)",
-  "url": "https://blog.naver.com/jjinhabbyday/223711932425",
-  "date": "2025-01-03",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTAxMDFfMjA0/MDAxNzM1NzMwMDUzODQz.C6Gq1hV4jUlC1L9QTseyn-2LvgpzG8Yky2dy4Tatjtsg.1kfvhJYhX4PJ-nC7EWh3GvpqUjIL1QB_ESEMj7W-mmUg.JPEG/IMG_1673.jpg?type=w2",
-  "summary": "연말, 신년 회식 장소 추천",
-  "pick": "청모 장소 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 70,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1257366371",
-  "name": "구테로이테 언주시그니처점",
-  "address": "서울특별시 강남구 봉은사로 203 1층",
-  "lat": 37.507643,
-  "lng": 127.0342884,
-  "placeId": "1257366371",
-  "tel": "0507-2093-6465",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "노트북",
-   "커피",
-   "디저트"
-  ],
-  "region": "강남구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 언주] 구테로이테 언주시그니처점 (에스프레소 바 | 노트북하기 좋은 카페)",
-  "url": "https://blog.naver.com/jjinhabbyday/223711767252",
-  "date": "2025-01-02",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNTAxMDFfODQg/MDAxNzM1NzIzNDYyMzAz.hCx0y-DrIKqSr0omtb6Daw04TWNI9GPltMs16fPwNDkg.Opr1LGB5hoehn5t4BB7dC0xrhW9UMyNuRKJK5b9n4pcg.PNG/IMG_1631.png?type=w2",
-  "summary": "다양한 디저트 있음 · 언주역 4번 출구 10초컷",
-  "pick": "커피가 맛있는 에스프레소 전문점",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 85,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1061508391",
   "name": "파란만잔 가산역점",
   "address": "서울특별시 금천구 가산디지털1로 181 116호",
@@ -22726,102 +21755,6 @@
    "est": true
   },
   "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1134308512",
-  "name": "육면달",
-  "address": "서울특별시 마포구 동교로 266-8 지1층 102호",
-  "lat": 37.5629861,
-  "lng": 126.9256597,
-  "placeId": "1134308512",
-  "tel": "0507-1401-1454",
-  "kind": "food",
-  "cuisine": "기타",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 육면달 (홍대 근처 5년차 직장인이 강력 추천하는 맛집)",
-  "url": "https://blog.naver.com/jjinhabbyday/223682756904",
-  "date": "2024-12-04",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDEyMDRfMTIg/MDAxNzMzMzEzMDMzMTY1.rlVBHQIzLfdON9HQgdbEY7SLdF0x33mEcnGwI9kUZ-sg.768EnVIoOBwi2HGJNvrJm8hsgnpHD5blJ0g5Y9Js9fcg.JPEG/IMG_1328.jpg?type=w2",
-  "summary": "갓김치 핵 맛있음",
-  "pick": "고들면 강추",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1860237232",
-  "name": "타코파파 신촌점",
-  "address": "서울특별시 서대문구 연세로7안길 2 1층 타코파파",
-  "lat": 37.5577453,
-  "lng": 126.9364026,
-  "placeId": "1860237232",
-  "tel": "0507-1376-9563",
-  "kind": "food",
-  "cuisine": "아시안",
-  "tags": [],
-  "region": "서대문구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 신촌] 타코파파 신촌점 (타코야끼 맛집 추천)",
-  "url": "https://blog.naver.com/jjinhabbyday/223670603884",
-  "date": "2024-11-23",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDExMjJfNDUg/MDAxNzMyMjg0NTE2OTk2.f9qQdfQjUhYkbdF3A050_UtQtPLcFtaaIc2gA-IGWEUg.5kOjLfiV_p8yKHFNzczHmYayoG0C2xPOND3OWFmN6Zkg.JPEG/IMG_0899.jpg?type=w2",
-  "summary": "새벽 3시까지 운영 · 신촌역 2번 출구 도보 5분",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1133181516",
-  "name": "호랭이반점 가산디지털단지역점",
-  "address": "서울특별시 금천구 가산디지털1로 165 가산비지니스센터 105호",
-  "lat": 37.4802191,
-  "lng": 126.8809806,
-  "placeId": "1133181516",
-  "tel": "0507-1366-2952",
-  "kind": "food",
-  "cuisine": "중식",
-  "tags": [
-   "혼밥",
-   "가성비"
-  ],
-  "region": "금천구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 금천] 호랭이반점 가산디지털단지역점 (혼밥 가능 | 가디 맛집 추천 | 가디 중식당)",
-  "url": "https://blog.naver.com/jjinhabbyday/223664077334",
-  "date": "2024-11-18",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDExMTdfMTg3/MDAxNzMxODM4MDU2NDcx.0dRA7zFTn-OEEJeWE1n2W65T_SWsCTRBkiu_PJaC8Qwg.tR3F9Y2W72Mt3yqcBu0SDPnFhIjGkUiCx-WfJr02xlgg.JPEG/IMG_0813.jpg?type=w2",
-  "summary": "생맥주 1,900원 · 가산디지털단지역 5분 거리",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -22987,37 +21920,6 @@
    "est": true
   },
   "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1783119925",
-  "name": "메종두스",
-  "address": "서울특별시 마포구 연희로 19 1층",
-  "lat": 37.5605927,
-  "lng": 126.9264428,
-  "placeId": "1783119925",
-  "tel": "0507-1374-1572",
-  "kind": "bakery",
-  "cuisine": "",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[홍대 | 카페] 메종두스 (빵지순례 코스 | 브런치 카페 추천 | 하드빵, 깜빠뉴)",
-  "url": "https://blog.naver.com/jjinhabbyday/223654945871",
-  "date": "2024-11-11",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDExMTBfMjU4/MDAxNzMxMjQ0NTI5Nzk2.jGxYBUbI6vS6x2LSaj2nsvu1-FRYXpLPfWgLCUCW4PUg.EaUyeATIluWXZdzbFWwKj3ylPClD002NEqL64FdaBjUg.JPEG/IMG_0476.jpg?type=w2",
-  "summary": "깜빠뉴 종류가 굉장히 많음 · 먹고갈 수 있는 좌석 있음",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 70,
-   "est": true
-  },
-  "category": "서울 카페",
   "reviews": 1
  },
  {
@@ -23829,108 +22731,6 @@
   "reviews": 1
  },
  {
-  "id": "35150642",
-  "name": "돈파스팔레 연남동",
-  "address": "서울특별시 마포구 동교로38안길 18 1층",
-  "lat": 37.5622394,
-  "lng": 126.925103,
-  "placeId": "35150642",
-  "tel": "0507-1403-3471",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 돈파스팔레 연남동(여러 방송에 출연한 파스타 맛집 | 백종원 3대 천왕, 놀라운 토요일, 돈쭐 etc)",
-  "url": "https://blog.naver.com/jjinhabbyday/223612737391",
-  "date": "2024-10-10",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDEwMDlfMjA4/MDAxNzI4NDU1NzI2Mzc3.rbJeRoMzorqjlmcoLgM71QU8brni9b2qWunETtb-p7Ug.jKWKmW2s6_oJLHDpBAP2FxRSEpDgSPzhZp7Fuw9oiSog.JPEG/IMG_9043.jpg?type=w2",
-  "summary": "오직 돈파스팔레에서만 만날 수 있는 돈파스",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1158347317",
-  "name": "리파인 성신여대점",
-  "address": "서울특별시 성북구 고려대로7길 74 B1층",
-  "lat": 37.5888189,
-  "lng": 127.0191754,
-  "placeId": "1158347317",
-  "tel": "0507-1336-4028",
-  "kind": "food",
-  "cuisine": "주점",
-  "tags": [
-   "뷰·감성",
-   "모임·회식",
-   "데이트",
-   "조용한"
-  ],
-  "region": "성북구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 성신여대] 리파인 성신여대점 (한식 다이닝바 | 와인바 추천 | 퓨전 한식 주점)",
-  "url": "https://blog.naver.com/jjinhabbyday/223601083977",
-  "date": "2024-09-30",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA5MjlfMTg1/MDAxNzI3NjE0NDM5Njky.CkhE2D2EVb0e65G-Ger0XojAu3TpW7k28nQTdOJID2Mg.qmTfuNbtJiKSxs4Jar0yTLXym_qQ2IuMGnYx5TP0IwEg.JPEG/IMG_8617.jpg?type=w2",
-  "summary": "네이버 예약 가능",
-  "pick": "분위기 좋은 데이트 장소 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1219761996",
-  "name": "로우머",
-  "address": "서울특별시 마포구 월드컵로13길 55-26",
-  "lat": 37.5542575,
-  "lng": 126.9064832,
-  "placeId": "1219761996",
-  "tel": "0507-1340-1175",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "커피",
-   "뷰·감성",
-   "조용한"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 망원] 로우머 (망원동 조용한 카페 추천)",
-  "url": "https://blog.naver.com/jjinhabbyday/223599469149",
-  "date": "2024-09-28",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA5MjhfMjIz/MDAxNzI3NDg2MTA0MzA5.7SY--RZFMVAafUUZU8x-bQuPDsS0m7YEGioLcuqy8Yog.cjGn-94rGXVU2PtBX-wbZrbx8Q1wL5SDvSHbr99T3n4g.JPEG/IMG_8688.jpg?type=w2",
-  "summary": "주택 감성, 조용한 카페 · 원두가 꼬소해서 맛있음",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1416588773",
   "name": "매운집몽 매운갈비찜",
   "address": "서울특별시 노원구 덕릉로83길 20-5 1층",
@@ -24694,39 +23494,6 @@
   "reviews": 1
  },
  {
-  "id": "1773870477",
-  "name": "콜린모리스",
-  "address": "서울특별시 서대문구 신촌로1길 7 1층",
-  "lat": 37.5588223,
-  "lng": 126.92815,
-  "placeId": "1773870477",
-  "tel": "0507-1440-3757",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "조용한"
-  ],
-  "region": "서대문구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 콜린모리스 (샌드위치 맛집 | 조용한 브런치 카페 추천)",
-  "url": "https://blog.naver.com/jjinhabbyday/223572458273",
-  "date": "2024-09-05",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA5MDRfMjgx/MDAxNzI1NDQ3MTY5NTIx.ZxBOEhtEDB8HzkNupT2QWAEwO5NJFskByUUvKmBwSfkg.C20Xzpa8wDP-2wsddlpDJ8O28WDHZLVV8AWJ7AFhIZog.JPEG/IMG_8072.jpg?type=w2",
-  "summary": "혼자 샌드위치 사부작하기 좋은 카페 · 비건 샌드위치 있음",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1254321857",
   "name": "에뚜왈 신촌점",
   "address": "서울특별시 서대문구 연세로 3-3 1층 105호",
@@ -25240,41 +24007,6 @@
   "reviews": 1
  },
  {
-  "id": "1219754274",
-  "name": "오파츠",
-  "address": "서울특별시 마포구 동교로 262-13 1층",
-  "lat": 37.5626699,
-  "lng": 126.925796,
-  "placeId": "1219754274",
-  "tel": "0507-1443-3781",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [
-   "뷰·감성",
-   "데이트",
-   "가성비"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 오파츠 (분위기 좋은 연남동 양식 맛집 | 바질 뇨끼 크림파스타﹒수비드 부채살 스테이크)",
-  "url": "https://blog.naver.com/jjinhabbyday/223552140648",
-  "date": "2024-08-20",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA4MThfMTgz/MDAxNzIzOTcxMjI2Mjc4.lYFzjpe9KpRgxe-RzKkbAnYOSkf5_zxAfDuTSLOSiy0g.FqlaFXqMZmI9ufGsP5pgvlOUXuG-RlCRxjP7HEpvYGgg.JPEG/IMG_6022.jpg?type=w2",
-  "summary": "26,000원으로 즐기는 부채살 스테이크 · 뇨끼 러버라면 '오파츠'로",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1106273286",
   "name": "네시사분",
   "address": "서울특별시 마포구 성미산로 190-8",
@@ -25362,68 +24094,6 @@
    "est": true
   },
   "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1475577061",
-  "name": "힘난다버거 용두점",
-  "address": "서울특별시 동대문구 왕산로 68 1층 102호",
-  "lat": 37.577604,
-  "lng": 127.0309127,
-  "placeId": "1475577061",
-  "tel": "0507-1425-1018",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [],
-  "region": "동대문구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 제기동] 힘난다버거 용두점 (수제버거맛집)",
-  "url": "https://blog.naver.com/jjinhabbyday/223547152273",
-  "date": "2024-08-16",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA4MTNfMjk2/MDAxNzIzNTU5NDkzOTQx.IKnqKe1Aju5tH2-pxkwPpvcRVGIu0K2PJs9C-b-5ZUAg.y0YadClvs5lbJGPUWwlnHzGYDXV-uIEwpOFO2FR_39Eg.JPEG/IMG_5697.jpg?type=w2",
-  "summary": "머쉬룸치즈버거 강츄! · 고구마튀김 강츄!",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1286311927",
-  "name": "타코359",
-  "address": "서울특별시 노원구 한글비석로 265 1층 107호",
-  "lat": 37.6515372,
-  "lng": 127.0765404,
-  "placeId": "1286311927",
-  "tel": "0507-1486-0434",
-  "kind": "food",
-  "cuisine": "아시안",
-  "tags": [],
-  "region": "노원구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 노원 | 중계] 타코359 (은행사거리 타코 맛집 | 하이볼 맛집)",
-  "url": "https://blog.naver.com/jjinhabbyday/223548233319",
-  "date": "2024-08-15",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA4MTRfNiAg/MDAxNzIzNjM0OTE4OTk4.mEiTMoLTNSUYsHXOcRJ4o2fEkFNYWVh7-_lOqU6UpZQg.qDJxjs-78Py6izDuBhE58s-et4VTdSSZG2PJw3QiU1kg.JPEG/IMG_5882.jpg?type=w2",
-  "summary": "은행사거리 타코 맛집 · 하이볼과 함께 하는 타코 미쳤뜸",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -25859,73 +24529,6 @@
   "reviews": 1
  },
  {
-  "id": "1086237322",
-  "name": "덕자도요 연남",
-  "address": "서울특별시 마포구 동교로52길 4-3 1층 덕자도요",
-  "lat": 37.5639882,
-  "lng": 126.9267939,
-  "placeId": "1086237322",
-  "tel": "0507-1341-6755",
-  "kind": "food",
-  "cuisine": "주점",
-  "tags": [
-   "혼밥",
-   "데이트",
-   "조용한",
-   "가성비"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 덕자도요 연남 (브라이언﹒박준형의 'XYOB' 유튜브 채널 출연 | 한식다이닝 | 요리주점)",
-  "url": "https://blog.naver.com/jjinhabbyday/223535991162",
-  "date": "2024-08-06",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA4MDRfMjMx/MDAxNzIyNzQyNjMyMDkx.pVUzDp5D6de6OvLiAasNSuTRPvitI1OqEpDp6nuhiAAg.QvvFo0wydi1VBoKXMM4U4__Bg-hoJsUF2vCBYe1EQBsg.JPEG/IMG_4606.jpg?type=w2",
-  "summary": "혼밥하기 좋은 조용한 연남동 맛집",
-  "pick": "단 돈 만원으롤 즐기는 갓성비 메뉴",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1618240240",
-  "name": "브레디포스트 연남점",
-  "address": "서울특별시 마포구 연남로 8 1층",
-  "lat": 37.5606064,
-  "lng": 126.9234785,
-  "placeId": "1618240240",
-  "tel": "0507-1388-7704",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 브레디포스트 연남점 (더티초코 프레즐﹒부추베이컨 프레즐)",
-  "url": "https://blog.naver.com/jjinhabbyday/223528206621",
-  "date": "2024-08-05",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA3MjhfMTg1/MDAxNzIyMTQ2Nzg1MzEw.4TcrZQotA2xecCrqeemPccq4PWfVDMWPC7ez-pLLw6Yg.4AjQzWfbasCK3vfF1UCwzH3SWzJOOLD2JHRCpfFXYaMg.JPEG/IMG_4111-2.jpg?type=w2",
-  "summary": "프레즐 맛집",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 85,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1479967593",
   "name": "스타벅스 홍대동교점",
   "address": "서울특별시 마포구 양화로 192",
@@ -26138,39 +24741,6 @@
    "est": true
   },
   "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1780273806",
-  "name": "오로지라멘 노원구청점",
-  "address": "서울특별시 노원구 동일로217길 58 105호, 106호",
-  "lat": 37.6532419,
-  "lng": 127.0580144,
-  "placeId": "1780273806",
-  "tel": null,
-  "kind": "food",
-  "cuisine": "일식",
-  "tags": [
-   "혼밥"
-  ],
-  "region": "노원구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 노원] 오로지라멘 노원구청점(노원역 맛집 추천 | 오로지라멘﹒수제 돈까스﹒생맥주)",
-  "url": "https://blog.naver.com/jjinhabbyday/223532124010",
-  "date": "2024-08-01",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA3MzFfMjgx/MDAxNzIyNDIwNjk0ODk4.kvubL_0Z1Wx4ebY4hjNLv2w_5VqQwIDdiMfU2o9uKyEg.K3r-57umdpGlbCEuIBQ4Si7HF92RenYBa8L9oNwrHJMg.JPEG/IMG_4788.jpg?type=w2",
-  "summary": "카레와 돈까스도 맛볼 수 있는 라멘 맛집 · 시원한 생맥주가 있는 노원 라멘 맛집",
-  "pick": "노원역 맛집 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -26426,70 +24996,6 @@
   "reviews": 1
  },
  {
-  "id": "1322180005",
-  "name": "황남쫀드기 홍대점",
-  "address": "서울특별시 마포구 양화로23길 30 1층 황남쫀드기 홍대점",
-  "lat": 37.5597262,
-  "lng": 126.9249857,
-  "placeId": "1322180005",
-  "tel": "0507-1314-8525",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "디저트"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 황남쫀드기 홍대점 (연남동 디저트)",
-  "url": "https://blog.naver.com/jjinhabbyday/223525501871",
-  "date": "2024-07-26",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA3MjVfMjk5/MDAxNzIxOTAzMzc5NzAz.rEhUW_EhRhcNcpSAwl4eBnfUbeVnktXwY0Cy0g9JS3Mg.XSsgdx8pH09bH0LalE2LTKPBt-O20zdM4HKwlpcoTWog.JPEG/IMG_4291.jpg?type=w2",
-  "summary": "맥주 안주로 찰떡콩떡인 황남쫀드기 · 단돈 3000원으로 즐기는 고품격 간식",
-  "pick": "홍대 연남동에서 만나는 경주 대표 황남쫀드기",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 85,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1825502846",
-  "name": "장수손만두 중계점",
-  "address": "서울특별시 노원구 한글비석로 325 1층 110호",
-  "lat": 37.656455,
-  "lng": 127.0777295,
-  "placeId": "1825502846",
-  "tel": "02-935-1976",
-  "kind": "food",
-  "cuisine": "한식",
-  "tags": [],
-  "region": "노원구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[노원 | 맛집] 장수손만두 중계점 (나비정원 맛집 | 굴림만두 전문점 | 중계동 만두맛집)",
-  "url": "https://blog.naver.com/jjinhabbyday/223524220374",
-  "date": "2024-07-25",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA3MjRfMjg3/MDAxNzIxODE1NjU0Mzkw.K3cQNPK46QbZdnLRuFtNWJl0HCOoQ1D9RP_abVC3Rh4g.tHdmPuiLe4ekcitAiKDf-n4O8pZK2WBTXzurkuLGYEQg.PNG/IMG_4191.png?type=w2",
-  "summary": "새우굴림만두로 특허를 받은 매장 · 국내산 재료만 사용하는 장수손만두",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1908613139",
   "name": "자연도소금빵in연남",
   "address": "서울특별시 마포구 양화로21길 33 1층",
@@ -26544,71 +25050,6 @@
    "est": true
   },
   "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1550372529",
-  "name": "디막",
-  "address": "서울특별시 마포구 동교로38길 33-6 지1층",
-  "lat": 37.5614298,
-  "lng": 126.9259286,
-  "placeId": "1550372529",
-  "tel": "0507-1415-3611",
-  "kind": "food",
-  "cuisine": "아시안",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 디막 (방콕 미슐랭 레스토랑 출신 셰프 | 태국 음식 10년 경력 셰프)",
-  "url": "https://blog.naver.com/jjinhabbyday/223520558006",
-  "date": "2024-07-23",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA3MjFfMTQ1/MDAxNzIxNTU3NDMxMzI5.EdCcAVvTwAK1j9hPqKHqz3RL-nuycKuzoYkUKCAj4Z8g.92w8GUkSuZrIQJaerCasuPhx-dD9KRKWTsMRD5G1JaIg.JPEG/IMG_3832.jpg?type=w2",
-  "summary": "태국 음식 좋아하는 모든 사람에게 · 돈이 전혀 아깝지 않은 음식점",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1706880787",
-  "name": "명륜진사갈비 상계역점",
-  "address": "서울특별시 노원구 덕릉로87길 21 1층",
-  "lat": 37.6608439,
-  "lng": 127.0745605,
-  "placeId": "1706880787",
-  "tel": "02-937-8892",
-  "kind": "food",
-  "cuisine": "한식",
-  "tags": [
-   "모임·회식",
-   "가성비"
-  ],
-  "region": "노원구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 상계] 명륜진사갈비 상계역점 (상계역 고기집 | 상계역 갈비)",
-  "url": "https://blog.naver.com/jjinhabbyday/223520291191",
-  "date": "2024-07-22",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA3MjFfMjI3/MDAxNzIxNTM4NjQyNzAx.Fb2eDPm6oOq62SjytbClRa21ntr8kqFBOX_-n8B08kcg.xopCo5ae8-ZLlRkDl2t-J7HpUaxU-Fmm7V2tIcu_TiIg.JPEG/IMG_3961.jpg?type=w2",
-  "summary": "가족 모임 장소로 오기 좋은 무한리필 고기집 · 낮에도 즐길 수 있는 고기집",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 95,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -26708,7 +25149,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223515211050",
   "date": "2024-07-18",
   "thumb": "https://blogthumb.pstatic.net/MjAyNDA3MTZfMzMg/MDAxNzIxMTM3NzY1MTk5.gbNEKlVlxxsZrOMnxv7ZIzuzEkj4cK58DHknwhG3k28g.FDyreuDAYh5HOjsfA_dMo8IdsAwQXF6bt3PqI3kfCfYg.JPEG/IMG_2920.jpg?type=w2",
-  "summary": "주말엔 부모님과, · 평일엔 점심 시간(12:00 - 13:00) 피해가세요!",
+  "summary": "주말엔 부모님과,",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -27422,37 +25863,6 @@
   "reviews": 1
  },
  {
-  "id": "1889887611",
-  "name": "유니크혼",
-  "address": "서울특별시 마포구 동교로46길 16 1층",
-  "lat": 37.5622894,
-  "lng": 126.9255707,
-  "placeId": "1889887611",
-  "tel": "0507-1368-8242",
-  "kind": "bakery",
-  "cuisine": "",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[홍대 | 카페] 유니크혼 (소라빵 맛집 | 브리오슈 소라빵 | 빵지순례)",
-  "url": "https://blog.naver.com/jjinhabbyday/223499260347",
-  "date": "2024-07-03",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA3MDJfMjgx/MDAxNzE5OTIyNjI1ODc3.e2gRsrtxDX3_8MJoMftoyky2-flpfjC6XegePew3SVEg.xt9_8HWsrq4GjwuAoa6Wm7uIENP1SBL1gWXDXH-8xf0g.JPEG/IMG_3065.jpg?type=w2",
-  "summary": "홍대오면 꼭 가야 하는 소라빵 맛집 · 브리오슈 소라빵",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 75,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "16764370",
   "name": "씨엘비베이커리",
   "address": "전라남도 목포시 영산로75번길 14 1층",
@@ -27625,42 +26035,6 @@
    "est": true
   },
   "category": "맛집/카페",
-  "reviews": 1
- },
- {
-  "id": "1343777269",
-  "name": "레인리포트 크루아상",
-  "address": "서울특별시 성동구 성수이로16길 32 주3 1, 2층",
-  "lat": 37.5400813,
-  "lng": 127.0597078,
-  "placeId": "1343777269",
-  "tel": "0507-1373-1322",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "노트북",
-   "커피",
-   "디저트",
-   "조용한"
-  ],
-  "region": "성동구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 성수] 레인리포트 크루아상 (노트북하기 좋은 카페)",
-  "url": "https://blog.naver.com/jjinhabbyday/223486131858",
-  "date": "2024-06-21",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA2MjBfODQg/MDAxNzE4ODkwMTIyODU2.TUgWdryaGOkCQ3rSoeyqlwv4muNpslSCfU0_R2BEj64g.VWCKIM6cEMR0g9RXtDR_7U8CyfiX-My6bpF7vghuVpMg.JPEG/IMG_1992.jpg?type=w2",
-  "summary": "공간이 넓고 콘셉트가 많아서",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 70,
-   "est": true
-  },
-  "category": "서울 카페",
   "reviews": 1
  },
  {
@@ -27841,37 +26215,6 @@
   "reviews": 1
  },
  {
-  "id": "1916203749",
-  "name": "오프트 성수",
-  "address": "서울특별시 성동구 왕십리로10길 20 1층",
-  "lat": 37.5464861,
-  "lng": 127.0467134,
-  "placeId": "1916203749",
-  "tel": "0507-1374-1405",
-  "kind": "food",
-  "cuisine": "한식",
-  "tags": [],
-  "region": "성동구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 뚝섬] 오프트 성수 (내돈내산 | 솔직리뷰 | 분식)",
-  "url": "https://blog.naver.com/jjinhabbyday/223481472410",
-  "date": "2024-06-18",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA2MTZfMTc1/MDAxNzE4NTQ0MzI1ODM4.jgmlIVSCnn5Ub2qQBvAbx_KIcF4U90W-uf9wc7AsS-Ag._6PsX9iy7wfrolDh3UqhldvXT3VTbxWJYhHlaCTc368g.JPEG/IMG_1893.jpg?type=w2",
-  "summary": "최애 음식 'OFTT 떡볶이'",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": true,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1942025049",
   "name": "당스",
   "address": "서울특별시 용산구 한강대로7길 23-5 당스",
@@ -28033,37 +26376,6 @@
   "reviews": 1
  },
  {
-  "id": "1745179227",
-  "name": "베베베 한남점",
-  "address": "서울특별시 용산구 이태원로42길 46-12",
-  "lat": 37.5364146,
-  "lng": 127.0010722,
-  "placeId": "1745179227",
-  "tel": "0507-1331-5466",
-  "kind": "bakery",
-  "cuisine": "",
-  "tags": [],
-  "region": "용산구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 한강진] 베베베 한남점 (솔직리뷰 | 한남동 베이글 맛집)",
-  "url": "https://blog.naver.com/jjinhabbyday/223476810281",
-  "date": "2024-06-12",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA2MTJfMTM4/MDAxNzE4MTE5NjM1Nzc0.h670msLTMHyTrJgCwUFPlxBzfxzkbaXBTWNacexTRqYg.jHTj6Nv8k35ooa1udJ7IYBRcstGibhfwsiVT2uBi99Mg.JPEG/IMG_1588.jpg?type=w2",
-  "summary": "베이글 좋아하시면 꼭 한번 가보세요! · 화덕에 구워서 세상 초크초크한 베이글",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1484170392",
   "name": "카페인24 중계점",
   "address": "서울특별시 노원구 한글비석로15길 105 1층",
@@ -28207,39 +26519,6 @@
    "est": true
   },
   "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1209183386",
-  "name": "공미학 루프앤테라스 상도점",
-  "address": "서울특별시 동작구 양녕로 274 그룹메가에프앤비타워 1층",
-  "lat": 37.5038758,
-  "lng": 126.9495519,
-  "placeId": "1209183386",
-  "tel": "0507-1342-1628",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "뷰·감성"
-  ],
-  "region": "동작구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 상도] 공미학 루프앤테라스 상도점 (가성비 좋은 브런치 맛집)",
-  "url": "https://blog.naver.com/jjinhabbyday/223471354843",
-  "date": "2024-06-07",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA2MDZfOTUg/MDAxNzE3Njc5ODY1MTU2.vqwW3-b_J0chkYPg9_IV6_69ZEyw9OKuuMLqjqTaqlMg.KAcysjApHfAXcgTqAbc8waNLLT3lzS0J5Ngn5gerDYog.JPEG/IMG_1536.jpg?type=w2",
-  "summary": "상도역 5분 거리 브런치 맛집 · \b특별한 드레싱 소스와 함께 즐기는 브런치",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "서울 카페",
   "reviews": 1
  },
  {
@@ -28546,70 +26825,6 @@
   "reviews": 1
  },
  {
-  "id": "1561609662",
-  "name": "아노브 연남",
-  "address": "서울특별시 마포구 동교로 267 2층",
-  "lat": 37.5636305,
-  "lng": 126.9254114,
-  "placeId": "1561609662",
-  "tel": "0507-1332-6606",
-  "kind": "food",
-  "cuisine": "주점",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 아노브 연남 (최자로드 추천 피자 맛집 | 생맥주 맛집)",
-  "url": "https://blog.naver.com/jjinhabbyday/223462146958",
-  "date": "2024-05-31",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA1MjlfNTIg/MDAxNzE2OTQ4NDUxNzI0.eeiq4njT5aO7U7MGPBwZvWCM7eBYAVaq36B7Bejex0Eg.xQWeqrk0IxvAU_ttTky-CGNsGVV1rtBCplOU4JAXshAg.JPEG/IMG_0673.jpg?type=w2",
-  "summary": "한 입 먹는 순간 바로오 미국으로 순간 이동",
-  "pick": "반반 피자 가능, 생맥주 꼭 드시라",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 70,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1570688611",
-  "name": "파머스포케 연남점",
-  "address": "서울특별시 마포구 동교로38길 41 2층",
-  "lat": 37.5611261,
-  "lng": 126.9258953,
-  "placeId": "1570688611",
-  "tel": "0507-1471-3463",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [
-   "혼밥"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 파머스포케 연남점 (포케 맛집 | 연남동 혼밥 | 샐러드 맛집)",
-  "url": "https://blog.naver.com/jjinhabbyday/223462051228",
-  "date": "2024-05-30",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA1MjlfMjg5/MDAxNzE2OTA4NjIxODE5.gNZ_6hyK55fNGpN-m3J3J91okIkzxm9u53prL98P0Xog.3fMBZf056louCwjlk8Sw2XZWNmMa4R2laA9C2otRrqgg.JPEG/IMG_0643.jpg?type=w2",
-  "summary": "혼밥하기 좋은 포케 맛집 · 키토롤(키토 김밥) 맛집",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1126882398",
   "name": "레이몬드 홍대점",
   "address": "서울특별시 마포구 양화로18안길 15 1층",
@@ -28863,37 +27078,6 @@
   "reviews": 1
  },
  {
-  "id": "1675021427",
-  "name": "인쌩맥주 중계은행사거리점",
-  "address": "서울특별시 노원구 중계로18길 13 삼하빌딩 1층 105~107호",
-  "lat": 37.6513219,
-  "lng": 127.0777879,
-  "placeId": "1675021427",
-  "tel": "0507-1303-7800",
-  "kind": "food",
-  "cuisine": "주점",
-  "tags": [],
-  "region": "노원구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 중계] 인쌩맥주 중계은행사거리점 (은사 생맥주 맛집 | 살얼음 맥주)",
-  "url": "https://blog.naver.com/jjinhabbyday/223451518942",
-  "date": "2024-05-24",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA1MTlfMTI3/MDAxNzE2MTAzNTM5NTY1.b71rIPuBwkFjjLDzVFRhGe2DzBKtToSwSv06ofZfSFMg.9xE6axWfaVntuZMgU-nUl0NWDl2QauStQiMAVO0_MkMg.JPEG/IMG_0305.jpg?type=w2",
-  "summary": "시원한 살얼음 맥주가 있는 술집 · 안주는 시원치 않음",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1072376209",
   "name": "카츠요",
   "address": "서울특별시 마포구 동교로34길 17 101호 카츠요",
@@ -29019,41 +27203,6 @@
   "honest": false,
   "revisit": {
    "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1165331740",
-  "name": "고래와",
-  "address": "서울특별시 용산구 한강대로62길 45-17 지하 1층",
-  "lat": 37.5327064,
-  "lng": 126.9739061,
-  "placeId": "1165331740",
-  "tel": "0507-1468-2885",
-  "kind": "food",
-  "cuisine": "일식",
-  "tags": [
-   "뷰·감성",
-   "데이트",
-   "조용한"
-  ],
-  "region": "용산구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 용산] 고래와 (용리단길 이자카야 | 모츠나베 | 조용한 술집)",
-  "url": "https://blog.naver.com/jjinhabbyday/223451452991",
-  "date": "2024-05-22",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA1MTlfMTYz/MDAxNzE2MDk2NzQyMDM1.VtLlZ2fuDzMLJp_2-UfTD4GHckxH8LHrma-H7iW2O40g.22e61Dah2GqZaJ8O44pAMTBzlT3EMPn0yBKPtryV8Bgg.JPEG/IMG_0033.jpg?type=w2",
-  "summary": "모츠나베, 모찌리도후 맛집",
-  "pick": "분위기 깡패, 데이트 장소 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 65,
    "est": true
   },
   "category": "서울 맛집",
@@ -29381,72 +27530,6 @@
   "reviews": 1
  },
  {
-  "id": "1841757121",
-  "name": "라스트춘선 마곡",
-  "address": "서울특별시 강서구 공항대로 247 C동 1층 116호",
-  "lat": 37.5591824,
-  "lng": 126.8357651,
-  "placeId": "1841757121",
-  "tel": "0507-1442-4459",
-  "kind": "food",
-  "cuisine": "일식",
-  "tags": [
-   "뷰·감성",
-   "모임·회식",
-   "데이트"
-  ],
-  "region": "강서구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 발산] 라스트춘선 마곡 (모츠나베 강추 | 데이트 및 소개팅 장소 추천)",
-  "url": "https://blog.naver.com/jjinhabbyday/223444311758",
-  "date": "2024-05-15",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA1MTJfMjQw/MDAxNzE1NTAwNDg1MzE1.Yf7u8feidn509EnRhwH1EPTUFEsJyibgr2c9vn4ELG0g.UnWVOvka9Gqp29AinXwsHK_97Lmri_RKXmGfd9V-DmAg.JPEG/IMG_9798.jpg?type=w2",
-  "summary": "분위기 깡패 술집 라스트춘선 · ✔️ 분위기 깡패, 데이트 장소 추천",
-  "pick": "분위기 깡패, 데이트 장소 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1603529716",
-  "name": "파미고츄레리아",
-  "address": "서울특별시 마포구 동교로38길 27-14 1층",
-  "lat": 37.5619766,
-  "lng": 126.9261978,
-  "placeId": "1603529716",
-  "tel": "0507-1385-7864",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 파미고 (famigo) 츄레리아 (연남동 츄러스 | 츄러스 전문점)",
-  "url": "https://blog.naver.com/jjinhabbyday/223444280905",
-  "date": "2024-05-14",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA1MTJfMjQy/MDAxNzE1NDk0OTI0OTc3.odDnrs0QHBxpTRFgloIX_AiicA0Tk0gvvu9csH3w_Qog.qeLXLZ1h3jMRfTA1pdChkS0a0hYdKKTCt1c7V2Hrde8g.JPEG/IMG_9762.jpg?type=w2",
-  "summary": "츄러스 전문점 파미고 츄레리아",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 60,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1266721308",
   "name": "맘스터치LAB DDP점",
   "address": "서울특별시 중구 을지로 281 DDP마켓 지하2층 C2호",
@@ -29705,39 +27788,6 @@
   "reviews": 1
  },
  {
-  "id": "1149762141",
-  "name": "소하염전 연남",
-  "address": "서울특별시 마포구 동교로38길 13-1 지하1, 1층",
-  "lat": 37.5621615,
-  "lng": 126.9250274,
-  "placeId": "1149762141",
-  "tel": "0507-1411-7592",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "커피"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 소하염전 연남",
-  "url": "https://blog.naver.com/jjinhabbyday/223423915490",
-  "date": "2024-04-23",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA0MjJfMyAg/MDAxNzEzNzkwODQ1NTQ0.QG_MqRekZcPowkHzK_LCtoX079eQTPIWdaRXezqH5Acg.ncXEu4Z8ApYRQ_A_H5QlK2eBCV7JWeC7erB7YBX0bYsg.JPEG/IMG_6561.jpg?type=w2",
-  "summary": "연남동 이색 카페 · 소금빵 맛집",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1101444848",
   "name": "카페 드 래빗",
   "address": "서울특별시 마포구 동교로29길 10 1층-4층",
@@ -29828,37 +27878,6 @@
   "reviews": 1
  },
  {
-  "id": "1424425094",
-  "name": "그레이비 버거",
-  "address": "서울특별시 마포구 동교로38길 14 지1층,1층",
-  "lat": 37.5619324,
-  "lng": 126.9250825,
-  "placeId": "1424425094",
-  "tel": "0507-1402-2024",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 그레이비 버거",
-  "url": "https://blog.naver.com/jjinhabbyday/223418795300",
-  "date": "2024-04-18",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA0MTZfOTkg/MDAxNzEzMjc2MTg4MDEy.bHXkr7j3cxHGnTmz8oREPb7Iubp01hWWe1KWVUTbKa0g.bixdqg3r4yJtYpUut8HA_i1gE2GLJ6Hb45Nz0aPYAbEg.JPEG/IMG_6537.jpg?type=w2",
-  "summary": "직접 썬 소고기로 육향을 극대화한 패티 · 골라 먹는 재미가 있는 햄버거 빵",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": false
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1618777971",
   "name": "경양카츠 제기점",
   "address": "서울특별시 동대문구 왕산로 86 푸르지오시티상가 101동 114호",
@@ -29942,39 +27961,6 @@
   "honest": false,
   "revisit": {
    "pct": 65,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1327688593",
-  "name": "코끼리맨션 연남점",
-  "address": "서울특별시 마포구 동교로 232 2층",
-  "lat": 37.5605967,
-  "lng": 126.9244662,
-  "placeId": "1327688593",
-  "tel": "0507-1335-4921",
-  "kind": "food",
-  "cuisine": "아시안",
-  "tags": [
-   "혼밥"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 코끼리맨션 연남점",
-  "url": "https://blog.naver.com/jjinhabbyday/223415223600",
-  "date": "2024-04-15",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA0MTRfMjAz/MDAxNzEzMDgzODQ3NTE2.bM_qDRVLMaumdQ_Unm7A6TqByfSSXL1of_of0wKampwg.K8OW00WJYcP9KTGOoT7AUxlb_zYudIKp-Am6Go_yhKsg.JPEG/IMG_7021.jpg?type=w2",
-  "summary": "뷰 맛집, 커리 맛집 · 사장님이 엄청 친절하심!",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
    "est": true
   },
   "category": "서울 맛집",
@@ -30155,37 +28141,6 @@
   "reviews": 1
  },
  {
-  "id": "1867823297",
-  "name": "미뉴트 빠삐용 청담점",
-  "address": "서울특별시 강남구 도산대로51길 37 지하1층",
-  "lat": 37.5256578,
-  "lng": 127.0379288,
-  "placeId": "1867823297",
-  "tel": "070-8888-0288",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [],
-  "region": "강남구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 압구정로데오] 미뉴트 빠삐용 청담점",
-  "url": "https://blog.naver.com/jjinhabbyday/223408563363",
-  "date": "2024-04-08",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA0MDdfMTcy/MDAxNzEyNDg1MDU2MDA3.hIp7PeTqSX9NaRQ81EGo1iJcoAApDS5A9xRkB57zXhgg.LaKypa11NLl5pOcUOERehvbQ-c85rQCRg-Q4OgyccIEg.JPEG/IMG_6666.jpg?type=w2",
-  "summary": "초코 소스에 찍어 먹는 갓 튀긴 츄러스 · 압구정 츄러스 맛집",
-  "pick": "테이크아웃 및 선물 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1651918728",
   "name": "저스트텐동 연남본점",
   "address": "서울특별시 마포구 동교로46길 3",
@@ -30274,75 +28229,6 @@
   "honest": false,
   "revisit": {
    "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1775473845",
-  "name": "위아소울메이트",
-  "address": "서울특별시 마포구 동교로38길 30 1층 위아소울메이트",
-  "lat": 37.5615087,
-  "lng": 126.9255338,
-  "placeId": "1775473845",
-  "tel": "02-6080-6470",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "커피",
-   "디저트",
-   "뷰·감성",
-   "조용한"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 위아소울메이트카페",
-  "url": "https://blog.naver.com/jjinhabbyday/223405013899",
-  "date": "2024-04-04",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA0MDNfNTEg/MDAxNzEyMTU1NTgyOTk2.Fyaxq1yeDNfBp_q6DyK5S8tKZ1pQzk7kAC2e1HYpOKwg.eILApH7_RPm8Pa14aUQ7DY76rzAf3LAKl7b7EAQtP1Mg.JPEG/IMG_6400.jpg?type=w2",
-  "summary": "빈티지 감성 디저트 카페 · 아스크림+크럼블 디저트 맛집",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 85,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "13427768",
-  "name": "심플리타이 연남점",
-  "address": "서울특별시 마포구 동교로 248-2 1층 심플리타이 연남점",
-  "lat": 37.5621266,
-  "lng": 126.9245045,
-  "placeId": "13427768",
-  "tel": "0507-1316-5544",
-  "kind": "food",
-  "cuisine": "아시안",
-  "tags": [
-   "가성비"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 심플리타이 연남점",
-  "url": "https://blog.naver.com/jjinhabbyday/223403832556",
-  "date": "2024-04-03",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA0MDJfMTU0/MDAxNzEyMDYyNzI4NTc2.CKv_3wiAqf33rsHhpT77roOmuh00VDs03LZ4HOMXVCUg.JIvF812yPvdrUOSukxw-wH6mjHUJwwLz2GBvJWiDsFog.JPEG/IMG_6417.jpg?type=w2",
-  "summary": "홍대 태국 음식 맛집 · 갱장히 다양한 태국 요리를 맛볼 수 있는 곳",
-  "pick": "부담스럽지 않은 가격의 직장인 점심 메뉴 추천",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 95,
    "est": true
   },
   "category": "서울 맛집",
@@ -30534,39 +28420,6 @@
   "reviews": 1
  },
  {
-  "id": "1439751671",
-  "name": "갓포야",
-  "address": "서울특별시 노원구 상계로 77 1층 갓포야",
-  "lat": 37.6568437,
-  "lng": 127.063306,
-  "placeId": "1439751671",
-  "tel": "0507-1354-9311",
-  "kind": "food",
-  "cuisine": "주점",
-  "tags": [
-   "데이트"
-  ],
-  "region": "노원구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 노원] 갓포야",
-  "url": "https://blog.naver.com/jjinhabbyday/223398677296",
-  "date": "2024-03-29",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDAzMjhfNSAg/MDAxNzExNjI4MTMyMTM5.Gl2PjWpK3B-nWaoXCBYbV_zfL0C3jFIBNzyWVwCV5fUg.gVa5PfQUAEAzflOFHvhtNDCcWZfrssbO0h9e-oO5Stwg.PNG/IMG_6169.png?type=w2",
-  "summary": "안주 맛집 god포야",
-  "pick": "전복내장파스타 핵강추",
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1819102179",
   "name": "티스 스낵바",
   "address": "서울특별시 마포구 연희로 7 1층 티스 스낵바",
@@ -30695,110 +28548,6 @@
   "reviews": 1
  },
  {
-  "id": "1633224136",
-  "name": "아카이브스튜디오",
-  "address": "서울특별시 노원구 상계로5길 19 3층",
-  "lat": 37.6569621,
-  "lng": 127.06361,
-  "placeId": "1633224136",
-  "tel": "0507-1316-2797",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "노트북",
-   "커피",
-   "디저트",
-   "뷰·감성",
-   "조용한"
-  ],
-  "region": "노원구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 노원] 아카이브스튜디오 Archive studio",
-  "url": "https://blog.naver.com/jjinhabbyday/223393640656",
-  "date": "2024-03-24",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDAzMjRfMjY2/MDAxNzExMjYyMjEyODAx.rxljtH20ylT_BLY7d_PLXzQ9M77gSOLff7C3sKw63Z0g.ntBQOrJ0Jj4qlzZzynDjHCvi9lfXS4XKouw734toH5Ig.JPEG/IMG_5933.jpg?type=w2",
-  "summary": "다양한 디저트가 있는 카페 · 우드톤의 모던한 느낌의 카페",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1899266139",
-  "name": "티져트 연남점",
-  "address": "서울특별시 마포구 연희로1길 52 가동 2층",
-  "lat": 37.5610569,
-  "lng": 126.9262639,
-  "placeId": "1899266139",
-  "tel": "02-333-9440",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "디저트",
-   "뷰·감성"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 티져트(TEESSERT) 연남점",
-  "url": "https://blog.naver.com/jjinhabbyday/223392809288",
-  "date": "2024-03-23",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDAzMjNfMjc0/MDAxNzExMTYwNzA5ODYx._oOE0agCQnoOPnD0iNGyjBcTO7IJWm3UiHbYeWz-xhsg.BErsPvxQvDPAFRga0pIZ_5kx38rqcaz0c7ALA-brCFgg.JPEG/IMG_5855-2.jpg?type=w2",
-  "summary": "디저트 종류가 많다 · 카페가 넓고 내부에 화장실이 있다",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": true,
-  "revisit": {
-   "pct": 45,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1914937567",
-  "name": "탭퍼블릭 광화문그랑서울점",
-  "address": "서울특별시 종로구 종로 33 그랑서울 빌딩 B1층 B102",
-  "lat": 37.5711234,
-  "lng": 126.9811483,
-  "placeId": "1914937567",
-  "tel": "0507-1334-7588",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [
-   "모임·회식"
-  ],
-  "region": "종로구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 종각] 탭퍼블릭 광화문그랑서울점(지중해풍 해산물 샐러드|시그니처 순살 플래터|미트볼 소시지 피자|돈마호크|라이브 과카몰리와 칩|칼라마리 라따뚜이|브라우니)",
-  "url": "https://blog.naver.com/jjinhabbyday/223390026049",
-  "date": "2024-03-21",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDAzMjBfMTkx/MDAxNzEwOTI4MTY4Njg5.M6a1uRd0H2P6A9zO09xLJPbLpUeCvL9UWS9dm5gOXyQg.TdLeFts90jAvhjw0UiO0nkFC8ID-w2bHGg7Q_vtRcBwg.JPEG/IMG_5766.jpg?type=w2",
-  "summary": "내 마음대로 골라 마시는 · 60여 가지 수제 맥주",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 85,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1255182216",
   "name": "카마카츠",
   "address": "서울특별시 마포구 동교로 262-10 2층",
@@ -30913,7 +28662,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223387529370",
   "date": "2024-03-19",
   "thumb": "https://blogthumb.pstatic.net/MjAyNDAzMThfOTMg/MDAxNzEwNzYxMTI3NTE2.L-_jpj7W2S_NwIK270QUFMKAq7atsouEKIBixv34bGog.mYFYrjv36EpJjkCw5wobScEu7hNi265BBzEoAmXpC9wg.JPEG/IMG_5322.jpg?type=w2",
-  "summary": "베트남 현지의 맛 · 매일 11:30 - 21:00",
+  "summary": "베트남 현지의 맛 · 서울 마포구 동교로38안길 5 1층",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -30953,39 +28702,6 @@
   "reviews": 1
  },
  {
-  "id": "959865952",
-  "name": "화이트아떼",
-  "address": "서울특별시 노원구 노원로26길 69 2층 화이트아떼",
-  "lat": 37.6532812,
-  "lng": 127.0709487,
-  "placeId": "959865952",
-  "tel": "0507-1425-8865",
-  "kind": "bakery",
-  "cuisine": "",
-  "tags": [
-   "디저트"
-  ],
-  "region": "노원구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 중계] 화이트아떼 (노원 브런치 카페 | 쌀케이크/쌀베이글 전문점 | 베이컨시금치에그브레드 흑임자/카야버터 쌀베이글)",
-  "url": "https://blog.naver.com/jjinhabbyday/223386239856",
-  "date": "2024-03-18",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDA0MjJfNzgg/MDAxNzEzNzk0NzgwNDU0.FNk3StMVnxaYAuNMXKe7C2KUgGT5ruoRtHQX5Tczalcg.tjK3l3IAO8O0YEK9OW0LVfXk0IuoefUeMZRG05q_Mhkg.JPEG/IMG_6918.jpg?type=w2",
-  "summary": "당현천을 바라보며 · 즐기는 커피 한 잔의 여유",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1119621698",
   "name": "알돈",
   "address": "서울특별시 중구 다동길 43 지하1층, 11호",
@@ -31005,7 +28721,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223385723890",
   "date": "2024-03-17",
   "thumb": "https://blogthumb.pstatic.net/MjAyNDAzMTZfMTAg/MDAxNzEwNTk1Njc2OTQ5.hcU7TjcShN582G7h8ba-1WMO-NdLYZnPtfS6kvyvwR0g.Z5WPDix4FERGDAtKkRUJD46HtJQfi3Qu_Q0_gUfuTAIg.JPEG/IMG_5344.jpg?type=w2",
-  "summary": "카츠 한 점에 맥주 한 잔 · 월-토: 11:00 - 21:00",
+  "summary": "카츠 한 점에 맥주 한 잔 · 매주 일요일 정기휴무",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -31148,39 +28864,6 @@
   "honest": false,
   "revisit": {
    "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1275129415",
-  "name": "3대천왕 복성 신촌점",
-  "address": "서울특별시 서대문구 연세로9길 14 1층",
-  "lat": 37.5585971,
-  "lng": 126.9360098,
-  "placeId": "1275129415",
-  "tel": "02-332-4969",
-  "kind": "food",
-  "cuisine": "기타",
-  "tags": [
-   "모임·회식"
-  ],
-  "region": "서대문구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 신촌] 3대천왕 복성 신촌점",
-  "url": "https://blog.naver.com/jjinhabbyday/223383680203",
-  "date": "2024-03-15",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDAzMTRfMTI5/MDAxNzEwNDIwODU2MjU3.n_giSGKeU2la8JloRnCO6NPjvMwbrar9dVHebml0IUcg.o7y82Qsi8SxAF5QIqpyanHZHtW70juDaH2V8y115wBwg.JPEG/IMG_4137.jpg?type=w2",
-  "summary": "(BK 15:00 - 17:00) · 위치: 서울 서대문구 연세로9길 14 1층",
-  "pick": null,
-  "hoursText": "11:00 - 24:00 (BK 15:00 - 17:00)",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 75,
    "est": true
   },
   "category": "서울 맛집",
@@ -31431,40 +29114,6 @@
    "est": true
   },
   "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1359644294",
-  "name": "호미호식 연남점",
-  "address": "서울특별시 마포구 동교로38길 27-5 2층 호미호식 연남점",
-  "lat": 37.5617905,
-  "lng": 126.9257054,
-  "placeId": "1359644294",
-  "tel": "0507-1493-8070",
-  "kind": "food",
-  "cuisine": "일식",
-  "tags": [
-   "데이트",
-   "웨이팅"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 호미호식 연남점",
-  "url": "https://blog.naver.com/jjinhabbyday/223380258650",
-  "date": "2024-03-12",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDAzMTFfMjI4/MDAxNzEwMTU4Mzc3OTcz.c9gvbLUe9aWCMzJKUaGUXVqGyo4UJTUADM3cxCCjdk8g.idy5PAlV38HvKiAZt2krdMndAUzyQDe2dgxZYBZlyxIg.JPEG/IMG_5198.jpg?type=w2",
-  "summary": "위치: 서울 마포구 동교로38길 27-5 2층 호미호식 연남점 · #연남동돈까스맛집",
-  "pick": null,
-  "hoursText": "11:00 - 22:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -31852,39 +29501,6 @@
   "reviews": 1
  },
  {
-  "id": "1215983970",
-  "name": "표정",
-  "address": "서울특별시 마포구 동교로 262-10 1층",
-  "lat": 37.5626931,
-  "lng": 126.9255911,
-  "placeId": "1215983970",
-  "tel": "0507-1358-9395",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "디저트"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 선물하기 좋은 연남동 디저트 맛집 '표정' (구겔호프 6개입 박스)",
-  "url": "https://blog.naver.com/jjinhabbyday/223374261685",
-  "date": "2024-03-06",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDAzMDVfMjEz/MDAxNzA5NTY1ODI1MzI5.t1sJoWkZDtKCuUpSHcdWqn9YhcRuZmnRxJrsUoqW3jEg.uUohM9INK_puUfAvRgyJTBy0DGB_tx3qnYjHSLx_eocg.JPEG/IMG_4751.jpg?type=w2",
-  "summary": "인스타그램: pyojeong_x_x · #연남동디저트맛집",
-  "pick": null,
-  "hoursText": "12:00 - 20:00 (",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1643879374",
   "name": "뇽즈",
   "address": "서울특별시 마포구 연희로 17-1",
@@ -32000,7 +29616,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223372045728",
   "date": "2024-03-04",
   "thumb": "https://blogthumb.pstatic.net/MjAyNDAzMDNfMjA3/MDAxNzA5NDczODg0NzI4.FA43IRhY0-t7SouQiWwePiL1_nAf1jo4yqDmTxqlBh4g.lEcl_8nH5s_NqiuZ7daZQWykLxo7jQP21JFYkb9xHxwg.JPEG/IMG_4604.jpg?type=w2",
-  "summary": "(B.K 14:50 - 17:30) · 위치: 서울 종로구 옥인1길 1 1층",
+  "summary": "위치: 서울 종로구 옥인1길 1 1층 · 오늘은 서촌의 조용한 골목에 위치한",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -32135,7 +29751,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223370484087",
   "date": "2024-03-02",
   "thumb": "https://blogthumb.pstatic.net/MjAyNDAzMDJfMTY5/MDAxNzA5MzA1NzA0MTc5.gN4uJf7BeB881QJ9nXFU0hJAkN_yMkV-IwvVt4qAkeYg.Xt-KmuRgEGrTZkq2ZEK08NmKkWNCQ6mZQfDuYpeTTX8g.JPEG/IMG_4398.jpg?type=w2",
-  "summary": "(B.K 14:30 - 16:00 · B.K 3:30 - 5:00)",
+  "summary": "위치: 서울 서대문구 신촌로 7 1층 · #홍대24시김가네",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -32339,7 +29955,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223366082168",
   "date": "2024-02-27",
   "thumb": "https://blogthumb.pstatic.net/MjAyNDAyMjZfMjUg/MDAxNzA4OTUzMzQ0MDA1.dO0SFH2Ha28zmYCqLKym1W-gdS3Nz3zqFMDl7GmXXIUg.1jD6NnIPwx6Kxw2qEb2uFNMkFekN7EpT-Nweb9Sffj0g.JPEG/IMG_3594.jpg?type=w2",
-  "summary": "(B.K 15:00 - 17:00) · 위치: 서울 중구 을지로 281 DDP 지하2층 DDP마켓",
+  "summary": "위치: 서울 중구 을지로 281 DDP 지하2층 DDP마켓 · 오늘은 서울에서 인도 여행을",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -32428,7 +30044,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223364967245",
   "date": "2024-02-26",
   "thumb": "https://blogthumb.pstatic.net/MjAyNDAyMjVfMjcz/MDAxNzA4ODYyODc5MDE3.Z4kXAv2SCOwt_HdKrWve-qOW2_sOUGD21BcrfRlYKmYg.7fC68EqSQJouqcBX6B_OxVvwy8bIen16McGgIEyKLDUg.JPEG/IMG_3672.jpg?type=w2",
-  "summary": "(B.K 15:00 - 17:00) · (1시간 1200원, 5분에 100원)",
+  "summary": "(1시간 1200원, 5분에 100원) · 위치: 서울 성동구 성덕정17길 11 2층",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -32490,39 +30106,6 @@
    "est": true
   },
   "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1413698459",
-  "name": "해피베어데이 롯데백화점 본점",
-  "address": "서울특별시 중구 남대문로 81 B1",
-  "lat": 37.564764,
-  "lng": 126.9818075,
-  "placeId": "1413698459",
-  "tel": "0507-1350-3064",
-  "kind": "bakery",
-  "cuisine": "",
-  "tags": [
-   "디저트"
-  ],
-  "region": "중구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 을지로입구] 해피베어데이 롯데백화점 명동점 '레터링 케이크'",
-  "url": "https://blog.naver.com/jjinhabbyday/223364636869",
-  "date": "2024-02-25",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDAyMjVfMjY3/MDAxNzA4ODQwOTMxMjA2.A3JqAhuUEUJF2Gjg0SADCSEnz6dCpCTj9RT_lsjgFxYg.0Glo4Icz9juf4OLMZ2Mc91Qb7TXqyKUg6AOQqcEDAd4g.JPEG/IMG_3493.jpg?type=w2",
-  "summary": "위치: 서울 중구 남대문로 81 B1 · #명동레터링케이크",
-  "pick": null,
-  "hoursText": "10:30 - 20:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 55,
-   "est": true
-  },
-  "category": "서울 카페",
   "reviews": 1
  },
  {
@@ -32704,70 +30287,6 @@
   "reviews": 1
  },
  {
-  "id": "1752744183",
-  "name": "프랭크버거 중계은행사거리점",
-  "address": "서울특별시 노원구 중계로 170 101호 (중계동, 홍원빌딩 제1호)",
-  "lat": 37.6502148,
-  "lng": 127.0812307,
-  "placeId": "1752744183",
-  "tel": "02-6080-1895",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [],
-  "region": "노원구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 중계] 프랭크버거 중계은행사거리점",
-  "url": "https://blog.naver.com/jjinhabbyday/223356877860",
-  "date": "2024-02-18",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDAyMTdfNTYg/MDAxNzA4MTc5OTU3NTE5.cMBs3wwBfxVf8vAjx23eQAxhDPj2QidshCXze5XRqSog.UpGbpYI90PqfCycsZr5UdjEOLPrK-D_ZujV7Tdfyn7Ag.JPEG.kukim13/IMG_3100.jpg?type=w2",
-  "summary": "#은행사거리수제버거맛집 · 오늘은 은행사거리에 숨어 있는",
-  "pick": null,
-  "hoursText": "10:30 - 23:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1324132180",
-  "name": "더스테이크쥬벤쿠바",
-  "address": "서울특별시 마포구 동교로38길 27-5 4층 더스테이크쥬벤쿠바",
-  "lat": 37.5617905,
-  "lng": 126.9257054,
-  "placeId": "1324132180",
-  "tel": "0507-1341-0278",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [
-   "데이트"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 더스테이크 쥬벤쿠바(The Steak Juven Cuba)",
-  "url": "https://blog.naver.com/jjinhabbyday/223356030713",
-  "date": "2024-02-17",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDAyMTZfODIg/MDAxNzA4MDg5ODE5ODUz.vbQ3RI0Zzgcs8UmUstI1aRBn72rjiWXOjvkTGAHvvrYg.WzurObrtRt4rS_mphK65M6-OyNZJ9mjVDWx8cgvmNDYg.JPEG.kukim13/IMG_3018-2.jpg?type=w2",
-  "summary": "인스타그램: @juvencuba · 오늘은 홍대에 수많은 양식집 중에서",
-  "pick": null,
-  "hoursText": "11:30 - 22:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 95,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1889897522",
   "name": "요미우돈교자 연남점",
   "address": "서울특별시 마포구 동교로 244-1 1층",
@@ -32924,40 +30443,6 @@
   "honest": false,
   "revisit": {
    "pct": 90,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1291789677",
-  "name": "스템커피 강남점",
-  "address": "서울특별시 서초구 서초대로77길 5 1~2층",
-  "lat": 37.4983376,
-  "lng": 127.0264037,
-  "placeId": "1291789677",
-  "tel": "0507-1359-7799",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "디저트",
-   "조용한"
-  ],
-  "region": "서초구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 강남] 스템커피(STEM COFFEE) 강남점",
-  "url": "https://blog.naver.com/jjinhabbyday/223349381044",
-  "date": "2024-02-10",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDAyMTBfMzYg/MDAxNzA3NTM1NDQzNzYz.V5AErpgByxZ689Q4DQ2cW-OzniZELbU4l9PB0vJm7N8g.FPRGKdMydj9TtMqctsc2WUCuxSBpruXeFeVWr-uQIr8g.JPEG.kukim13/IMG_2675.jpg?type=w2",
-  "summary": "위치: 서울특별시 서초구 서초대로77길 5 1~2층 · #강남역넓고쾌적한카페",
-  "pick": null,
-  "hoursText": "8:00 - 23:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 65,
    "est": true
   },
   "category": "서울 카페",
@@ -33665,37 +31150,6 @@
   "reviews": 1
  },
  {
-  "id": "1349823588",
-  "name": "슈퍼두퍼 홍대점",
-  "address": "서울특별시 마포구 양화로 165 1층",
-  "lat": 37.557217,
-  "lng": 126.9237701,
-  "placeId": "1349823588",
-  "tel": "02-332-9021",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 슈퍼두퍼 홍대점",
-  "url": "https://blog.naver.com/jjinhabbyday/223313698479",
-  "date": "2024-01-06",
-  "thumb": "https://blogthumb.pstatic.net/MjAyNDAxMDVfMyAg/MDAxNzA0NDU1NDM1MTA0.WTjlzdtlme7w5q7ppnBziZhXu1qcyqSCSKcW0dNSPj8g.HdZcUhTHzFXE1_TphMIEt-EMalYz6DWOLe3BeDpjcd0g.JPEG.kukim13/IMG_1591.jpg?type=w2",
-  "summary": "미국의 수제버거 맛집으로 유명한 · 슈퍼두퍼 버거집을 소개하겠습니다😎",
-  "pick": null,
-  "hoursText": "10:30 - 23:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1745145004",
   "name": "바우카페 본점",
   "address": "강원특별자치도 강릉시 사천면 진리해변길 109-1 바우카페본점",
@@ -34109,68 +31563,6 @@
   "reviews": 1
  },
  {
-  "id": "1922884951",
-  "name": "용궁사우나",
-  "address": "강원특별자치도 강릉시 창해로 343-1",
-  "lat": 37.7939619,
-  "lng": 128.9188463,
-  "placeId": "1922884951",
-  "tel": "0507-1430-8890",
-  "kind": "food",
-  "cuisine": "한식",
-  "tags": [],
-  "region": "강릉시",
-  "area": "서울 외",
-  "group": "강원",
-  "title": "[맛집 | 강원도 | 강릉] 용궁사우나",
-  "url": "https://blog.naver.com/jjinhabbyday/223304350126",
-  "date": "2023-12-27",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzEyMjdfMTA2/MDAxNzAzNjQwNTQyMzAz.tWHcQxp4Uh4f37rVM0ezNxoK-TJkC4-aLs44mf3Ra5Qg.CSXkSYO5lUZbdEcYDtC8oL-s1wfOrGOIdiLBk8xZikUg.JPEG.kukim13/IMG_0172.jpg?type=w2",
-  "summary": "인스타그램: @yg_sauna · #강문해변근처맛집",
-  "pick": null,
-  "hoursText": "11:00 - 21:00 인스타그램: @yg_sauna",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "맛집/카페",
-  "reviews": 1
- },
- {
-  "id": "1488770728",
-  "name": "도넛인사이드도넛 강릉점",
-  "address": "강원특별자치도 강릉시 동부시장3길 5 1층",
-  "lat": 37.7583964,
-  "lng": 128.9002856,
-  "placeId": "1488770728",
-  "tel": "033-643-2221",
-  "kind": "bakery",
-  "cuisine": "",
-  "tags": [],
-  "region": "강릉시",
-  "area": "서울 외",
-  "group": "강원",
-  "title": "[카페 | 강원도 | 강릉] 도넛인사이드도넛 강릉점",
-  "url": "https://blog.naver.com/jjinhabbyday/223302686780",
-  "date": "2023-12-25",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzEyMjVfMjMx/MDAxNzAzNDkxNTQ3MzI1.MBMj5tcGO3wxLLVYSCzW6oynTE6saH1hiSI0fCqsQ0Ig.snsuHt8Gz9fR3qn8FxorUmzNS1k0LIS4SLXzc1-s3Acg.JPEG.kukim13/IMG_4141.jpg?type=w2",
-  "summary": "인스타그램: dd__onut_official · #강릉수제도넛맛집",
-  "pick": null,
-  "hoursText": "12:00 - 18:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 75,
-   "est": true
-  },
-  "category": "맛집/카페",
-  "reviews": 1
- },
- {
   "id": "1632541511",
   "name": "교동김밥",
   "address": "강원특별자치도 강릉시 율곡로 2866 1층",
@@ -34240,37 +31632,6 @@
    "est": true
   },
   "category": "맛집/카페",
-  "reviews": 1
- },
- {
-  "id": "1824947806",
-  "name": "페리윙클",
-  "address": "서울특별시 서대문구 신촌로1길 14 1층",
-  "lat": 37.5588305,
-  "lng": 126.9284242,
-  "placeId": "1824947806",
-  "tel": "0507-1430-1364",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [],
-  "region": "서대문구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 페리윙클(periwinkle)",
-  "url": "https://blog.naver.com/jjinhabbyday/223302628941",
-  "date": "2023-12-25",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzEyMjVfMjgx/MDAxNzAzNDg2NjI1Mjc0.YoWZoHbOz6RuFiujiSa78s7lEXE0ZqXFqScNwRm9R8og.vou3gwmEggcV2vXDFtJUgKobEhKUZqyzKYJFXh72t1Mg.JPEG.kukim13/IMG_9905.jpg?type=w2",
-  "summary": "인스타그램: periwinkle.seoul · 오늘은 번화가에서",
-  "pick": null,
-  "hoursText": "11:00 - 21:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 75,
-   "est": true
-  },
-  "category": "서울 카페",
   "reviews": 1
  },
  {
@@ -34464,7 +31825,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223291948539",
   "date": "2023-12-14",
   "thumb": "https://blogthumb.pstatic.net/MjAyMzEyMTNfNzYg/MDAxNzAyNDczODgxNDkw.A3KF1aUiEaV3sEzvfz_HyxzbTveTNMNL5JXGGtyuraog.EBytipVIx2gGQOhxilwzHWynGwliGI4kDRcuDrWNd0Mg.JPEG.kukim13/IMG_9605.jpg?type=w2",
-  "summary": "(\bB.T 15:00 - 17:00) · 오늘은 후토마끼 맛집으로 유명한",
+  "summary": "오늘은 후토마끼 맛집으로 유명한 · 초이다이닝에 다녀왔습니당😎",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -34593,101 +31954,6 @@
    "est": true
   },
   "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1938128417",
-  "name": "고시고시 연남",
-  "address": "서울특별시 마포구 동교로38길 33-21 1층 고시고시",
-  "lat": 37.5620946,
-  "lng": 126.9262213,
-  "placeId": "1938128417",
-  "tel": "0507-1346-1068",
-  "kind": "food",
-  "cuisine": "기타",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 고시고시",
-  "url": "https://blog.naver.com/jjinhabbyday/223291971096",
-  "date": "2023-12-13",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzEyMTNfOTMg/MDAxNzAyNDc3MjAwMjU2.92cz9faCE_5mhfIApf2e6a7uYR4JJgKSF0m8JlhbPv0g.sIavDVjDTofps_Y6H25vGdu8ZySHxM7Znkkwsc8xx8Ug.JPEG.kukim13/IMG_9556.jpg?type=w2",
-  "summary": "(BREAK TIME 15:00 - 17:00) · 오늘은 연남동에서 진짜 맛있는",
-  "pick": null,
-  "hoursText": "11:30 - 21:00 (BREAK TIME 15:00 - 17:00)",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 95,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1278491067",
-  "name": "샐러디 은행사거리점",
-  "address": "서울특별시 노원구 중계로 201 1층 샐러디 은행사거리점",
-  "lat": 37.6505422,
-  "lng": 127.0778017,
-  "placeId": "1278491067",
-  "tel": "0507-1434-3525",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [],
-  "region": "노원구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 노원 | 중계] 샐러디 은행사거리점",
-  "url": "https://blog.naver.com/jjinhabbyday/223290819865",
-  "date": "2023-12-12",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzEyMDZfMTY4/MDAxNzAxODcwMjcxNzk2.hV_rfpnFieQjx5muh_lEx3_fTjaK0PkPtpDyba3B1v8g.2bXW30jGd9YJaH0gC8ulUVT7ZHl7damJAacKsfD857kg.JPEG.kukim13/IMG_9518.jpg?type=w2",
-  "summary": "#은행사거리샐러드맛집 · #은행사거리건강식",
-  "pick": null,
-  "hoursText": "9:00 - 22:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "37992103",
-  "name": "서울페이스트리 연남점",
-  "address": "서울특별시 마포구 동교로41길 10 1층",
-  "lat": 37.562869,
-  "lng": 126.9241765,
-  "placeId": "37992103",
-  "tel": "0507-1400-5339",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "커피"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 서울페이스트리 연남점",
-  "url": "https://blog.naver.com/jjinhabbyday/223290805243",
-  "date": "2023-12-12",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzEyMTJfMjQ1/MDAxNzAyMzg1MjM4MjIy.7pDDGP6ivC2PLiy6euf3weld77-JXqOkXfq6VN1GTmog.Bm29LTG4noec6TzOqeNKiNxmHdYqsLxoELvNszgPIjAg.JPEG.kukim13/IMG_9631.jpg?type=w2",
-  "summary": "#크로넛전문베이커리카페 · 오늘은 홍대에 있는 크로넛 맛집을 소개해드리겠습니다😎",
-  "pick": null,
-  "hoursText": "11:00 - 21:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 카페",
   "reviews": 1
  },
  {
@@ -34938,7 +32204,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223281337788",
   "date": "2023-12-03",
   "thumb": "https://blogthumb.pstatic.net/MjAyMzEyMDNfMjUw/MDAxNzAxNTMzNTc0OTc1.cSijup8jZPoxwVKTQnhd_jG2-rhgb_7jpDoWBvpYSJQg.drbw4xyghs_ftIYdjEWNcpPauccJ3Y8N0-_g4yf3mS8g.JPEG.kukim13/IMG_9271.jpg?type=w2",
-  "summary": "10:30 - 15:00 (토) · 테이크아웃 전문점",
+  "summary": "테이크아웃 전문점 · 인스타그램: odiffcoffee__",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -35008,39 +32274,6 @@
    "est": true
   },
   "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "557826608",
-  "name": "가츠몽 중계은행사거리점",
-  "address": "서울특별시 노원구 한글비석로 231 위성프라자 1층",
-  "lat": 37.6481826,
-  "lng": 127.0763843,
-  "placeId": "557826608",
-  "tel": "02-933-7727",
-  "kind": "food",
-  "cuisine": "일식",
-  "tags": [
-   "가성비"
-  ],
-  "region": "노원구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 노원 | 중계] 가츠몽 중계은행사거리점",
-  "url": "https://blog.naver.com/jjinhabbyday/223278323382",
-  "date": "2023-11-30",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzExMjlfMTYy/MDAxNzAxMjUzOTUyNTk0.tbKRR4uMcB_d9b8AnH0VKtzTevSpZxEjOwzzIRRHLrMg.BMzu12y4-Gs_QxN0qTQrHHPfvDxB1RvEJJUMt9d4e2kg.JPEG.kukim13/IMG_8990.jpg?type=w2",
-  "summary": "(B.T 13:30 - 14:00?) · #수제돈카츠전문점",
-  "pick": null,
-  "hoursText": "11:00 - 20:45 (B.T 13:30 - 14:00?)",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 75,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -35260,7 +32493,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223274355868",
   "date": "2023-11-25",
   "thumb": "https://blogthumb.pstatic.net/MjAyMzExMjVfMjU4/MDAxNzAwODc4NTc4Nzcw.CcTS_ffpAxJXKVBxU-rKOst0JeNBlQfZsqAg97h2F8Eg.8HdCOT33981URlHIcIqhHnButDSmO7Uj3eufVbREXZwg.JPEG.kukim13/IMG_8649.jpg?type=w2",
-  "summary": "(점심시간 오픈 11:30 - 15:00 월, 화 휴무) · 4인 테이블 2개",
+  "summary": "4인 테이블 2개 · 3인 테이블 1개",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -35366,39 +32599,6 @@
    "est": true
   },
   "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1244778355",
-  "name": "한술식당 프리미엄 연남점",
-  "address": "서울특별시 마포구 성미산로 190-3 한술식당",
-  "lat": 37.5627556,
-  "lng": 126.9261536,
-  "placeId": "1244778355",
-  "tel": "0507-1448-6970",
-  "kind": "food",
-  "cuisine": "일식",
-  "tags": [
-   "가성비"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 한술식당 프리미엄 연남점",
-  "url": "https://blog.naver.com/jjinhabbyday/223271116993",
-  "date": "2023-11-22",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzExMjFfODQg/MDAxNzAwNTY5NTU0NDQ3.l96-tLcaNLSIT1c5rE8TozSTBR2CS361WoLRPNVoJNIg.6kehpsKZfbTgeBXIwTdjwMq3Kxd5v1fuwJqPcOKIt6Eg.JPEG.kukim13/IMG_8497.jpg?type=w2",
-  "summary": "#홍대한식퓨전식당 · #곱창덮밥 #대창덮밥",
-  "pick": null,
-  "hoursText": "11:30 - 21:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 85,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -35967,39 +33167,6 @@
   "reviews": 1
  },
  {
-  "id": "1005227941",
-  "name": "오버트 연남",
-  "address": "서울특별시 마포구 연희로 7 1층 105호",
-  "lat": 37.5594314,
-  "lng": 126.9263377,
-  "placeId": "1005227941",
-  "tel": "02-323-5504",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "커피"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 오버트연남 (오버트서울 연남점)",
-  "url": "https://blog.naver.com/jjinhabbyday/223258553186",
-  "date": "2023-11-07",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzExMDdfMTcy/MDAxNjk5MzYzODMyOTcz.xk7B9PDRWCPZjUoXDJbsHVIh8_uJufIpqXRUZdLCQQcg.H5zTKJ3QJwvewSWuHgwDAw-FczKmQttxQTK5vf2dEG4g.JPEG.kukim13/IMG_8093.jpg?type=w2",
-  "summary": "2022년 12월 정도에 오픈한 연남점! · 커피맛이 맛있기로",
-  "pick": null,
-  "hoursText": "8:00 - 22:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1338914081",
   "name": "로스트앤베이크 가락점",
   "address": "서울특별시 송파구 중대로 121 1층",
@@ -36072,7 +33239,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223254009465",
   "date": "2023-11-03",
   "thumb": "https://blogthumb.pstatic.net/MjAyMzExMDJfMjkz/MDAxNjk4OTI2NzMzNDI4.Iu16T7t9AUeQfobCQZwqasKp8ZOegcb48skQVGZ4wI0g.LbBoLtXjAF-4EZf7tiz-SLFf40d9lmUIGdifgwSzOc4g.JPEG.kukim13/IMG_7957.jpg?type=w2",
-  "summary": "(BREAKTIME 15:00 - 17:00) · 제주 흑돼지 오겹살 맛집!!",
+  "summary": "제주 흑돼지 오겹살 맛집!!",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -36322,39 +33489,6 @@
   "reviews": 1
  },
  {
-  "id": "1774269591",
-  "name": "키친숲",
-  "address": "서울특별시 마포구 동교로 256-10 1층 키친숲",
-  "lat": 37.5624296,
-  "lng": 126.9251631,
-  "placeId": "1774269591",
-  "tel": "010-4220-2255",
-  "kind": "food",
-  "cuisine": "기타",
-  "tags": [
-   "혼밥"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 키친숲",
-  "url": "https://blog.naver.com/jjinhabbyday/223249074888",
-  "date": "2023-10-29",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzEwMjdfMTAg/MDAxNjk4NDE4Mjg5MTAz.kdoy2itdcE9TYpBUhj6_a3cLcHyal624XSFPRoTMWeIg.gMa5SSTBMV_CdMuIk3X4xY1Q0dy2qLkGxQBlckjygyog.JPEG.kukim13/IMG_7694.jpg?type=w2",
-  "summary": "인스타그램: kitchen_soop · #카레맛집 #혼밥맛집 #반려동물동반 #반반카레 #홍대카레맛집",
-  "pick": null,
-  "hoursText": "11:30 - 20:30(화, 수",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1727400952",
   "name": "코코리코",
   "address": "서울특별시 마포구 동교로39길 4 1층",
@@ -36473,39 +33607,6 @@
   "honest": false,
   "revisit": {
    "pct": 95,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1858837639",
-  "name": "미크플로 연트럴파크점",
-  "address": "서울특별시 마포구 양화로23길 46 1, 2층",
-  "lat": 37.5602282,
-  "lng": 126.9245687,
-  "placeId": "1858837639",
-  "tel": "0507-1348-4171",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "디저트"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 미크플로 연트럴파크점",
-  "url": "https://blog.naver.com/jjinhabbyday/223244758982",
-  "date": "2023-10-27",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzEwMjRfMTU2/MDAxNjk4MDc1MjEwOTcy.6XueInrB6CclaJ70ehBXZ-ZlCcAwMaVDDpTLuTYhRVwg.5WyJQzHABUmc8NXXAAESG5yz1fHelmqmSUR3AmQSbEAg.JPEG.kukim13/IMG_7658.jpg?type=w2",
-  "summary": "연트럴파크를 바라보고 있는 · 카이막 디저트 맛집",
-  "pick": null,
-  "hoursText": "10:00 - 21:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 50,
    "est": true
   },
   "category": "서울 카페",
@@ -36685,70 +33786,6 @@
   "reviews": 1
  },
  {
-  "id": "1308622833",
-  "name": "어반플랜트 명동",
-  "address": "서울특별시 중구 명동8나길 38 1층",
-  "lat": 37.5615184,
-  "lng": 126.9826561,
-  "placeId": "1308622833",
-  "tel": "0507-1480-0154",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "커피"
-  ],
-  "region": "중구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 명동] 어반플랜트 명동 (URBAN PLANT)",
-  "url": "https://blog.naver.com/jjinhabbyday/223243542281",
-  "date": "2023-10-24",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzEwMjJfMjUy/MDAxNjk3OTczODQ2NjMz.5zM1ge6oij8nH1Vtj7uYKoVi2Yy8jazWNXcLK8ul9ZEg.XBBF7y83uy67t0nBNNdsQeiCh9EM55A7F3ZQ3fQymr4g.JPEG.kukim13/KakaoTalk_20231022_201057676_01.jpg?type=w2",
-  "summary": "북적부적한 명동 속에서 자연을 느낄 수 있는 '어반플랜트' · ✔ 맛있는 라떼를 맛볼 수 있는 곳",
-  "pick": "맛있는 라떼를 맛볼 수 있는 곳",
-  "hoursText": "10:00 - 22:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 85,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1639752119",
-  "name": "마라전설 마포점",
-  "address": "서울특별시 마포구 백범로 152 공덕파크자이 201동 1층 5호",
-  "lat": 37.5451678,
-  "lng": 126.9472415,
-  "placeId": "1639752119",
-  "tel": "02-706-0888",
-  "kind": "food",
-  "cuisine": "중식",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 공덕] 마라전설 마포점",
-  "url": "https://blog.naver.com/jjinhabbyday/223242284961",
-  "date": "2023-10-23",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzEwMjBfMjA0/MDAxNjk3ODA4NjQ0NDQ5.lDDz-5EzbD9izTDNBACDi6Y81_l2kkw4TzNdJWhmbQ4g.LlYhxn241rKN3AcuB5gP-kGoaUo_dipgdgm0xtyTKa8g.JPEG.kukim13/KakaoTalk_20231020_221439918_17.jpg?type=w2",
-  "summary": "공덕역 근처에 있는 마라탕 전문점 · 제가 마라탕집에 가는 이유는",
-  "pick": null,
-  "hoursText": "10:50 - 22:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 75,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1306448070",
   "name": "오티오커피",
   "address": "서울특별시 용산구 임정로 59-1 1층",
@@ -36862,7 +33899,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223240513937",
   "date": "2023-10-20",
   "thumb": "https://blogthumb.pstatic.net/MjAyMzEwMThfMjM0/MDAxNjk3NjQwMzU5ODA3.ZIDuTA2HklMz_cfkJkzoOt3NsnflZbSq3NEfZHzNw5Yg.4WNJ4wohc6dacioU8OrWszBZcq2_3OO4axIOiFjK1vEg.JPEG.kukim13/KakaoTalk_20231018_231456671_17.jpg?type=w2",
-  "summary": "(토/일: 10:00 - 22:00) · 인기가 가장 많은 빵 ⇒ 블루베리 파이, 실장님 스페셜, 호두크랜베리 깡빠뉴, 빵 오 쇼콜라",
+  "summary": "인기가 가장 많은 빵 ⇒ 블루베리 파이, 실장님 스페셜, 호두크랜베리 깡빠뉴, 빵 오 쇼콜라",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -37002,37 +34039,6 @@
   "reviews": 1
  },
  {
-  "id": "1878366525",
-  "name": "좋은아침페스츄리 마포점",
-  "address": "서울특별시 마포구 마포대로 78 경찰공제회 1층",
-  "lat": 37.5420396,
-  "lng": 126.9498454,
-  "placeId": "1878366525",
-  "tel": "0507-1368-3041",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 공덕] 좋은아침 페스츄리(좋은아침 PASTRY) 마포점",
-  "url": "https://blog.naver.com/jjinhabbyday/223240459180",
-  "date": "2023-10-19",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzEwMThfMTA1/MDAxNjk3NjM3OTgxMjk0.lqGuC00d8kKv0mI7QraldQvCMh0ryuDo7vq7-k3Ls7kg.Zh9M8II9znkQIBBXy9t6_rmm1h7-u5ycRYGH3wW6ozcg.JPEG.kukim13/KakaoTalk_20231018_230310813_07.jpg?type=w2",
-  "summary": "페스츄리 맛집으로 지점이 여러 곳이 있는 좋은아침 페스츄리 · 지나가는 길에 크로와상이 먹고 싶어서 들렀습니다😵",
-  "pick": null,
-  "hoursText": "8:00 - 22:00",
-  "hours": [],
-  "subway": [],
-  "honest": true,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1139973427",
   "name": "수수커피 디타워점",
   "address": "서울특별시 종로구 종로3길 17 디타워 1층 128호",
@@ -37109,37 +34115,6 @@
    "est": true
   },
   "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1632477533",
-  "name": "호랑이도삭면 종로점",
-  "address": "서울특별시 종로구 청계천로 77-1",
-  "lat": 37.5685255,
-  "lng": 126.9862523,
-  "placeId": "1632477533",
-  "tel": "02-736-6888",
-  "kind": "food",
-  "cuisine": "중식",
-  "tags": [],
-  "region": "종로구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 종각] 호랑이도삭면 종로점",
-  "url": "https://blog.naver.com/jjinhabbyday/223237573577",
-  "date": "2023-10-16",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzEwMTZfMTkx/MDAxNjk3MzgyNDAxMTMz.g_-qE0h5M9TS_UsqIWeUx7qYHBoJGEVK24zFU45bBdgg.U2Xw8EUU5Tu7z07vVuAxCtznSKp2gwfZS3TqvdBo8xAg.JPEG.kukim13/KakaoTalk_20231015_234641645_10.jpg?type=w2",
-  "summary": "지나가다가 우연히 발견한 맛집😎 · 가게 앞에 메뉴판이 있어서",
-  "pick": null,
-  "hoursText": "10:00 - 22:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -37222,37 +34197,6 @@
    "est": true
   },
   "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1496907883",
-  "name": "사위식당 공덕점",
-  "address": "서울특별시 마포구 마포대로 109 지하1층 B121호",
-  "lat": 37.5444789,
-  "lng": 126.9505495,
-  "placeId": "1496907883",
-  "tel": "0507-1378-0646",
-  "kind": "food",
-  "cuisine": "기타",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 공덕] 사위식당 공덕점",
-  "url": "https://blog.naver.com/jjinhabbyday/223232044854",
-  "date": "2023-10-09",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzEwMDlfMzEg/MDAxNjk2ODQ4NTE1NzI4.y3JIYe5BA-d2m4tIGM5bEh6CYWcwfMYIBl3e047m_t4g.q3I1jVgsbv2o7JLsCpKQXaR65FK8geEHY7OVeGlhS6Yg.JPEG.kukim13/IMG_6885.jpg?type=w2",
-  "summary": "공덕역 근처에서 밥먹는쏴라라암~ · 롯데캐슬 건물 지하 1층에 있는 사위식당",
-  "pick": null,
-  "hoursText": "11:00 - 21:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -37848,7 +34792,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223208659637",
   "date": "2023-09-11",
   "thumb": "https://blogthumb.pstatic.net/MjAyMzA5MTFfNDEg/MDAxNjk0NDMyMDg3Njg0.pbqO9nz6pnj0oZXUR_6_2af_UrEyA9qGvYOjT2j5eiMg.4J8Xk0R2UXThKvXmI9k5G7VlL5gGJUGM0-9C6Zn5CYsg.JPEG.kukim13/IMG_6157.jpg?type=w2",
-  "summary": "(BREAK TIME 15:00 - 17:00) · 숙소가 하조대 해변 근처라서",
+  "summary": "숙소가 하조대 해변 근처라서",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -37927,70 +34871,6 @@
    "est": true
   },
   "category": "맛집/카페",
-  "reviews": 1
- },
- {
-  "id": "1250470567",
-  "name": "모바면가 연남점",
-  "address": "서울특별시 마포구 동교로38길 42",
-  "lat": 37.561096,
-  "lng": 126.9257432,
-  "placeId": "1250470567",
-  "tel": "010-9742-2202",
-  "kind": "food",
-  "cuisine": "일식",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 모바면가 연남점",
-  "url": "https://blog.naver.com/jjinhabbyday/223207806536",
-  "date": "2023-09-10",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzA5MTBfMjkx/MDAxNjk0MzU3MTQ0MTQy.fU-U5JOu8i2ly3CBN_cffxJDrFogxOJykHM-ZC832N0g.iGs_Vl0nJUg8HGOd8u6VEH-jneFGruYmzemSBYdEXhcg.JPEG.kukim13/IMG_5889.jpg?type=w2",
-  "summary": "(BREAK TIME: 15:00 - 17:00) · 홍대 라멘 검색하면 나오는 그곳!",
-  "pick": null,
-  "hoursText": "11:30 - 21:00 (BREAK TIME: 15:00 - 17:00)",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1564044330",
-  "name": "담솥 연남점",
-  "address": "서울특별시 마포구 동교로38길 23 1층 담솥 연남점",
-  "lat": 37.5618313,
-  "lng": 126.925498,
-  "placeId": "1564044330",
-  "tel": "02-322-7728",
-  "kind": "food",
-  "cuisine": "기타",
-  "tags": [
-   "웨이팅"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 담솥 연남점",
-  "url": "https://blog.naver.com/jjinhabbyday/223203465502",
-  "date": "2023-09-05",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzA5MDVfMTI3/MDAxNjkzOTIyMTgzNTY1.06WDiwrpYx_zXbmDDQ3lwAvBw8xEd7B_ZmXXGtyAoVcg.7vKEz14PVpfpFBX6dNnHQwLYs9Zyj5X313oKdTl47Bog.JPEG.kukim13/IMG_5854.jpg?type=w2",
-  "summary": "(BREAK TIME: 15:00 - 17:00) · 최근에 연남점에 새로 생긴 솥밥 맛집",
-  "pick": null,
-  "hoursText": "11:00 - 21:00 (BREAK TIME: 15:00 - 17:00)",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -38526,37 +35406,6 @@
   "reviews": 1
  },
  {
-  "id": "1313852944",
-  "name": "피즈 노형점",
-  "address": "제주특별자치도 제주시 노형10길 6 1층 피즈 노형동",
-  "lat": 33.4836488,
-  "lng": 126.477639,
-  "placeId": "1313852944",
-  "tel": "0507-1473-3253",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [],
-  "region": "제주 제주시",
-  "area": "서울 외",
-  "group": "제주",
-  "title": "[맛집 | 제주도 | 제주시] 피즈버거 FIZZ BURGER",
-  "url": "https://blog.naver.com/jjinhabbyday/223198086797",
-  "date": "2023-08-30",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzA4MzBfMTM3/MDAxNjkzNDA0NjQzNjA1.9FkXJuLUQnpq5EiAnuNECY-RN9-ZT_EUN0fXpCr9rUAg.H_cik5lDYkjxBRL7TcZiyJIjdpWrB8X9q-21WyP5-_Qg.JPEG.kukim13/IMG_4381.JPG?type=w2",
-  "summary": "여행의 시작을 알리는 버거😎 · 피즈버거를 향한 다급한 발걸음",
-  "pick": null,
-  "hoursText": "11:00 - 21:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "맛집/카페",
-  "reviews": 1
- },
- {
   "id": "1732651729",
   "name": "니꾸킹버거",
   "address": "서울특별시 마포구 동교로34길 17 1층 202호",
@@ -38707,39 +35556,6 @@
    "est": true
   },
   "category": "맛집/카페",
-  "reviews": 1
- },
- {
-  "id": "1948588883",
-  "name": "업사이드커피 을지로점",
-  "address": "서울특별시 중구 을지로4가 45-2",
-  "lat": 37.5667081,
-  "lng": 126.9966429,
-  "placeId": "1948588883",
-  "tel": null,
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "조용한"
-  ],
-  "region": "중구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 을지로4가] 업사이드 커피",
-  "url": "https://blog.naver.com/jjinhabbyday/223177408317",
-  "date": "2023-08-07",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzA4MDdfMTYw/MDAxNjkxNDA1NDQ3Mjg2.nD5V9MLLdE_oo7MdR_2I2ycfEyNviYu3Xp-ua9lgTsog.jLXaupD9vuJREenutEojS5ctZX8SJ8287PuWv6qfh-Yg.JPEG.kukim13/IMG_4218.JPG?type=w2",
-  "summary": "우연히 발견한 을지로4가역 근처에 있는 · 조용하고 넓은 카페! 'ㅁ'",
-  "pick": null,
-  "hoursText": "8:00 - 18:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 60,
-   "est": true
-  },
-  "category": "서울 카페",
   "reviews": 1
  },
  {
@@ -39529,7 +36345,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223106777149",
   "date": "2023-05-19",
   "thumb": "https://blogthumb.pstatic.net/MjAyMzA1MTlfMjQ3/MDAxNjg0NTA1OTkwOTk3.exqABCksNBrP1EETrA3Gu67B-NmCMfTYN8SE0ge_v00g._nto72Gace0NnoyS6JrfFqrM2OKZPPEEZsiBJr1NKZgg.JPEG.kukim13/IMG_7756.jpg?type=w2",
-  "summary": "(BREAK TIME 15:00 - 17:00) · 미국식 스테이크 샌드위치😎",
+  "summary": "미국식 스테이크 샌드위치😎",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -39717,68 +36533,6 @@
    "est": true
   },
   "category": "맛집/카페",
-  "reviews": 1
- },
- {
-  "id": "1154052509",
-  "name": "우물집",
-  "address": "서울특별시 종로구 창신길 200 전층",
-  "lat": 37.5796719,
-  "lng": 127.0099487,
-  "placeId": "1154052509",
-  "tel": "0507-1318-7500",
-  "kind": "food",
-  "cuisine": "기타",
-  "tags": [],
-  "region": "종로구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집| 창신동] 우물집 창신점",
-  "url": "https://blog.naver.com/jjinhabbyday/223092857958",
-  "date": "2023-05-03",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzA1MDNfMjgz/MDAxNjgzMTIwOTEyMTIy.zN1TymeKrNVLTZwMt7ZqK1pKGcbrxERLXlTeGBt2Trog.bHpP37KlbVbsX5tE3EoUFIYQZQowuDoPsXK8yZ38vYEg.JPEG.kukim13/IMG_7515.jpg?type=w2",
-  "summary": "인스타그램: woomoolzip",
-  "pick": null,
-  "hoursText": "11:30 - 21:00 브레이크 타임: 15:00 - 17:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1719059855",
-  "name": "콘부 연남",
-  "address": "서울특별시 마포구 동교로46길 42-20 1층",
-  "lat": 37.5618792,
-  "lng": 126.926568,
-  "placeId": "1719059855",
-  "tel": "0507-1337-0496",
-  "kind": "food",
-  "cuisine": "일식",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 콘부 연남",
-  "url": "https://blog.naver.com/jjinhabbyday/223091745558",
-  "date": "2023-05-02",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzA1MDJfMTA0/MDAxNjgzMDMzOTYwNjEx.sWCB0DozpdUi3i7-fw_OALKWwfSQni6x-ZLGoalmJyIg.dZHf6Ops5iBaeQOjCDe3-NBVkbv0gEEVOkc5WSzEjaYg.JPEG.kukim13/IMG_7468.jpg?type=w2",
-  "summary": "동료 따라서 방문한 라멘집🍜 · 알고보니 웨이팅이 매우 긴 라멘집이더라구요",
-  "pick": null,
-  "hoursText": null,
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -40089,40 +36843,6 @@
    "est": true
   },
   "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1776919158",
-  "name": "본차일드",
-  "address": "서울특별시 마포구 동교로38길 27-4 1층",
-  "lat": 37.5616569,
-  "lng": 126.9257729,
-  "placeId": "1776919158",
-  "tel": "0507-1420-0932",
-  "kind": "food",
-  "cuisine": "기타",
-  "tags": [
-   "모임·회식",
-   "데이트"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 본차일드",
-  "url": "https://blog.naver.com/jjinhabbyday/223066027628",
-  "date": "2023-04-05",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzA0MDVfMjk2/MDAxNjgwNjk3NTExNjc2._h8T-c4cHeHLnZ05rGaeB-XaFJQEnT3-MYYinBYQZzog.H_ztbqhdeyb-CG4wCJ7935JxtGkAcIPmHpQnboSzDgkg.JPEG.kukim13/IMG_7130.jpg?type=w2",
-  "summary": "인스타그램: born_child_",
-  "pick": null,
-  "hoursText": "11:30 - 21:00 (브레이크 타임: 15:00 - 17:00)",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 75,
-   "est": true
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -40523,39 +37243,6 @@
   "reviews": 1
  },
  {
-  "id": "1201517666",
-  "name": "리리마카오",
-  "address": "서울특별시 마포구 동교로 227-1 1층,2층",
-  "lat": 37.5604543,
-  "lng": 126.9238002,
-  "placeId": "1201517666",
-  "tel": "02-334-1575",
-  "kind": "food",
-  "cuisine": "한식",
-  "tags": [
-   "웨이팅"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 리리마카오굴국수",
-  "url": "https://blog.naver.com/jjinhabbyday/223051713791",
-  "date": "2023-03-21",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAzMjFfNDQg/MDAxNjc5NDA1MjE4MDE2.LQW3jd9c4PdS9bdhgweOym8nDS8NoZQMQvVE5UbsIdYg.5qjgR1_ZBNM8-X_GXPJZNUyCbsa4awKqDufdwaHK8fgg.JPEG.kukim13/IMG_6806.jpg?type=w2",
-  "summary": "인스타그램: lilimacau · 전생에 쌍둥이었을지 모를",
-  "pick": null,
-  "hoursText": "11:00 - 22:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1134267453",
   "name": "투파인드피터 혜화점",
   "address": "서울특별시 종로구 대학로10길 26 3층",
@@ -40576,7 +37263,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223051668213",
   "date": "2023-03-21",
   "thumb": "https://blogthumb.pstatic.net/MjAyMzAzMjFfMTA5/MDAxNjc5NDAwODY4MTc0.rWZZiKp2RXZB5erWhSTub-th4SCn9mHwWhSk4PitaAYg.ZRPwldnX90rKkhI2KNqTU-MYmA-s6ivrH3eL3CRftXsg.JPEG.kukim13/IMG_6596.jpg?type=w2",
-  "summary": "(BREAK TIME 15:00 - 16:30) · BUT 주말은 노브레이크!",
+  "summary": "BUT 주말은 노브레이크!",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -41154,72 +37841,6 @@
   "reviews": 1
  },
  {
-  "id": "1994729248",
-  "name": "SAAP",
-  "address": "서울특별시 마포구 성미산로 184 1층",
-  "lat": 37.5632533,
-  "lng": 126.9258393,
-  "placeId": "1994729248",
-  "tel": "0507-1302-5609",
-  "kind": "food",
-  "cuisine": "기타",
-  "tags": [
-   "웨이팅"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] SAAP 쌉",
-  "url": "https://blog.naver.com/jjinhabbyday/223045719189",
-  "date": "2023-03-15",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAzMTVfMTM0/MDAxNjc4ODg1NzM3MDI5.2jhQ2-NFWFKV1u3AozVYu2GqhQTiSE91bx3fLaqtEiIg.8Q5oBASjn4TaRcu31MH_zbcKWqdFehMV8PtT4AB3jO8g.JPEG.kukim13/IMG_6223.jpg?type=w2",
-  "summary": "(브래이크 타임 15:30 - 16:00, 17:00 - 18:00) · 오늘은 미니씨가 가고 싶다고 해서",
-  "pick": null,
-  "hoursText": "12:00 - 22:00 (브래이크 타임 15:30 - 16:00, 17:00 - 18:00)",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1350194654",
-  "name": "홈브루하우스",
-  "address": "서울특별시 종로구 북촌로5가길 24",
-  "lat": 37.5805958,
-  "lng": 126.9820135,
-  "placeId": "1350194654",
-  "tel": "070-7779-9000",
-  "kind": "food",
-  "cuisine": "주점",
-  "tags": [
-   "데이트"
-  ],
-  "region": "종로구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맥주집 | 서촌] 홈브루 하우스",
-  "url": "https://blog.naver.com/jjinhabbyday/223042307952",
-  "date": "2023-03-12",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAzMTJfMjQg/MDAxNjc4NjE2MTEyNjgx.rdSxoUqhbT6mC5U80lqbzeZJOqbOf8ipMp6GsnjeWYUg.cLqJC01agW2YfyWpYm5BizdKm1tzOfFo9cpeks0SJ54g.JPEG.kukim13/IMG_6161.jpg?type=w2",
-  "summary": "맥주집은 오디 갈지 고민하다가, · 발견한 맥주집!!",
-  "pick": null,
-  "hoursText": "12:00 - 22:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 75,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1534186654",
   "name": "파틱",
   "address": "서울특별시 종로구 옥인3길 16 1층 파틱",
@@ -41603,37 +38224,6 @@
   "reviews": 1
  },
  {
-  "id": "1721357273",
-  "name": "도쿄양식",
-  "address": "서울특별시 마포구 동교로 266-10 102호",
-  "lat": 37.5629417,
-  "lng": 126.9257361,
-  "placeId": "1721357273",
-  "tel": "0507-1327-9697",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 도쿄양식",
-  "url": "https://blog.naver.com/jjinhabbyday/223037920914",
-  "date": "2023-03-07",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAzMDdfMTQ2/MDAxNjc4MTk0ODg5MjUz.Xj_MXhAGsuWkQMC45nsvnFVe8KY4-Fn_CvBchvqI388g.3hGSZsUEFvhkdTuSDDSnQr4Uc6d11zHe-F8M2a-D4-wg.JPEG.kukim13/IMG_5948.jpg?type=w2",
-  "summary": "전생에 쌍둥이었을지도 모르는 잃어버린 쌍둥이가 · 추천한 양식 먹으러 총총",
-  "pick": null,
-  "hoursText": "11:00 - 22:00",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 90,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1871455397",
   "name": "백소정 본점",
   "address": "서울특별시 성북구 개운사길 30 2층",
@@ -41739,7 +38329,7 @@
   "url": "https://blog.naver.com/jjinhabbyday/223034938367",
   "date": "2023-03-04",
   "thumb": "https://blogthumb.pstatic.net/MjAyMzAzMDRfMTUy/MDAxNjc3OTM3NDg4OTI4.E7cP1uzo1qwXZgVnM12Gbn1LVZe5z5wv3oxoQqIMKzsg.ltC_L24w3B-zOEvFSB6-cwlx-Ax6dhbRtYNOeLjk-n4g.JPEG.kukim13/IMG_5879.jpg?type=w2",
-  "summary": "이른 저녁..?을 먹으러 더백테라스 방문! · 3시부터 5시에는 브레이크타임인 가게가 많아서 여기저기 물색하다가 발견한 햄버거 맛집이랍니댜",
+  "summary": "이른 저녁..?을 먹으러 더백테라스 방문!",
   "pick": null,
   "hoursText": null,
   "hours": [
@@ -41868,39 +38458,6 @@
   "reviews": 1
  },
  {
-  "id": "1304796045",
-  "name": "쿼츠",
-  "address": "서울특별시 용산구 한강대로62길 45-17 . 1,2층(한강로1가)",
-  "lat": 37.5326842,
-  "lng": 126.973874,
-  "placeId": "1304796045",
-  "tel": "0507-1320-6463",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "커피"
-  ],
-  "region": "용산구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 용산] 쿼츠커피(quartz)",
-  "url": "https://blog.naver.com/jjinhabbyday/223034919613",
-  "date": "2023-03-04",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAzMDRfMzYg/MDAxNjc3OTM1NjMzNDk2.8zuC9frtFMcttM8im_oT8NpdtLznKD_asHFbtWBEjpIg.4qSRXwCX6s6kQccg58xD98dzNCN58GTMZiuerIMK6asg.JPEG.kukim13/IMG_5700.jpg?type=w2",
-  "summary": "오.. 용산미군기지에서 놀다가 신용산역으로 넘어와서 카페를 찾는데, · 대부분 사람들이 꽉 차있었어요😱",
-  "pick": null,
-  "hoursText": "평일 11:00-17:00 (주말,공휴일 12:00-18:00)",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 75,
-   "est": true
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1664248502",
   "name": "코끼리베이글",
   "address": "서울특별시 용산구 서빙고로91길 10",
@@ -41979,70 +38536,6 @@
    "est": true
   },
   "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1492120242",
-  "name": "데코르 종로타워점",
-  "address": "서울특별시 종로구 종로 51 1F 데코르 종로타워점",
-  "lat": 37.5707534,
-  "lng": 126.9836385,
-  "placeId": "1492120242",
-  "tel": "0507-1361-3755",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "조용한"
-  ],
-  "region": "종로구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 종각] 데코르 Decor",
-  "url": "https://blog.naver.com/jjinhabbyday/223027588820",
-  "date": "2023-02-25",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAyMjVfMTMx/MDAxNjc3MzI3Nzk1OTQ4.XXjCHLWCfQ5yAHEi4YqaQ6cEPlM7tNCBwsQO8d0p1U8g.uzWoFzMhNUBMVgXT9th7s5kwoMEBVDPGfjplq7i2NcEg.JPEG.kukim13/IMG_5447.jpg?type=w2",
-  "summary": "한적한 카페를 가기 위해 물색하다가 발견한 도낫츠 전문 카페!",
-  "pick": null,
-  "hoursText": "매일 8:00 - 18:00 (일요일",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": false
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1793887714",
-  "name": "샐러드박스 종로구청점",
-  "address": "서울특별시 종로구 삼봉로 53 1층",
-  "lat": 37.5725524,
-  "lng": 126.9801909,
-  "placeId": "1793887714",
-  "tel": "0507-1399-0545",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [],
-  "region": "종로구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 종각] 샐러드박스 종로구청점",
-  "url": "https://blog.naver.com/jjinhabbyday/223027579175",
-  "date": "2023-02-25",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAyMjVfMjIw/MDAxNjc3MzI2OTQ2NjA1.pkGmDIjFgPC-zLxFIFfTyNwZ3uE4jRhErBv0AwdM3Gwg.ne4lzLB4LecDrzjGZYq-1sni08uKjg1BpYRRpalO8Ogg.JPEG.kukim13/IMG_5424.jpg?type=w2",
-  "summary": "융뭉과 함께 모닝겸 런치 포케 뿌시러 이동!!",
-  "pick": null,
-  "hoursText": "평일 7:00~21:00, 주말 11:00~19:00 🤭",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": false
-  },
-  "category": "서울 맛집",
   "reviews": 1
  },
  {
@@ -42264,102 +38757,6 @@
   "reviews": 1
  },
  {
-  "id": "1703068127",
-  "name": "카츠만개",
-  "address": "서울특별시 마포구 동교로38길 23 1층",
-  "lat": 37.5618313,
-  "lng": 126.925498,
-  "placeId": "1703068127",
-  "tel": "0507-1359-3108",
-  "kind": "food",
-  "cuisine": "일식",
-  "tags": [],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 홍대] 카츠만개",
-  "url": "https://blog.naver.com/jjinhabbyday/223023462284",
-  "date": "2023-02-21",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAyMjVfMjYw/MDAxNjc3MzI5NTIwMTAx.d9av26jh9wByvevhd4EUtflo6m70uIaR0-EqY_LG0Z8g.HhFOWwXRf8lj8UMI1U6p9kJIxmdRe0XPCD03gZrc2nog.JPEG.kukim13/IMG_5361.jpg?type=w2",
-  "summary": "오늘 점심은 새로운 식당을 방문하게 되었씁니다",
-  "pick": null,
-  "hoursText": "11:30~ 21:00 (월요일",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": false
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1183998911",
-  "name": "빈키스커피 중계은행사거리점",
-  "address": "서울특별시 노원구 한글비석로 233 새롬스타빌 1층",
-  "lat": 37.6484991,
-  "lng": 127.0763949,
-  "placeId": "1183998911",
-  "tel": "010-4911-8881",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "노트북",
-   "커피"
-  ],
-  "region": "노원구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 중계은행사거리점] 빈키스커피",
-  "url": "https://blog.naver.com/jjinhabbyday/223020596863",
-  "date": "2023-02-19",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAzMDFfMjcx/MDAxNjc3NjcyNjU1MjI1.glMdfR10tfOYqvUMTwcCwwK4hd5fVwyDiP9RXLAuB3Ig.LXGW0ADqkIF4WH7XQHWsgh1c8KttvH7ZdHzxy-Hubckg.JPEG.kukim13/IMG_5514.jpg?type=w2",
-  "summary": "스타벅스, 이디야, 투썸 저리 가라앗!!",
-  "pick": null,
-  "hoursText": "매일 8:00- 23:00 🤭",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": false
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1205319150",
-  "name": "밸런스포케 안국점",
-  "address": "서울특별시 종로구 창덕궁1길 42 1층(계동) 밸런스포케",
-  "lat": 37.579428,
-  "lng": 126.986845,
-  "placeId": "1205319150",
-  "tel": "0507-1368-2329",
-  "kind": "food",
-  "cuisine": "양식",
-  "tags": [],
-  "region": "종로구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 안국] 밸런스포케",
-  "url": "https://blog.naver.com/jjinhabbyday/223012056534",
-  "date": "2023-02-11",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAyMTFfMjI5/MDAxNjc2MDQzNjE1MTQ3.zAzXi9WCtbhFg5PoK8g9Z5Ci5h0Umy55qTaYBUioNgQg.t3XbpqDKhX_ldJRLsP_G-QiUr5uj4n0vyE_jzFmlgTkg.JPEG.kukim13/IMG_5173.jpg?type=w2",
-  "summary": "몸을 가볍게(?) 하기 위해, 2차로 피자를 먹기 위해",
-  "pick": null,
-  "hoursText": "평일 10:00~21:00, 주말 11:00~21:00 🤭",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": false
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1942921803",
   "name": "블루보틀 삼청 카페",
   "address": "서울특별시 종로구 북촌로5길 76",
@@ -42470,68 +38867,6 @@
   "reviews": 1
  },
  {
-  "id": "1632743566",
-  "name": "아페로",
-  "address": "서울특별시 종로구 필운대로3길 1 아페로",
-  "lat": 37.5786717,
-  "lng": 126.9688437,
-  "placeId": "1632743566",
-  "tel": "070-4215-1202",
-  "kind": "food",
-  "cuisine": "주점",
-  "tags": [],
-  "region": "종로구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[와인바 | 경복궁역] 아페로",
-  "url": "https://blog.naver.com/jjinhabbyday/223005399839",
-  "date": "2023-02-05",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAyMDVfMTkz/MDAxNjc1NTIzMTUyNzE4.QpI_VtCTRR3y0cuvxsWJX6XCB8ox-vyEtsL8FMKQd3cg.qifEGMxY6lpHWgytqD8c7kvYpE9DcrULxAbleJlT4fIg.JPEG.kukim13/IMG_4856.jpg?type=w2",
-  "summary": "특별한 날엔 와인 마시로오옹",
-  "pick": null,
-  "hoursText": "18:00 ~ 23:00 (일요일",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 65,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1887675752",
-  "name": "구테로이테 경복궁점",
-  "address": "서울특별시 종로구 사직로 130 적선현대빌딩 1층 구테로이테 경복궁점",
-  "lat": 37.5753767,
-  "lng": 126.9733437,
-  "placeId": "1887675752",
-  "tel": "070-4833-1082",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [],
-  "region": "종로구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 경복궁역] 구테로이테 에스프레소바",
-  "url": "https://blog.naver.com/jjinhabbyday/223005381037",
-  "date": "2023-02-04",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAyMDRfMjgz/MDAxNjc1NTIyMTUyNzAw.xlvVfyRCmcLabbv-oat1xx3GeitpkrTy5UCvbU10Zokg.SHBBQP6z7puqMJKu8puRwbU7gCB-AQi4bIfaUjYgROog.JPEG.kukim13/IMG_4796.jpg?type=w2",
-  "summary": "경복궁역 근처 좀 넓찍한 카페를 찾다가 발견한 카페!!",
-  "pick": null,
-  "hoursText": "평일 7:00- 22:00, 주말 9:00-22:00 🤭",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": false
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
   "id": "1614576086",
   "name": "연남 다저스",
   "address": "서울특별시 마포구 동교로46길 40 2층",
@@ -42615,39 +38950,6 @@
     ]
    }
   ],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": false
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1036839058",
-  "name": "피클피클 익스프레스",
-  "address": "서울특별시 중구 을지로43길 38 1층 피클피클 익스프레스",
-  "lat": 37.5677739,
-  "lng": 127.00773,
-  "placeId": "1036839058",
-  "tel": "0507-1325-5655",
-  "kind": "food",
-  "cuisine": "기타",
-  "tags": [
-   "모임·회식"
-  ],
-  "region": "중구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 을지로] 피클피클 익스프레스",
-  "url": "https://blog.naver.com/jjinhabbyday/223001132695",
-  "date": "2023-01-31",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAxMzFfMTQ1/MDAxNjc1MTc0OTI0MjY2.6QoZ9Io_-ToRD_HSIUtZupGZfQP4Ozj2_eAMQiFyivMg.9P8CjUfUm2Sh6n1dp6ebuBW-wWSEsbJJCsaCTn_y8HUg.JPEG.kukim13/IMG_4739.jpg?type=w2",
-  "summary": "",
-  "pick": null,
-  "hoursText": "11:30 ~ 22:00 🤭",
-  "hours": [],
-  "subway": [],
   "honest": false,
   "revisit": {
    "pct": 100,
@@ -43102,68 +39404,6 @@
   "reviews": 1
  },
  {
-  "id": "1205999807",
-  "name": "블러드문",
-  "address": "서울특별시 용산구 한강대로42길 4 2층",
-  "lat": 37.5307473,
-  "lng": 126.9699288,
-  "placeId": "1205999807",
-  "tel": "0507-1387-6848",
-  "kind": "food",
-  "cuisine": "주점",
-  "tags": [],
-  "region": "용산구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[와인바 | 용산] 블러드문",
-  "url": "https://blog.naver.com/jjinhabbyday/222972157965",
-  "date": "2023-01-01",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAxMDFfOTkg/MDAxNjcyNTc4MzAxMjk3.zY37f-UhqQE9SgZj-FkH7ErP4RJzVSWKUSwzuSJfkzgg.QIIOctKq9fwdzRR-eFwFEGpuiWpjs4HPXdRh2e6ZLCMg.JPEG.kukim13/IMG_2034.jpg?type=w2",
-  "summary": "",
-  "pick": null,
-  "hoursText": "18:00 ~ 23:30(",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": false
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1299419313",
-  "name": "용산마루",
-  "address": "서울특별시 용산구 한강대로15길 19-28 1층",
-  "lat": 37.5254534,
-  "lng": 126.9626461,
-  "placeId": "1299419313",
-  "tel": "0507-1406-4090",
-  "kind": "food",
-  "cuisine": "기타",
-  "tags": [],
-  "region": "용산구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 용산] 용산마루",
-  "url": "https://blog.naver.com/jjinhabbyday/222972141714",
-  "date": "2023-01-01",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAxMDFfODkg/MDAxNjcyNTc3MzE2OTM2.JlNf0a3oqxVy-ov2VPWmPZT9MPf2fSC8NG7hsrWoKGUg.3uYSHZPQxcMpMEMzLS7pCaGFNMUlaKRWf-eDq95W6RAg.JPEG.kukim13/IMG_3469.jpg?type=w2",
-  "summary": "",
-  "pick": null,
-  "hoursText": "11:30 ~ 21:00 🤭",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 80,
-   "est": true
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1163332782",
   "name": "느랑",
   "address": "제주특별자치도 서귀포시 성산읍 동류암로 47-1 2층",
@@ -43220,37 +39460,6 @@
     "end": "01:00"
    }
   ],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": false
-  },
-  "category": "맛집/카페",
-  "reviews": 1
- },
- {
-  "id": "1555494756",
-  "name": "성산연화",
-  "address": "제주특별자치도 서귀포시 성산읍 성산중앙로 22 성산연화",
-  "lat": 33.4618563,
-  "lng": 126.9324378,
-  "placeId": "1555494756",
-  "tel": "064-805-0211",
-  "kind": "food",
-  "cuisine": "주점",
-  "tags": [],
-  "region": "제주 서귀포시",
-  "area": "서울 외",
-  "group": "제주",
-  "title": "[와인바 | 제주도 | 서귀포] 성산연화",
-  "url": "https://blog.naver.com/jjinhabbyday/222972068806",
-  "date": "2023-01-01",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAxMDFfMTc2/MDAxNjcyNTczMDA5NzQ5._xKgTAIfaTCJuns9KBI_bBSuWLIJBDQFFb4ZMqL6MRQg.iC8TSRT55KXHR_zF9tnom54Jdh5M5Vy8U__vG2Ofuwkg.JPEG.kukim13/IMG_1683.jpg?type=w2",
-  "summary": "",
-  "pick": null,
-  "hoursText": "18:00 ~ 1:00 🤭",
-  "hours": [],
   "subway": [],
   "honest": false,
   "revisit": {
@@ -43469,37 +39678,6 @@
     "end": "24:00"
    }
   ],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": false
-  },
-  "category": "맛집/카페",
-  "reviews": 1
- },
- {
-  "id": "1475860849",
-  "name": "중문횟집 스시망고",
-  "address": "제주특별자치도 서귀포시 1100로 171",
-  "lat": 33.2626186,
-  "lng": 126.44333,
-  "placeId": "1475860849",
-  "tel": "0507-1464-0512",
-  "kind": "food",
-  "cuisine": "일식",
-  "tags": [],
-  "region": "제주 서귀포시",
-  "area": "서울 외",
-  "group": "제주",
-  "title": "[맛집 | 제주도 | 서귀포] 스시망고",
-  "url": "https://blog.naver.com/jjinhabbyday/222971824896",
-  "date": "2023-01-01",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMzAxMDFfMjcz/MDAxNjcyNTQ3ODg0MjE5.kRwu0IlMuKDMqkl1V6_j42h2N3JJ8wXZgOr-T60W_ugg.tsYpAgmkiFu12W53dv2wIUSUMog0dKtCs7mzI28dTUog.JPEG.kukim13/IMG_1017.jpg?type=w2",
-  "summary": "",
-  "pick": null,
-  "hoursText": "12:00 ~ 21:00 🤭",
-  "hours": [],
   "subway": [],
   "honest": false,
   "revisit": {
@@ -43995,37 +40173,6 @@
   "reviews": 1
  },
  {
-  "id": "1269590484",
-  "name": "홍콩익스프레스 본점",
-  "address": "서울특별시 종로구 새문안로5길 19 로얄빌딩 지하 66호",
-  "lat": 37.5719384,
-  "lng": 126.9741507,
-  "placeId": "1269590484",
-  "tel": "0507-1443-2079",
-  "kind": "food",
-  "cuisine": "중식",
-  "tags": [],
-  "region": "종로구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[맛집 | 광화문] 홍콩익스프레스",
-  "url": "https://blog.naver.com/jjinhabbyday/222951447195",
-  "date": "2022-12-10",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMjEyMTBfMjIz/MDAxNjcwNTk5MzUyODk3.GxAXjbeQd3OFyc3aX2Vc8o68hyGiv0U46He0bCWfWw0g.2pbBYWp4A_5LbxPM7qSZjcGUcJ7HJWB1szkLAozjP84g.JPEG.kukim13/IMG_0026.jpg?type=w2",
-  "summary": "광화문에 맛집이 굉장히 많은데,",
-  "pick": null,
-  "hoursText": "11:30 ~ 22:00(브레이크타임 15:00~17:00) 🤭",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": false
-  },
-  "category": "서울 맛집",
-  "reviews": 1
- },
- {
   "id": "1392610501",
   "name": "데블스도어 코엑스점",
   "address": "서울특별시 강남구 영동대로 513 코엑스 동문 1층",
@@ -44102,39 +40249,6 @@
    "est": false
   },
   "category": "서울 맛집",
-  "reviews": 1
- },
- {
-  "id": "1089394789",
-  "name": "코코샌드",
-  "address": "서울특별시 마포구 양화로23길 22-7 2층",
-  "lat": 37.5596206,
-  "lng": 126.925313,
-  "placeId": "1089394789",
-  "tel": "02-3144-1112",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [
-   "커피"
-  ],
-  "region": "마포구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 홍대] 코코샌드",
-  "url": "https://blog.naver.com/jjinhabbyday/222950359338",
-  "date": "2022-12-09",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMjEyMDlfMjQw/MDAxNjcwNTE0MjY2MDMy.lAfgwHU_ja_J6buSHzps9jb5KyaqF5wB8xda2fQanXEg.CeDn3YnoyzGFrCUdqTeDkERmVX1QkMpAzv0KXSizn8og.JPEG.kukim13/IMG_9917.jpg?type=w2",
-  "summary": "웬 아저씨가 사다리에 매달려있숩니다",
-  "pick": null,
-  "hoursText": "12:00 ~ 22:00(금, 토 12:00~23:00) 🤭",
-  "hours": [],
-  "subway": [],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": false
-  },
-  "category": "서울 카페",
   "reviews": 1
  },
  {
@@ -44446,37 +40560,6 @@
     ]
    }
   ],
-  "honest": false,
-  "revisit": {
-   "pct": 100,
-   "est": false
-  },
-  "category": "서울 카페",
-  "reviews": 1
- },
- {
-  "id": "1612710237",
-  "name": "Approach",
-  "address": "서울특별시 용산구 한강대로40길 18-3 Approach",
-  "lat": 37.5299934,
-  "lng": 126.9703859,
-  "placeId": "1612710237",
-  "tel": "02-798-8825",
-  "kind": "cafe",
-  "cuisine": "",
-  "tags": [],
-  "region": "용산구",
-  "area": "서울",
-  "group": "서울",
-  "title": "[카페 | 용산] 어프로치☕",
-  "url": "https://blog.naver.com/jjinhabbyday/222941721697",
-  "date": "2022-11-29",
-  "thumb": "https://blogthumb.pstatic.net/MjAyMjExMzBfMTEw/MDAxNjY5ODE5Mzg1OTE2.KfKWrDWBp9sSzjmTmdE_uf13Xr8F7VpP5xinL82qr_Qg.BUa7GMQqRPN-qif-dhabRl6tFwqAdlbAHoGYwM5V3ucg.JPEG.kukim13/IMG_9408.jpg?type=w2",
-  "summary": "꿀팁: 평일 오픈런하면 웨이팅 없음, 혼자 가도 됨",
-  "pick": null,
-  "hoursText": "10:00 ~ 21:00(평일, 주말 모두 동일) 🤭",
-  "hours": [],
-  "subway": [],
   "honest": false,
   "revisit": {
    "pct": 100,
