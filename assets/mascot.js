@@ -29,8 +29,10 @@
     @keyframes mcP2 { 0%,100% { transform: scale(1,1) rotate(0) } 50% { transform: scale(1.06,1.1) rotate(-2deg) } }
     @keyframes mcP3 { 0%,100% { transform: translateY(0) rotate(0) } 30% { transform: translateY(-3px) rotate(-3deg) } 60% { transform: translateY(1px) rotate(2.5deg) } }
     @keyframes mcP4 { 0%,100% { transform: scale(1,1) translateY(0) } 50% { transform: scale(1.03,1.07) translateY(-1px) } }
-    #mcSwitch { white-space: nowrap; flex: none; border: 1px solid var(--line, #eadfd2); background: #fff; border-radius: 99px; padding: 4px 10px; font: inherit; font-size: 11.5px; font-weight: 700; color: #5b4636; }
-    #mcSwitch:hover { background: #fff6ee; }
+    #mcSwitch { display: inline-flex; gap: 2px; flex: none; padding: 3px; border: 1px solid var(--line, #eadfd2); background: #fff; border-radius: 99px; }
+    #mcSwitch button { border: 0; background: none; border-radius: 50%; width: 30px; height: 30px; font-size: 17px; line-height: 1; padding: 0; opacity: .45; transition: opacity .15s, transform .15s, background .15s; }
+    #mcSwitch button:hover { opacity: .85; transform: scale(1.12); }
+    #mcSwitch button.on { opacity: 1; background: #ffeedd; box-shadow: 0 0 0 1.5px #ffcfa6 inset; }
     @media (prefers-reduced-motion: reduce) { #mcImg { animation: none !important; } }
   `;
   document.head.appendChild(css);
@@ -52,16 +54,19 @@
   let manual = 0; // 버튼으로 직접 고른 모습 (0이면 시간대를 따른다)
   const show = (i) => { cur = i; img.src = `assets/mascot/${i}.png?v=1`; img.className = `mc-p${i}`; };
   render();
-  setInterval(() => { if (!manual) render(); }, 30000);
+  setInterval(() => { if (!manual) { render(); if (typeof label === "function") label(); } }, 30000);
 
   // 다른 시간대 모습 미리보기: 푸터의 버튼을 누를 때마다 커피 → 식곤증 → 폰 → 취침 순으로 바뀐다
-  const NAMES = ["", "☕ 커피 타임", "😪 식곤증", "📱 폰 삼매경", "🌙 꿀잠"];
-  const btn = document.createElement("button");
-  btn.type = "button";
+  // 해가 뜨고 지는 순서: 일출(커피) → 정오(식곤증) → 일몰(폰) → 밤(꿀잠)
+  const ICONS = [["", ""], ["🌅", "아침 · 커피 타임"], ["☀️", "한낮 · 식곤증"], ["🌇", "저녁 · 폰 삼매경"], ["🌙", "밤 · 꿀잠"]];
+  const btn = document.createElement("div");
   btn.id = "mcSwitch";
-  const label = () => (btn.textContent = `🐶 ${NAMES[cur]} ▶`);
+  btn.setAttribute("role", "group");
+  btn.setAttribute("aria-label", "캐릭터 시간대 모습");
+  btn.innerHTML = [1, 2, 3, 4].map((i) => `<button type="button" data-i="${i}" title="${ICONS[i][1]}" aria-label="${ICONS[i][1]}">${ICONS[i][0]}</button>`).join("");
+  const label = () => btn.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.i === cur));
   label();
-  btn.addEventListener("click", () => { manual = (cur % 4) + 1; show(manual); label(); });
+  btn.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; manual = +b.dataset.i; show(manual); label(); });
   const ft = document.querySelector("#panel footer");
   if (ft) ft.prepend(btn);
 

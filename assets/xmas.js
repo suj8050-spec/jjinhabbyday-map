@@ -22,7 +22,7 @@
     /* 눈: 윤곽선 있는 말랑한 눈송이 + 노란 반짝이 */
     #xSnow { position: sticky; top: 0; height: 0; z-index: 30; pointer-events: none; }
     #xSnow .box { position: absolute; left: 0; top: 0; width: 100%; height: 100dvh; overflow: hidden; }
-    #xSnow i { position: absolute; top: -16px; border-radius: 50%; background: #fff; border: 1.6px solid rgba(61,48,43,.55); animation: xFall linear infinite; }
+    #xSnow i { position: absolute; top: -16px; border-radius: 50%; background: #fff; box-shadow: 0 0 4px rgba(255,255,255,.9), 0 0 2px rgba(150,170,200,.5); animation: xFall linear infinite; }
     #xSnow b { position: absolute; top: -16px; background: #ffd24d; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: xFall linear infinite; }
     @keyframes xFall { 0% { transform: translate3d(0,-10px,0) rotate(0) } 50% { transform: translate3d(var(--dx),50dvh,0) rotate(90deg) } 100% { transform: translate3d(calc(var(--dx) * -.6),104dvh,0) rotate(180deg) } }
     /* 전구 줄 */
@@ -35,6 +35,8 @@
     #xTree .st { animation: xTwinkle 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     @keyframes xSway { 0%,100% { transform: rotate(-2deg) } 50% { transform: rotate(2deg) } }
     @keyframes xTwinkle { 0%,100% { transform: scale(1) } 50% { transform: scale(1.22) } }
+    /* 리스 */
+    #xWreath { position: absolute; left: -9px; top: -9px; width: 58px; height: 58px; pointer-events: none; z-index: 2; }
     /* 산타 모자 */
     #xHat { position: absolute; left: -6px; top: -20px; width: 40px; height: 32px; pointer-events: none; transform: rotate(-12deg); }
     html.xmas h1 { position: relative; }
@@ -80,13 +82,25 @@
     <g><rect x="43" y="54" width="13" height="8" rx="2" fill="#a9d4ff" ${L} stroke-width="2.2"/><path d="M49.5 54v8" stroke="#fff" stroke-width="2" opacity=".9"/></g></svg>`;
   brand.appendChild(tree);
 
-  // 산타 모자 (로고 위)
+  // 크리스마스 리스 (로고 둘레)
   const home = document.querySelector("#home");
   if (home) {
-    const hat = document.createElement("span");
-    hat.id = "xHat";
-    hat.innerHTML = `<svg class="xd" viewBox="0 0 40 32" width="40" height="32" aria-hidden="true"><path d="M5 25 C6 9 20 3 30 14 L36 17 C37 21 36 25 36 25z" fill="#ff8f80" ${L}/><path d="M3 24 h35 q2 0 2 3 q0 3 -2 3 h-33 q-2 0 -2 -3 q0 -3 0 -3z" fill="#fff" ${L}/><circle cx="35" cy="15" r="4.6" fill="#fff" ${L}/><circle cx="19" cy="13" r="1.6" fill="#ffb0b8" opacity=".9"/></svg>`;
-    home.appendChild(hat);
+    const logo = home.querySelector(".logo");
+    const wrap = document.createElement("span");
+    wrap.style.cssText = "position:relative;display:inline-block;vertical-align:middle;margin:0 6px 0 8px";
+    logo.replaceWith(wrap); wrap.appendChild(logo);
+    let leaves = "";
+    for (let k = 0; k < 14; k++) {
+      const a = (k / 14) * Math.PI * 2, cx = 29 + Math.cos(a) * 24, cy = 29 + Math.sin(a) * 24, rot = (a * 180) / Math.PI + (k % 2 ? 35 : -35);
+      leaves += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="7" ry="3.8" transform="rotate(${rot.toFixed(0)} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="${k % 2 ? "#74c58d" : "#8fd6a2"}" ${L} stroke-width="2"/>`;
+    }
+    const berries = [[0.9, "#ff8f80"], [2.3, "#ff8f80"], [3.6, "#ffd36b"], [5.2, "#ff8f80"]]
+      .map(([a, c]) => `<circle cx="${(29 + Math.cos(a) * 24).toFixed(1)}" cy="${(29 + Math.sin(a) * 24).toFixed(1)}" r="3" fill="${c}" ${L} stroke-width="1.8"/>`).join("");
+    const wr = document.createElement("span");
+    wr.id = "xWreath";
+    wr.innerHTML = `<svg class="xd" viewBox="0 0 58 58" width="58" height="58" aria-hidden="true">${leaves}${berries}
+      <path d="M29 51 c-5 -2 -9 1 -7 5 c3 1 6 -1 7 -5 c1 4 4 6 7 5 c2 -4 -2 -7 -7 -5z" fill="#ff8f80" ${L} stroke-width="2"/><circle cx="29" cy="52" r="2.2" fill="#ffb0b8" ${L} stroke-width="1.6"/></svg>`;
+    wrap.appendChild(wr);
   }
 
   // 눈송이 + 반짝이
