@@ -13,10 +13,10 @@
   const tog = (k, v) => set({ [k]: has(k, v) ? state[k].filter((x) => x !== v) : [...state[k], v] });
   // 종류별로 보여줄 보조 필터. 처음엔 항상 '전체'
   const CUISINES = [["한식", "🍚"], ["일식", "🍣"], ["중식", "🥟"], ["양식", "🍝"], ["아시안", "🍜"], ["주점", "🍺"], ["간식", "🍡"]];
-  const TAG_LABEL = { 노트북: "💻 노트북", 커피: "☕ 커피 맛집", 디저트: "🍰 디저트", "뷰·감성": "🌿 뷰·감성", 조용한: "🤫 조용한",
+  const TAG_LABEL = { 노트북: "💻 노트북 펼치러", 커피: "☕ 커피에 진심", 디저트: "🍰 디저트에 진심", "그 외": "그 외", "뷰·감성": "🌿 뷰·감성", 조용한: "🤫 조용한",
     혼밥: "🙋 혼밥", "모임·회식": "👥 모임·회식", 데이트: "💕 데이트", 가성비: "💸 가성비" };
   // 하위 칩: 카페는 목적, 맛집은 음식 종류 + 상황(혼밥·모임·회식…), 빵집·전체는 없음 (지역 칩은 항상 아래에)
-  const TAGS_BY_KIND = { cafe: ["노트북", "커피", "디저트", "뷰·감성", "조용한"], food: ["혼밥", "모임·회식", "데이트", "가성비"] };
+  const TAGS_BY_KIND = { cafe: ["노트북", "커피", "디저트", "그 외"], food: ["혼밥", "모임·회식", "데이트", "가성비"] };
   let adapter = null;
 
   // 블로그로 보내는 모든 링크에 출처 표시 (네이버 블로그 통계 > 유입분석에서 확인 가능)
@@ -31,11 +31,15 @@
     return Math.hypot(dx, dy) * R;
   };
   // skip: 숫자를 셀 때 '그 칩이 속한 줄'의 선택은 빼고 계산한다 (그 칩을 눌렀을 때 나올 곳 수)
+  // 카페 취향 태그 3가지. '그 외' = 셋 중 어느 것도 아닌 카페 (필터로만 쓰고 카드·목록에는 표시하지 않음)
+  const CAFE_TAGS = ["노트북", "커피", "디저트"];
+  const tagHit = (p, t) => (t === "그 외" ? p.kind === "cafe" && !p.tags.some((x) => CAFE_TAGS.includes(x)) : p.tags.includes(t));
+  const smallTags = (p) => (p.kind === "cafe" ? CAFE_TAGS.filter((t) => p.tags.includes(t)).map((t) => `<i class="mtag">${TAG_LABEL[t]}</i>`).join("") : "");
   const matches = (p, skip = []) => {
     const on = (k) => !skip.includes(k);
     if (on("kind") && state.kind.length && !state.kind.includes(p.kind)) return false;
     if (on("cuisine") && state.cuisine.length && p.kind === "food" && !state.cuisine.includes(p.cuisine)) return false;
-    if (on("tag") && state.tag.length && !p.tags.some((t) => state.tag.includes(t))) return false;
+    if (on("tag") && state.tag.length && !state.tag.some((t) => tagHit(p, t))) return false;
     if (on("area") && state.area.length && !state.area.includes(p.area)) return false;
     if (on("region") && p.area === "서울" && state.region.length && !state.region.includes(p.region)) return false;
     if (on("group") && p.area === "서울 외" && state.group.length && !state.group.includes(p.group)) return false;
@@ -90,11 +94,11 @@
     }
     // 상황·목적 태그: 켜진 종류에 맞는 것만
     const tagList = [...new Set(state.kind.flatMap((k) => TAGS_BY_KIND[k] || []))];
-    const tagChips = tagList.map((t) => { const n = cnt(["tag"], (p) => p.tags.includes(t));
+    const tagChips = tagList.map((t) => { const n = cnt(["tag"], (p) => tagHit(p, t));
       return dim(chip(`${TAG_LABEL[t] || "#" + t} ${n}`, has("tag", t), () => tog("tag", t)), n, has("tag", t)); });
     const tEl = $("#tagChips");
     tEl.hidden = !tagChips.length;
-    tEl.dataset.label = state.kind.includes("food") && state.kind.includes("cafe") ? "상황·목적" : state.kind.includes("food") ? "상황" : "목적";
+    tEl.dataset.label = state.kind.includes("food") && state.kind.includes("cafe") ? "상황 · 카페 취향" : state.kind.includes("food") ? "상황" : "오늘의 카페 취향";
     cEl.dataset.label = "음식 종류";
     tEl.replaceChildren(...tagChips);
 
@@ -132,7 +136,8 @@
         <img loading="lazy" src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
         <div>
           <strong>${esc(p.name)}</strong>
-          <span class="sub">${subLabel(p)} · ${esc(p.region)}</span>
+          <span class="sub">${subLabel(p) ? subLabel(p) + " · " : ""}${esc(p.region)}</span>
+          ${smallTags(p) ? `<span class="mtags">${smallTags(p)}</span>` : ""}
           <span class="kw">${keyword(p)}</span>
         </div>
       </li>`).join("") || `<li class="empty">조건에 맞는 곳이 아직 없어요 🥲<br>필터를 풀어보세요</li>`;
@@ -143,7 +148,7 @@
     const t = p.tags || [];
     if (p.kind === "food") return esc(p.cuisine && p.cuisine !== "기타" ? p.cuisine : "음식점");
     if (p.kind === "bakery") return t.includes("선물") ? "선물하기 좋은 빵집" : t.includes("디저트") ? "디저트 · 베이커리" : "베이커리";
-    return t.includes("노트북") ? "작업하기 좋은 카페" : t.includes("커피") ? "커피 전문 카페" : t.includes("디저트") ? "디저트 카페" : t.includes("조용한") ? "조용한 카페" : t.includes("뷰·감성") ? "감성 카페" : "카페";
+    return ""; // 카페: 종류 문구 대신 취향 태그를 작게 보여준다
   };
   const keyword = (p) => esc(p.summary || "");
   const DAYS = "일월화수목금토";
@@ -192,8 +197,9 @@
       <button class="x" aria-label="닫기">×</button>
       <img src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">
       <div class="body">
-        <div class="sub">${subLabel(p)} · ${esc(p.region)} ${p.honest ? '<span class="stamp">내돈내산</span>' : ""}</div>
+        <div class="sub">${subLabel(p) ? subLabel(p) + " · " : ""}${esc(p.region)} ${p.honest ? '<span class="stamp">내돈내산</span>' : ""}</div>
         <h2>${esc(p.name)}</h2>
+        ${smallTags(p) ? `<div class="mtags">${smallTags(p)}</div>` : ""}
         ${revisitHtml(p.revisit)}
         ${p.summary ? `<p class="sum">${esc(p.summary)}</p>` : ""}
         <div class="info">${infoRows(p)}</div>

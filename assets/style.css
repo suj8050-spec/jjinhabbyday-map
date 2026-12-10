@@ -214,3 +214,8 @@ mark { background: linear-gradient(transparent 55%, #ffd84d 55%); color: inherit
 #card .sub { color: var(--accent); font-weight: 700; }
 
 .chip.zero { opacity: .38; }
+
+/* 카페 취향 태그 (작은 알약) */
+.mtags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.mtag { font-style: normal; font-size: 11.5px; font-weight: 600; color: #5b4636; background: #f1e6d8; border-radius: 99px; padding: 2px 9px; }
+#card .mtags { margin: 6px 0 4px; }
