@@ -14,9 +14,9 @@
   // 종류별로 보여줄 보조 필터. 처음엔 항상 '전체'
   const CUISINES = [["한식", "🍚"], ["일식", "🍣"], ["중식", "🥟"], ["양식", "🍝"], ["아시안", "🍜"], ["주점", "🍺"], ["간식", "🍡"]];
   const TAG_LABEL = { 노트북: "💻 노트북 펼치러", 커피: "☕ 커피에 진심", 디저트: "🍰 디저트에 진심", "그 외": "그 외", "뷰·감성": "🌿 뷰·감성", 조용한: "🤫 조용한",
-    혼밥: "🙋 혼밥", "모임·회식": "👥 모임·회식", 데이트: "💕 데이트", 가성비: "💸 가성비" };
+    혼밥: "🙋 나 혼자", 데이트: "👫 둘이서", "모임·회식": "👥 여럿이서", 가성비: "💸 가성비" };
   // 하위 칩: 카페는 목적, 맛집은 음식 종류 + 상황(혼밥·모임·회식…), 빵집·전체는 없음 (지역 칩은 항상 아래에)
-  const TAGS_BY_KIND = { cafe: ["노트북", "커피", "디저트", "그 외"], food: ["혼밥", "모임·회식", "데이트"] };
+  const TAGS_BY_KIND = { cafe: ["노트북", "커피", "디저트", "그 외"], food: ["혼밥", "데이트", "모임·회식"] };
   let adapter = null;
 
   // 블로그로 보내는 모든 링크에 출처 표시 (네이버 블로그 통계 > 유입분석에서 확인 가능)
@@ -35,6 +35,8 @@
   const CAFE_TAGS = ["노트북", "커피", "디저트"];
   const tagHit = (p, t) => (t === "그 외" ? p.kind === "cafe" && !p.tags.some((x) => CAFE_TAGS.includes(x)) : p.tags.includes(t));
   const FOOD_TAGS = TAGS_BY_KIND.food;
+  const WHO = FOOD_TAGS; // 나 혼자 / 둘이서 / 여럿이서 는 하나만 고른다
+  const pickWho = (t) => set({ tag: has("tag", t) ? state.tag.filter((x) => x !== t) : [...state.tag.filter((x) => !WHO.includes(x)), t] });
   const smallTags = (p) => {
     const pill = (s) => `<i class="mtag">${s}</i>`;
     if (p.kind === "cafe") return CAFE_TAGS.filter((t) => p.tags.includes(t)).map((t) => pill(TAG_LABEL[t])).join("");
@@ -104,10 +106,10 @@
     // 상황·목적 태그: 켜진 종류에 맞는 것만
     const tagList = [...new Set(state.kind.flatMap((k) => TAGS_BY_KIND[k] || []))];
     const tagChips = tagList.map((t) => { const n = cnt(["tag"], (p) => tagHit(p, t));
-      return dim(chip(`${TAG_LABEL[t] || "#" + t} ${n}`, has("tag", t), () => tog("tag", t)), n, has("tag", t)); });
+      return dim(chip(`${TAG_LABEL[t] || "#" + t} ${n}`, has("tag", t), () => (WHO.includes(t) ? pickWho(t) : tog("tag", t))), n, has("tag", t)); });
     const tEl = $("#tagChips");
     tEl.hidden = !tagChips.length;
-    tEl.dataset.label = state.kind.includes("food") && state.kind.includes("cafe") ? "오늘의 식사 모드 · 카페 취향" : state.kind.includes("food") ? "오늘의 식사 모드" : "오늘의 카페 취향";
+    tEl.dataset.label = state.kind.includes("food") && state.kind.includes("cafe") ? "오늘은 누구랑? · 카페 취향" : state.kind.includes("food") ? "오늘은 누구랑?" : "오늘의 카페 취향";
     cEl.dataset.label = "오늘의 메뉴";
     tEl.replaceChildren(...tagChips);
 
