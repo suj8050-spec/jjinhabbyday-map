@@ -49,6 +49,16 @@ def cuisine_of(title: str, body: str) -> str:
     return "기타"
 
 
+# 한국 시·도만 인정(해외 주소 제외) + '서울 외' 묶음
+GROUP = {
+    "서울특별시": "서울", "경기도": "경기·인천", "인천광역시": "경기·인천",
+    "제주특별자치도": "제주", "강원특별자치도": "강원", "강원도": "강원",
+    "전라남도": "전라", "전북특별자치도": "전라", "전라북도": "전라", "광주광역시": "전라",
+    "경상남도": "경상", "경상북도": "경상", "부산광역시": "경상", "대구광역시": "경상", "울산광역시": "경상",
+    "충청북도": "충청·대전", "충청남도": "충청·대전", "대전광역시": "충청·대전", "세종특별자치시": "충청·대전",
+}
+
+
 def region_of(addr: str) -> str:
     t = addr.split()
     if not t:
@@ -84,6 +94,9 @@ def main():
             lat, lng = float(pl["latitude"]), float(pl["longitude"])
         except (TypeError, ValueError):
             continue
+        group = GROUP.get(pl["address"].split()[0] if pl["address"] else "")
+        if not group:  # 한국 주소가 아니면 제외
+            continue
         if not (33.0 <= lat <= 38.7 and 124.5 <= lng <= 131.9):  # 국내 지도: 해외 장소 제외
             continue
         pid = pl["placeId"] or p["logNo"]
@@ -105,7 +118,8 @@ def main():
             "placeId": pl["placeId"], "tel": pl["tel"], "kind": kind,
             "cuisine": cuisine_of(p["title"], " ".join(p["excerpt"])) if kind == "food" else "",
             "tags": [t for t, rx in TAGS if re.search(rx, text)],
-            "region": region_of(pl["address"]), "title": p["title"], "url": p["url"],
+            "region": region_of(pl["address"]),
+            "area": "서울" if group == "서울" else "서울 외", "group": group, "title": p["title"], "url": p["url"],
             "date": f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}" if m else "",
             "thumb": re.sub(r"type=w\d+\w*", "type=w2", p["thumb"]),  # blogthumb 은 w2 만 지원
              "summary": summarize(p),

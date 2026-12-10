@@ -5,7 +5,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const KIND_LABEL = { cafe: "☕ 카페", food: "🍚 맛집", bakery: "🥐 빵집" };
 
-  const state = { kind: "", cuisine: "", tag: "", region: "", q: "", me: null, activeId: null };
+  const state = { kind: "", cuisine: "", tag: "", area: "", region: "", group: "", q: "", me: null, activeId: null };
   // 종류별로 보여줄 보조 필터. 처음엔 항상 '전체'
   const CUISINES = [["한식", "🍚"], ["일식", "🍣"], ["중식", "🥟"], ["양식", "🍝"], ["아시안", "🍜"], ["주점", "🍺"], ["기타", "🍽"]];
   const TAG_LABEL = { 노트북: "💻 노트북", 커피: "☕ 커피 맛집", 디저트: "🍰 디저트", "뷰·감성": "🌿 뷰·감성", 조용한: "🤫 조용한" };
@@ -29,7 +29,9 @@
     if (state.kind && p.kind !== state.kind) return false;
     if (state.cuisine && p.cuisine !== state.cuisine) return false;
     if (state.tag && !p.tags.includes(state.tag)) return false;
+    if (state.area && p.area !== state.area) return false;
     if (state.region && p.region !== state.region) return false;
+    if (state.group && p.group !== state.group) return false;
     if (state.q) {
       const hay = (p.name + " " + p.address + " " + p.title + " " + p.tags.join(" ") + " " + p.region).toLowerCase();
       if (!state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
@@ -73,8 +75,22 @@
       .map((t) => chip(`${TAG_LABEL[t] || "#" + t} ${tc[t] || 0}`, state.tag === t, () => set({ tag: state.tag === t ? "" : t })));
     $("#tagChips").hidden = !tagChips.length;
     $("#tagChips").replaceChildren(...tagChips);
-    const rc = Object.entries(counts("region")).sort((a, b) => b[1] - a[1]).slice(0, 14);
-    $("#regionChips").replaceChildren(...rc.map(([r, n]) => chip(`${r} ${n}`, state.region === r, () => set({ region: state.region === r ? "" : r }))));
+    // 지역: 전체 / 서울 / 서울 외 → 서울이면 구, 서울 외면 시·도 묶음(경기·인천, 제주, 강원 …)
+    const ac = counts("area");
+    const area = (v) => set({ area: v, region: "", group: "" });
+    const areaAll = chip(`전체 ${ALL.length}`, !state.area, () => area(""));
+    areaAll.classList.add("all");
+    $("#areaChips").replaceChildren(areaAll,
+      ...["서울", "서울 외"].filter((v) => ac[v]).map((v) => chip(`${v} ${ac[v]}`, state.area === v, () => area(state.area === v ? "" : v))));
+    const rEl = $("#regionChips");
+    rEl.hidden = !state.area;
+    if (state.area === "서울") {
+      const rc = Object.entries(counts("region", ALL.filter((p) => p.area === "서울"))).sort((x, y) => y[1] - x[1]);
+      rEl.replaceChildren(...rc.map(([r, n]) => chip(`${r} ${n}`, state.region === r, () => set({ region: state.region === r ? "" : r }))));
+    } else if (state.area === "서울 외") {
+      const gc = Object.entries(counts("group", ALL.filter((p) => p.area === "서울 외"))).sort((x, y) => y[1] - x[1]);
+      rEl.replaceChildren(...gc.map(([g, n]) => chip(`${g} ${n}`, state.group === g, () => set({ group: state.group === g ? "" : g }))));
+    }
   }
 
   // ───────── 목록 / 카드 ─────────
@@ -136,7 +152,7 @@
   function set(patch) { Object.assign(state, patch); refresh(); }
 
   $("#q").addEventListener("input", (e) => set({ q: e.target.value.trim() }));
-  $("#resetBtn").onclick = () => { $("#q").value = ""; set({ kind: "", cuisine: "", tag: "", region: "", q: "" }); };
+  $("#resetBtn").onclick = () => { $("#q").value = ""; set({ kind: "", cuisine: "", tag: "", area: "", region: "", group: "", q: "" }); };
   $("#randomBtn").onclick = () => {
     const pool = filtered(); if (!pool.length) return;
     select(pool[Math.floor(Math.random() * pool.length)], true);
