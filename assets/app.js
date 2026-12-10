@@ -410,7 +410,7 @@
       adapter.showMe(state.me.lat, state.me.lng);
     }, () => alert("위치 권한을 허용하면 가까운 순으로 보여드려요"));
   };
-  $("#sheetBtn").onclick = () => document.body.classList.toggle("sheet-open");
+  $("#sheetBtn").onclick = (e) => { e.stopPropagation(); document.body.classList.toggle("sheet-open"); }; // 지도 클릭 핸들러(시트 닫기)로 번지지 않게
 
   // ───────── 새 댓글 알림 (종 모양)
   (function () {
