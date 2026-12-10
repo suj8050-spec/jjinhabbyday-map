@@ -209,14 +209,14 @@
     const c = $("#card");
     c.hidden = false;
     c.innerHTML = `
-      <button class="x" aria-label="닫기">×</button>
-      <img src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">
+      <div class="chead"><span class="cname">${esc(p.name)}</span><button class="x" aria-label="닫기">×</button></div>
       <div class="body">
         <div class="sub">${subLabel(p) ? subLabel(p) + " · " : ""}${esc(p.region)} ${p.honest ? '<span class="stamp">내돈내산</span>' : ""}</div>
         <h2>${esc(p.name)}</h2>
-        ${smallTags(p) ? `<div class="mtags">${smallTags(p)}</div>` : ""}
-        ${revisitHtml(p.revisit)}
         ${p.summary ? `<p class="sum">${esc(p.summary)}</p>` : ""}
+        ${smallTags(p) ? `<div class="mtags">${smallTags(p)}</div>` : ""}
+        <img class="thumb" src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">
+        ${revisitHtml(p.revisit)}
         <div class="info">${infoRows(p)}</div>
         <div class="cta">
           <a class="primary" href="${blogLink(p.url)}" target="_blank" rel="noopener">후기 보러가기 →</a>
@@ -235,6 +235,10 @@
     c.querySelectorAll(".rowbtn:not(.static)").forEach((b) => (b.onclick = () => b.parentElement.classList.toggle("open")));
     c.querySelector(".share").onclick = () => openShare(p);
     Comments.mount(c.querySelector(".cm"), p);
+    // 스크롤해서 큰 제목이 가려지면 위에 고정된 줄에 가게 이름을 띄운다
+    const head = c.querySelector(".chead"), h2 = c.querySelector("h2");
+    c.scrollTop = 0;
+    c.onscroll = () => head.classList.toggle("on", c.scrollTop > h2.offsetTop + h2.offsetHeight - 44);
     c.querySelector(".x").onclick = () => { c.hidden = true; state.activeId = null; adapter.setActive(null); refresh(false); };
   }
 
