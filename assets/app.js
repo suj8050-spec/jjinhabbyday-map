@@ -34,7 +34,16 @@
   // 카페 취향 태그 3가지. '그 외' = 셋 중 어느 것도 아닌 카페 (필터로만 쓰고 카드·목록에는 표시하지 않음)
   const CAFE_TAGS = ["노트북", "커피", "디저트"];
   const tagHit = (p, t) => (t === "그 외" ? p.kind === "cafe" && !p.tags.some((x) => CAFE_TAGS.includes(x)) : p.tags.includes(t));
-  const smallTags = (p) => (p.kind === "cafe" ? CAFE_TAGS.filter((t) => p.tags.includes(t)).map((t) => `<i class="mtag">${TAG_LABEL[t]}</i>`).join("") : "");
+  const FOOD_TAGS = TAGS_BY_KIND.food;
+  const smallTags = (p) => {
+    const pill = (s) => `<i class="mtag">${s}</i>`;
+    if (p.kind === "cafe") return CAFE_TAGS.filter((t) => p.tags.includes(t)).map((t) => pill(TAG_LABEL[t])).join("");
+    if (p.kind === "food") {
+      const c = CUISINES.find((x) => x[0] === p.cuisine);
+      return (c ? pill(`${c[1]} ${c[0]}`) : "") + FOOD_TAGS.filter((t) => p.tags.includes(t)).map((t) => pill(TAG_LABEL[t])).join("");
+    }
+    return "";
+  };
   const matches = (p, skip = []) => {
     const on = (k) => !skip.includes(k);
     if (on("kind") && state.kind.length && !state.kind.includes(p.kind)) return false;
@@ -146,7 +155,7 @@
   // 카드·목록의 종류 표기: 맛집은 음식 종류만(양식), 카페·빵집은 그대로
   const subLabel = (p) => {
     const t = p.tags || [];
-    if (p.kind === "food") return esc(p.cuisine && p.cuisine !== "기타" ? p.cuisine : "음식점");
+    if (p.kind === "food") return ""; // 음식점도 문구 대신 알약 태그(음식 종류 + 상황)
     if (p.kind === "bakery") return t.includes("선물") ? "선물하기 좋은 빵집" : t.includes("디저트") ? "디저트 · 베이커리" : "베이커리";
     return ""; // 카페: 종류 문구 대신 취향 태그를 작게 보여준다
   };
