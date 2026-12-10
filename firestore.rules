@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /comments/{id} {
+      // 누구나 읽기 / 규칙에 맞는 새 글만 쓰기 / 수정·삭제는 콘솔에서만(관리자)
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['placeId', 'name', 'text', 'createdAt'])
+                    && request.resource.data.placeId is string && request.resource.data.placeId.size() < 40
+                    && request.resource.data.name is string && request.resource.data.name.size() <= 20
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() >= 2 && request.resource.data.text.size() <= 300
+                    && request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+  }
+}

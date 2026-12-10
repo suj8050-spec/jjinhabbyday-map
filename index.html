@@ -25,9 +25,10 @@
 
     <div class="tools">
       <input id="q" type="search" placeholder="가게·동네·메뉴 검색 (예: 연남, 스콘)" autocomplete="off">
-      <div class="chips" id="kindChips" aria-label="종류"></div>
+      <div class="chips kind" id="kindChips" aria-label="종류"></div>
       <div class="chips sub" id="cuisineChips" aria-label="음식 종류" hidden></div>
-      <div class="chips" id="tagChips" aria-label="취향"></div>
+      <div class="chips sub" id="tagChips" aria-label="카페 목적" hidden></div>
+      <div class="region-label">📍 지역</div>
       <div class="chips small" id="regionChips" aria-label="지역"></div>
       <div class="row">
         <button id="randomBtn" class="primary">🎲 오늘 뭐 먹지?</button>
@@ -53,6 +54,7 @@
 <script src="config.js"></script>
 <script src="data/places.js"></script>
 <script src="assets/map-adapter.js"></script>
+<script src="assets/comments.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

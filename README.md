@@ -30,6 +30,15 @@ update.sh             새 글 반영 한 방 명령
 - 기본: **Leaflet + OpenStreetMap** — 키 없이 동작. 트래픽이 많아지면 OSM 타일 정책상 부담이 되므로 아래 네이버 지도 권장.
 - **네이버 지도로 전환**: 네이버 클라우드 플랫폼 → Application 등록 → *Maps · Dynamic Map* 선택 → 서비스 URL에 배포 주소 등록 → Client ID를 `config.js` 의 `NAVER_MAP_CLIENT_ID` 에 입력. (키가 없거나 로드에 실패하면 자동으로 OSM으로 대체됩니다.)
 
+## 댓글 켜기 (지도 안 댓글, Firebase Firestore 무료)
+1. https://console.firebase.google.com → **프로젝트 추가** (Google Analytics는 꺼도 됨, 요금제는 무료 Spark 그대로)
+2. **빌드 → Firestore Database → 데이터베이스 만들기** → 위치 `asia-northeast3 (서울)` → **프로덕션 모드**
+3. **규칙** 탭에 [firestore.rules](firestore.rules) 내용을 붙여넣고 **게시**
+4. **프로젝트 설정(톱니) → 일반 → 내 앱 → 웹(</>)** 앱 추가 → 보이는 `apiKey`, `projectId` 를 [config.js](config.js)의 `FIREBASE` 에 입력 후 push
+- 키가 비어 있으면 댓글 영역은 숨겨집니다.
+- 부적절한 댓글 삭제: Firestore Database → `comments` 컬렉션에서 해당 문서 삭제.
+- 스팸 방어: 글자 수 제한(2~300자), 20초 쿨다운, 봇용 숨김 입력칸, 서버 규칙(형식 검증, 수정·삭제 금지). 링크는 클릭되지 않는 일반 글자로만 표시됩니다.
+
 ## 배포 (무료)
 폴더 전체를 GitHub Pages / Netlify Drop / Vercel 중 아무 데나 올리면 끝. 올린 주소를 **블로그 프로필·글 하단·인스타 링크**에 걸어주세요.
 

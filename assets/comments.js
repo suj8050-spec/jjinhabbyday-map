@@ -1,0 +1,78 @@
+// 지도 안 댓글 (Firebase Firestore REST). config.js 의 FIREBASE 가 비어 있으면 댓글 영역을 숨긴다.
+(function () {
+  const F = () => (window.MAP_CONFIG || {}).FIREBASE || {};
+  const enabled = () => !!(F().projectId && F().apiKey);
+  const base = () => `https://firestore.googleapis.com/v1/projects/${F().projectId}/databases/(default)/documents`;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  async function list(placeId) {
+    const r = await fetch(`${base()}:runQuery?key=${F().apiKey}`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ structuredQuery: {
+        from: [{ collectionId: "comments" }],
+        where: { fieldFilter: { field: { fieldPath: "placeId" }, op: "EQUAL", value: { stringValue: String(placeId) } } },
+        limit: 100 } }),
+    });
+    if (!r.ok) throw new Error("list " + r.status);
+    return (await r.json()).filter((x) => x.document).map((x) => {
+      const f = x.document.fields;
+      return { name: f.name?.stringValue || "익명", text: f.text?.stringValue || "", at: f.createdAt?.timestampValue || "" };
+    }).sort((a, b) => b.at.localeCompare(a.at));
+  }
+
+  async function add(placeId, name, text) {
+    const r = await fetch(`${base()}/comments?key=${F().apiKey}`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fields: {
+        placeId: { stringValue: String(placeId) }, name: { stringValue: name },
+        text: { stringValue: text }, createdAt: { timestampValue: new Date().toISOString() } } }),
+    });
+    if (!r.ok) throw new Error("add " + r.status);
+  }
+
+  const ago = (iso) => {
+    const s = (Date.now() - new Date(iso)) / 1000;
+    if (s < 60) return "방금"; if (s < 3600) return Math.floor(s / 60) + "분 전";
+    if (s < 86400) return Math.floor(s / 3600) + "시간 전"; if (s < 86400 * 30) return Math.floor(s / 86400) + "일 전";
+    return iso.slice(0, 10);
+  };
+
+  // 카드 안에 댓글 영역을 붙인다
+  async function mount(el, place) {
+    if (!enabled()) return;
+    el.innerHTML = `
+      <h3>💬 다녀온 분들 한마디 <span class="n"></span></h3>
+      <form autocomplete="off">
+        <input name="nick" maxlength="20" placeholder="닉네임 (비우면 익명)" value="${esc(localStorage.getItem("cm_nick") || "")}">
+        <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <textarea name="text" maxlength="300" rows="2" placeholder="가보셨나요? 한 줄 후기·팁을 남겨주세요 (300자)"></textarea>
+        <div class="fr"><small class="msg"></small><button type="submit" class="primary">등록</button></div>
+      </form>
+      <ul class="cl"><li class="muted">불러오는 중…</li></ul>`;
+    const ul = el.querySelector(".cl"), msg = el.querySelector(".msg"), n = el.querySelector(".n");
+    const render = (items) => {
+      n.textContent = items.length ? items.length : "";
+      ul.innerHTML = items.length
+        ? items.map((c) => `<li><b>${esc(c.name)}</b> <time>${esc(ago(c.at))}</time><p>${esc(c.text)}</p></li>`).join("")
+        : `<li class="muted">첫 댓글을 남겨주세요 ✍️</li>`;
+    };
+    const load = () => list(place.id).then(render).catch(() => (ul.innerHTML = `<li class="muted">댓글을 불러오지 못했어요</li>`));
+    load();
+    el.querySelector("form").onsubmit = async (e) => {
+      e.preventDefault();
+      const f = e.target, text = f.text.value.trim(), nick = f.nick.value.trim() || "익명";
+      if (f.website.value) return;                                  // 봇(허니팟)
+      if (text.length < 2) { msg.textContent = "두 글자 이상 적어주세요"; return; }
+      if (Date.now() - Number(localStorage.getItem("cm_last") || 0) < 20000) { msg.textContent = "잠깐만요, 20초 뒤에 다시 남길 수 있어요"; return; }
+      f.querySelector("button").disabled = true; msg.textContent = "";
+      try {
+        await add(place.id, nick, text);
+        localStorage.setItem("cm_last", Date.now()); localStorage.setItem("cm_nick", f.nick.value.trim());
+        f.text.value = ""; await load();
+      } catch { msg.textContent = "등록에 실패했어요. 잠시 후 다시 시도해주세요"; }
+      f.querySelector("button").disabled = false;
+    };
+  }
+
+  window.Comments = { enabled, mount };
+})();

@@ -8,14 +8,9 @@
   const state = { kind: "", cuisine: "", tag: "", region: "", q: "", me: null, activeId: null };
   // 종류별로 보여줄 보조 필터. 처음엔 항상 '전체'
   const CUISINES = [["한식", "🍚"], ["일식", "🍣"], ["중식", "🥟"], ["양식", "🍝"], ["아시안", "🍜"], ["주점", "🍺"], ["기타", "🍽"]];
-  const TAG_LABEL = { 노트북: "💻 노트북하기 좋은", 커피: "☕ 커피 맛집", 디저트: "🍰 디저트", "뷰·감성": "🌿 뷰·감성", 조용한: "🤫 조용한", 반려견: "🐶 반려견",
-    혼밥: "🙋 혼밥", 웨이팅: "⏳ 웨이팅", 데이트: "💕 데이트", 가성비: "💸 가성비", 선물: "🎁 선물" };
-  const TAGS_BY_KIND = {
-    "": ["노트북", "혼밥", "웨이팅", "데이트", "조용한"],
-    cafe: ["노트북", "커피", "디저트", "뷰·감성", "조용한", "반려견"],
-    food: ["혼밥", "웨이팅", "데이트", "가성비"],
-    bakery: ["선물", "웨이팅", "데이트"],
-  };
+  const TAG_LABEL = { 노트북: "💻 노트북", 커피: "☕ 커피 맛집", 디저트: "🍰 디저트", "뷰·감성": "🌿 뷰·감성", 조용한: "🤫 조용한" };
+  // 하위 칩: 카페만 목적 태그, 맛집은 음식 종류만, 빵집·전체는 없음 (지역 칩은 항상 아래에)
+  const TAGS_BY_KIND = { cafe: ["노트북", "커피", "디저트", "뷰·감성", "조용한"] };
   let adapter = null;
 
   // 블로그로 보내는 모든 링크에 출처 표시 (네이버 블로그 통계 > 유입분석에서 확인 가능)
@@ -56,8 +51,9 @@
   function renderChips() {
     const kc = counts("kind");
     const pick = (k) => set({ kind: state.kind === k ? "" : k, cuisine: "", tag: "" });
-    $("#kindChips").replaceChildren(
-      chip(`전체 ${ALL.length}`, !state.kind, () => set({ kind: "", cuisine: "", tag: "" })),
+    const allChip = chip(`전체 ${ALL.length}`, !state.kind, () => set({ kind: "", cuisine: "", tag: "" }));
+    allChip.classList.add("all");
+    $("#kindChips").replaceChildren(allChip,
       ...Object.keys(KIND_LABEL).filter((k) => kc[k]).map((k) => chip(`${KIND_LABEL[k]} ${kc[k]}`, state.kind === k, () => pick(k))));
 
     // 맛집을 고르면 음식 종류(한식·일식·…) 한 줄이 더 나온다
@@ -73,8 +69,10 @@
     // 목적·취향 태그 (종류에 맞는 것만, 해당 글이 있는 것만)
     const base = inKind.filter((p) => !state.cuisine || p.cuisine === state.cuisine);
     const tc = counts("tags", base);
-    $("#tagChips").replaceChildren(...(TAGS_BY_KIND[state.kind] || []).filter((t) => tc[t] || state.tag === t)
-      .map((t) => chip(`${TAG_LABEL[t] || "#" + t} ${tc[t] || 0}`, state.tag === t, () => set({ tag: state.tag === t ? "" : t }))));
+    const tagChips = (TAGS_BY_KIND[state.kind] || []).filter((t) => tc[t] || state.tag === t)
+      .map((t) => chip(`${TAG_LABEL[t] || "#" + t} ${tc[t] || 0}`, state.tag === t, () => set({ tag: state.tag === t ? "" : t })));
+    $("#tagChips").hidden = !tagChips.length;
+    $("#tagChips").replaceChildren(...tagChips);
     const rc = Object.entries(counts("region")).sort((a, b) => b[1] - a[1]).slice(0, 14);
     $("#regionChips").replaceChildren(...rc.map(([r, n]) => chip(`${r} ${n}`, state.region === r, () => set({ region: state.region === r ? "" : r }))));
   }
@@ -110,8 +108,9 @@
           <a class="primary" href="${blogLink(p.url)}" target="_blank" rel="noopener">후기 보러가기 →</a>
           <a href="https://map.naver.com/p/entry/place/${esc(p.placeId)}" target="_blank" rel="noopener">네이버지도</a>
         </div>
-        <a class="comment" href="https://m.blog.naver.com/CommentList.naver?blogId=jjinhabbyday&logNo=${esc(p.url.split("/").pop())}" target="_blank" rel="noopener">💬 다녀오셨나요? 댓글 남기기</a>
+        <section class="cm"></section>
       </div>`;
+    Comments.mount(c.querySelector(".cm"), p);
     c.querySelector(".x").onclick = () => { c.hidden = true; state.activeId = null; adapter.setActive(null); refresh(false); };
   }
 
