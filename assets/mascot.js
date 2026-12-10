@@ -5,32 +5,44 @@
   "use strict";
   if (!window.matchMedia || !matchMedia("(hover:hover) and (pointer:fine)").matches) return; // 터치 기기는 건너뜀
 
-  const K = "#2a2420", PINK = "#ffb1ad", SW = 3.2;
+  const K = "#1f1a18", PINK = "#ff9c9a", SW = 3.6;
   const st = (extra = "") => `stroke="${K}" stroke-width="${SW}" stroke-linecap="round" stroke-linejoin="round" ${extra}`;
 
-  /* ── 공통 부품 ── */
-  const ear = (x, y, rot) =>
-    `<g transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="10" ry="14" fill="#fff" ${st()}/><ellipse cx="${x}" cy="${y + 2}" rx="5.5" ry="8.5" fill="#e6e1de"/></g>`;
-  const paw = (x, y, r = 6.2) =>
-    `<g><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${st()}/><ellipse cx="${x}" cy="${y + 1.2}" rx="2.3" ry="1.9" fill="#6b4a48"/><circle cx="${x - 2.6}" cy="${y - 2.2}" r=".95" fill="#6b4a48"/><circle cx="${x + 2.6}" cy="${y - 2.2}" r=".95" fill="#6b4a48"/></g>`;
+  /* ── 공통 부품 (원본 그림체: 굵은 크레용 선, 물결 머리 윤곽, 큰 분홍 볼, 발바닥 젤리) ── */
+  const DEFS = `<defs>
+    <filter id="mcRough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="8" result="g"/>
+      <feDisplacementMap in="d" in2="g" scale="1.3" xChannelSelector="G" yChannelSelector="R"/>
+    </filter>
+    <filter id="mcSoft"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>`;
+  const ear = (x, y, rot, flip = 1) =>
+    `<g transform="rotate(${rot} ${x} ${y})"><path d="M${x - 9 * flip} ${y - 12}c-8 2-10 18-4 24s16 4 17-6-2-18-13-18z" fill="#fff" ${st()}/><path d="M${x - 5 * flip} ${y - 4}c-4 4-3 12 1 14s9-1 9-8-5-8-10-6z" fill="#cfc9c6" opacity=".75" filter="url(#mcSoft)"/></g>`;
+  const paw = (x, y, r = 6.6) =>
+    `<g><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${st()}/><path d="M${x - 3} ${y + 3.4}q3-3.6 6 0q.4 2.4-3 2.6q-3.4-.2-3-2.6z" fill="#6e5551"/><ellipse cx="${x - 3.3}" cy="${y - 1.4}" rx="1.3" ry="1.6" fill="#8a6f6b"/><ellipse cx="${x}" cy="${y - 3}" rx="1.3" ry="1.6" fill="#8a6f6b"/><ellipse cx="${x + 3.3}" cy="${y - 1.4}" rx="1.3" ry="1.6" fill="#8a6f6b"/></g>`;
   const cheeks = (cx, cy, dx) =>
-    `<ellipse cx="${cx - dx}" cy="${cy}" rx="8" ry="5.2" fill="${PINK}" opacity=".8"/><ellipse cx="${cx + dx}" cy="${cy}" rx="8" ry="5.2" fill="${PINK}" opacity=".8"/>`;
-  const nose = (x, y) => `<path d="M${x - 3.4} ${y - 1.6}h6.8q0 3.6-3.4 4.6q-3.4-1-3.4-4.6z" fill="${K}"/>`;
+    `<ellipse cx="${cx - dx}" cy="${cy}" rx="11" ry="7" fill="${PINK}" opacity=".85" filter="url(#mcSoft)"/><ellipse cx="${cx + dx}" cy="${cy}" rx="11" ry="7" fill="${PINK}" opacity=".85" filter="url(#mcSoft)"/>`;
+  const nose = (x, y) => `<path d="M${x - 4} ${y - 2}q4-2 8 0q.4 4.2-4 5.4q-4.4-1.2-4-5.4z" fill="${K}"/>`;
   const openEyes = (cx, cy, dx, dy = 0) =>
-    [-dx, dx].map((o) => `<circle cx="${cx + o}" cy="${cy}" r="4.1" fill="${K}"/><circle cx="${cx + o - 1.1}" cy="${cy - 1.4 + dy}" r="1.35" fill="#fff"/><circle cx="${cx + o + 1.4}" cy="${cy + 1.2 + dy}" r=".7" fill="#fff"/>`).join("");
+    [-dx, dx].map((o) => `<circle cx="${cx + o}" cy="${cy}" r="5" fill="${K}"/><circle cx="${cx + o - 1.6}" cy="${cy - 1.8 + dy}" r="1.9" fill="#fff"/><circle cx="${cx + o + 1.8}" cy="${cy + 1.5 + dy}" r=".95" fill="#fff"/>`).join("");
   const happyEyes = (cx, cy, dx) =>
-    [-dx, dx].map((o) => `<path d="M${cx + o - 4.2} ${cy + 1.2}q4.2-6.4 8.4 0" fill="none" ${st()}/>`).join("");
+    [-dx, dx].map((o) => `<path d="M${cx + o - 5} ${cy + 1.4}q5-7.6 10 0" fill="none" ${st("stroke-width=\"3.4\"")}/>`).join("");
   const sleepEyes = (cx, cy, dx) =>
-    [-dx, dx].map((o) => `<path d="M${cx + o - 4.2} ${cy - 1}q4.2 5 8.4 0" fill="none" ${st()}/>`).join("");
+    [-dx, dx].map((o) => `<path d="M${cx + o - 5} ${cy - 1}q5 6 10 0" fill="none" ${st("stroke-width=\"3.4\"")}/>`).join("");
+  // 머리: 위쪽이 물결처럼 살짝 굴곡진 넓적한 모양 + 처진 귀
   const head = (cx, cy, rot = 0) =>
-    `<g transform="rotate(${rot} ${cx} ${cy})">${ear(cx - 27, cy - 5, -18)}${ear(cx + 27, cy - 5, 18)}<ellipse cx="${cx}" cy="${cy}" rx="29" ry="24" fill="#fff" ${st()}/>`;
+    `<g transform="rotate(${rot} ${cx} ${cy})">${ear(cx - 29, cy - 2, -10)}${ear(cx + 29, cy - 2, 10, -1)}<path d="M${cx - 31} ${cy + 4}C${cx - 36} ${cy - 14} ${cx - 20} ${cy - 25} ${cx - 10} ${cy - 22}q5-4 10-1q5-3 10 1C${cx + 20} ${cy - 25} ${cx + 36} ${cy - 14} ${cx + 31} ${cy + 4}C${cx + 32} ${cy + 20} ${cx + 16} ${cy + 26} ${cx} ${cy + 26}S${cx - 32} ${cy + 20} ${cx - 31} ${cy + 4}z" fill="#fff" ${st()}/>`;
   const zzz = (x, y) =>
     `<g class="mc-zzz"><text x="${x}" y="${y}" font-size="13" font-weight="800" fill="#7a6bd6" font-family="sans-serif">z</text><text x="${x + 9}" y="${y - 11}" font-size="10" font-weight="800" fill="#7a6bd6" font-family="sans-serif">z</text><text x="${x + 16}" y="${y - 20}" font-size="8" font-weight="800" fill="#7a6bd6" font-family="sans-serif">z</text></g>`;
+  // 서 있는/앉은 몸통 (아래가 두 다리로 갈라진 네모난 콩 모양)
+  const body = (x = 60, top = 60) =>
+    `<path d="M${x - 17} ${top}C${x - 21} ${top + 18} ${x - 22} ${top + 34} ${x - 20} ${top + 48}h16l1-9h6l1 9h16c2-14 1-30-3-48z" fill="#fff" ${st()}/><path d="M${x + 19} ${top + 34}c6-2 8 2 5 5" fill="none" ${st("stroke-width=\"2.6\"")}/>`;
 
   /* ── 1. 앉아서 아이스커피 쭉쭉 ── */
   const POSE1 = () => `
-    <ellipse cx="60" cy="88" rx="26" ry="24" fill="#fff" ${st()}/>
-    <ellipse cx="48" cy="111" rx="9" ry="4.5" fill="#fff" ${st()}/><ellipse cx="72" cy="111" rx="9" ry="4.5" fill="#fff" ${st()}/>
+    ${body(60, 62)}
     ${head(60, 40)}
       ${happyEyes(60, 38, 14)}
       ${cheeks(60, 49, 21)}
@@ -145,13 +157,13 @@
   wrap.id = "mcWrap";
   wrap.innerHTML = '<div id="mcBody"></div><div id="mcDot"></div>';
   document.body.appendChild(wrap);
-  const body = wrap.querySelector("#mcBody");
+  const holder = wrap.querySelector("#mcBody");
   let cur = -1;
   const render = () => {
     const i = pick();
     if (i === cur) return;
     cur = i;
-    body.innerHTML = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">${POSES[i]()}</svg>`;
+    holder.innerHTML = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">${DEFS}<g filter="url(#mcRough)">${POSES[i]()}</g></svg>`;
   };
   render();
   setInterval(render, 30000);
