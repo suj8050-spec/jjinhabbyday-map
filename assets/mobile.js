@@ -115,12 +115,14 @@
     go("peek");
   });
 
-  // 가게 카드가 열리면 시트를 내려 카드가 보이게, 내 위치 버튼은 카드 위로 비킨다
+  // 가게 카드가 열리면 목록 시트는 아래로 숨기고(카드가 그 자리를 차지), 카드를 닫으면 목록 시트가 다시 올라온다
   if (card) {
     new MutationObserver(() => {
       const open = !card.hidden;
       document.body.classList.toggle("card-open", open);
-      if (mq.matches && open && state !== "peek") go("peek");
+      if (!mq.matches) return;
+      if (open) { state = "peek"; document.body.dataset.sheet = "peek"; panel.style.overflowY = "hidden"; panel.scrollTop = 0; place(-30, true); }
+      else go("peek");
     }).observe(card, { attributes: true, attributeFilter: ["hidden"] });
   }
 
