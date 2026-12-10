@@ -46,7 +46,8 @@
     await new Promise((r) => kakao.maps.load(r));
     const km = kakao.maps;
     const map = new km.Map(el, { center: new km.LatLng(cfg.CENTER[0], cfg.CENTER[1]), level: Math.max(1, 19 - cfg.ZOOM) });
-    map.addControl(new km.ZoomControl(), km.ControlPosition.TOPRIGHT);
+    // 폰에서는 손가락으로 확대·축소하므로 +/- 컨트롤을 빼서 위쪽 검색창과 겹치지 않게 한다
+    if (!matchMedia("(max-width: 820px)").matches) map.addControl(new km.ZoomControl(), km.ControlPosition.TOPRIGHT);
     const clusterer = new km.MarkerClusterer({
       map, averageCenter: true, minLevel: 5,
       styles: [{ width: "38px", height: "38px", background: "#2b2118", color: "#fff", borderRadius: "50%",

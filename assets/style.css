@@ -274,3 +274,35 @@ em.new { font-style: normal; font-size: 10px; font-weight: 800; color: #fff; bac
 
 /* 모바일: 목록 시트가 열려 있으면 내 위치 버튼이 시트를 가리지 않게 숨긴다 */
 @media (max-width: 820px) { body.sheet-open #locBtn { display: none; } }
+
+/* ───── 모바일(네이버 지도식): 위에 검색창·종류 칩, 아래에 끌어올리는 시트 ───── */
+@media (max-width: 820px) {
+  body.m-sheet #sheetBtn { display: none !important; }
+  #mTop { position: absolute; z-index: 950; left: 0; right: 0; top: 0; padding: calc(10px + env(safe-area-inset-top)) 12px 6px; pointer-events: none; }
+  #mTop > * { pointer-events: auto; }
+  #mTop .sbox { margin: 0; }
+  #mTop #q { height: 46px; background: #fff; border: 1.5px solid #fff; box-shadow: 0 3px 14px rgba(43,33,24,.22); font-size: 15px; padding-left: 44px; padding-right: 44px; }
+  #mTop #q:focus { border-color: var(--pop); }
+  #mTop .sico { left: 15px; }
+  #mTop #sugg { right: 0; }
+  #mTop .chips.kind { margin: 8px 0 0; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 2px 2px 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  #mTop .chips.kind::-webkit-scrollbar { display: none; }
+  #mTop .chips.kind .chip { flex: none; font-size: 14px; padding: 7px 13px; border-color: #fff; box-shadow: 0 2px 8px rgba(43,33,24,.2); }
+  #mTop .chips.kind .chip.on { border-color: var(--ink); }
+  /* 시트 */
+  body.m-sheet #panel { top: auto; bottom: 0; left: 0; right: 0; inset: auto 0 0 0; border-radius: 22px 22px 0 0; will-change: transform; overscroll-behavior: contain; touch-action: pan-y; box-shadow: 0 -8px 30px rgba(43,33,24,.22); z-index: 940; }
+  body.m-sheet .brand { padding-top: 26px; cursor: grab; touch-action: none; }
+  body.m-sheet .brand::before { top: 9px; width: 44px; height: 5px; margin-left: -22px; background: #d9ccbb; }
+  /* 내 위치 버튼과 가게 카드는 시트 위로 */
+  body.m-sheet #locBtn { bottom: calc(var(--vis, 150px) + 14px); transition: bottom .28s cubic-bezier(.2,.8,.2,1); z-index: 930; }
+  body.m-sheet[data-sheet="full"] #locBtn, body.m-sheet.card-open #locBtn { display: none; }
+  body.m-sheet #card { bottom: calc(var(--peek, 120px) + 12px); max-height: min(38dvh, calc(100% - var(--topbar, 112px) - var(--peek, 120px) - 24px)); z-index: 960; }
+  body.m-sheet #card img { height: 84px; }
+  /* 연말 장식: 트리는 안내 문구 오른쪽에 */
+  html.xmas body.m-sheet .brand { padding-top: 38px; padding-bottom: 30px; }
+  html.xmas body.m-sheet #xTree { top: 78px; }
+  html.xmas body.m-sheet .tagline { padding-right: 70px; }
+}
+/* 알림 팝업은 화면 기준으로 */
+#bellPop { position: fixed; top: 72px; left: 52px; right: auto; z-index: 2000; }
+@media (max-width: 820px) { #bellPop { left: auto; right: 12px; top: calc(70px + env(safe-area-inset-top)); } }
