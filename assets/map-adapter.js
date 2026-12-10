@@ -73,6 +73,7 @@
         places.forEach((p) => b.extend(new km.LatLng(p.lat, p.lng)));
         map.setBounds(b, 60, 60, 60, 60);
       },
+      overview(lat, lng) { map.setLevel(4); map.setCenter(new km.LatLng(lat, lng)); },
       focus(p, dx = 0, dy = 0) {
         // 샤아악 확대: 해당 가게를 기준으로 부드럽게 줌인한 뒤, 카드에 안 가리게 살짝 밀어준다
         const pos = new km.LatLng(p.lat, p.lng);
@@ -140,6 +141,7 @@
         if (!places.length) return;
         map.fitBounds(L.latLngBounds(places.map((p) => [p.lat, p.lng])), { padding: [60, 60], maxZoom: 15 });
       },
+      overview(lat, lng) { map.setView([lat, lng], 16, { animate: false }); },
       focus(p, dx = 0, dy = 0) {
         const m = markers.get(p.id);
         const go = () => {
@@ -191,6 +193,7 @@
         places.forEach((p) => b.extend(new nv.LatLng(p.lat, p.lng)));
         map.fitBounds(b, { top: 60, right: 60, bottom: 60, left: 60 });
       },
+      overview(lat, lng) { map.setCenter(new nv.LatLng(lat, lng)); map.setZoom(16); },
       focus(p, dx = 0, dy = 0) { map.setCenter(new nv.LatLng(p.lat, p.lng)); map.setZoom(19, true); if (dx || dy) map.panBy(new nv.Point(dx, dy)); },
       setActive(id) {
         toggleActiveDom(id);

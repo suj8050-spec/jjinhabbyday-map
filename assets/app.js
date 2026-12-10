@@ -286,6 +286,8 @@
     history.replaceState(null, "", "#" + p.id);
     setTimeout(() => adapter.setActive(p.id), 60);
   }
+  const isHome = () => !state.q && !state.kind.length && !state.cuisine.length && !state.tag.length && !state.group.length &&
+    state.area.length === 1 && state.area[0] === "서울" && state.region.length === 1 && state.region[0] === "마포구";
   function refresh(fit = true) {
     const list = filtered();
     $("#countShown").textContent = `${list.length}곳 보는 중`;
@@ -296,7 +298,14 @@
     renderChips(); renderList(list);
     adapter.setPlaces(list, (p) => select(p, false));
     if (state.activeId) adapter.setActive(state.activeId);
-    if (fit && list.length) adapter.fit(list);
+    if (fit && list.length) {
+      if (isHome() && adapter.overview) {
+        // 홈: 마포구에서 가게가 가장 몰려 있는 곳을 중심으로, 핀이 한눈에 보이는 크기로
+        let best = list[0], bn = -1;
+        list.forEach((p) => { const n = list.filter((q) => distance(p, q) < 600).length; if (n > bn) { bn = n; best = p; } });
+        adapter.overview(best.lat, best.lng);
+      } else adapter.fit(list);
+    }
   }
   function set(patch) { Object.assign(state, patch); refresh(); }
 
