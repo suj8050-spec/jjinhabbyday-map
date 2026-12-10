@@ -313,7 +313,7 @@ em.new { font-style: normal; font-size: 10px; font-weight: 800; color: #fff; bac
   @keyframes sheetUp { from { transform: translateY(40%); opacity: .6 } to { transform: none; opacity: 1 } }
   body.m-sheet #card img { height: 120px; }
   /* 닫기(X)는 카드 안을 스크롤해도 맨 위 오른쪽에 계속 떠 있는다 */
-  body.m-sheet #card .x { position: sticky; top: 10px; display: block; margin: 10px 10px -40px auto; width: 32px; height: 32px; font-size: 20px; line-height: 30px; padding: 0; text-align: center; z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  body.m-sheet #card .x { position: sticky; top: 0; transform: translateY(10px); display: block; margin: 0 10px -32px auto; width: 32px; height: 32px; font-size: 20px; line-height: 30px; padding: 0; text-align: center; z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
   body.m-sheet.card-open #locBtn { display: none; }
   /* 시트를 끌어 올릴 때 손잡이와 전구 줄이 겹치지 않게 */
   html.xmas body.m-sheet .brand { padding-top: 50px; padding-bottom: 40px; }
