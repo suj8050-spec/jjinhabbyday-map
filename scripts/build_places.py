@@ -220,8 +220,12 @@ def main():
     for pid in list(best):
         if str(pid) in REMOVED:
             del best[pid]
+    SUMF = Path(__file__).resolve().parent.parent / "data" / "summaries.json"
+    SUMS = json.loads(SUMF.read_text()) if SUMF.exists() else {}  # 한 줄 소개(본문을 읽고 다시 쓴 것)
     for pid, p in best.items():
         p["reviews"] = reviews[pid]
+        if SUMS.get(str(pid)):
+            p["summary"] = SUMS[str(pid)]
         p.update(ovr.get(pid, {}))
     out = sorted(best.values(), key=lambda x: x["date"], reverse=True)
     (ROOT / "data" / "places.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
