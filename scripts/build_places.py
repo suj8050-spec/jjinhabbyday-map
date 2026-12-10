@@ -222,8 +222,19 @@ def main():
             del best[pid]
     SUMF = Path(__file__).resolve().parent.parent / "data" / "summaries.json"
     SUMS = json.loads(SUMF.read_text()) if SUMF.exists() else {}  # 한 줄 소개(본문을 읽고 다시 쓴 것)
+    WHO = ("혼밥", "데이트", "모임·회식")  # 나 혼자 / 둘이서 / 여럿이서: 가게당 하나만
+    WHO_RX = dict(TAGS)
     for pid, p in best.items():
         p["reviews"] = reviews[pid]
+        if p["kind"] == "food" and any(t in p["tags"] for t in WHO):
+            body = p["title"] + " " + next((x.get("body", "") for x in posts if x.get("url") == p["url"]), "")
+            sc = {t: len(re.findall(WHO_RX[t], body)) for t in WHO if t in p["tags"]}
+            top = max(sc.values())
+            cand = [t for t in sc if sc[t] == top]
+            if len(cand) > 1:  # 동점이면 음식 종류로 정한다
+                pref = "혼밥" if p["cuisine"] in ("일식", "아시안", "간식") else "모임·회식" if p["cuisine"] in ("한식", "주점", "중식") else "데이트"
+                cand = [pref] if pref in cand else cand[:1]
+            p["tags"] = [t for t in p["tags"] if t not in WHO] + cand
         if SUMS.get(str(pid)):
             p["summary"] = SUMS[str(pid)]
         p.update(ovr.get(pid, {}))
