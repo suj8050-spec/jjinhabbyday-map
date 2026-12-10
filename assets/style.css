@@ -211,5 +211,4 @@ mark { background: linear-gradient(transparent 55%, #ffd84d 55%); color: inherit
 :root { --accent: #6a4fd6; }
 .item .sub { color: var(--accent); font-weight: 700; }
 .item .kw { color: #4a3f36; }
-.item.on strong, .item:hover strong { color: var(--accent); }
 #card .sub { color: var(--accent); font-weight: 700; }

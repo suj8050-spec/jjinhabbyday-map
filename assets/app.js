@@ -63,7 +63,7 @@
     $("#kindChips").replaceChildren(allChip,
       ...Object.keys(KIND_LABEL).filter((k) => kc[k]).map((k) => {
         const b = chip("", has("kind", k), () => {
-        const kind = has("kind", k) ? state.kind.filter((x) => x !== k) : [...state.kind, k];
+        const kind = has("kind", k) ? [] : [k]; // 종류는 하나만
         const okTags = kind.flatMap((x) => TAGS_BY_KIND[x] || []);
         set({ kind, cuisine: kind.includes("food") ? state.cuisine : [], tag: state.tag.filter((t) => okTags.includes(t)) });
         });
@@ -100,8 +100,8 @@
     areaAll.classList.add("all");
     $("#areaChips").replaceChildren(areaAll,
       ...["서울", "서울 외"].filter((v) => ac[v]).map((v) => chip(`${v} ${ac[v]}`, has("area", v), () => {
-        const on = has("area", v);
-        set({ area: on ? state.area.filter((x) => x !== v) : [...state.area, v], region: v === "서울" && on ? [] : state.region, group: v === "서울 외" && on ? [] : state.group });
+        const on = has("area", v); // 서울 / 서울 외 는 하나만
+        set({ area: on ? [] : [v], region: [], group: [] });
       })));
     const rEl = $("#regionChips"), kids = [];
     if (has("area", "서울")) {
@@ -138,7 +138,7 @@
     if (p.kind === "bakery") return t.includes("선물") ? "선물하기 좋은 빵집" : t.includes("디저트") ? "디저트 · 베이커리" : "베이커리";
     return t.includes("노트북") ? "작업하기 좋은 카페" : t.includes("커피") ? "커피 전문 카페" : t.includes("디저트") ? "디저트 카페" : t.includes("조용한") ? "조용한 카페" : t.includes("뷰·감성") ? "감성 카페" : "카페";
   };
-  const keyword = (p) => esc(((p.summary || "").split(" · ")[0] || "").slice(0, 34));
+  const keyword = (p) => esc(p.summary || "");
   const DAYS = "일월화수목금토";
   const lineBadge = (l) => {
     const n = String(l.n || "");
@@ -170,7 +170,6 @@
         <div class="more"><table>${hs.map((h) => `<tr class="${h.day === today ? "today" : ""}"><th>${h.day}</th><td>${h.off ? esc(h.off) : hhmm(h)}</td></tr>`).join("")}</table></div></div>`;
     }
     else if (p.hoursText) rows += `<div class="irow"><div class="rowbtn static"><span class="ic">${ICONS.clock}</span><span class="tx">${esc(p.hoursText)}</span></div></div>`;
-    if (p.pick) rows += `<div class="irow"><div class="rowbtn static"><span class="ic">${ICONS.menu}</span><span class="tx">${esc(p.pick)}</span></div></div>`;
     return rows;
   }
   const revisitHtml = (r) => {

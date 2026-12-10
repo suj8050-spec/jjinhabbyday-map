@@ -51,7 +51,7 @@
       <form autocomplete="off">
         <input name="nick" maxlength="20" required placeholder="닉네임 (필수)" value="${esc(localStorage.getItem("cm_nick") || "")}">
         <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <textarea name="text" maxlength="100" rows="2" required placeholder="가보셨나요? 한 줄 후기·팁을 남겨주세요 (100자 이내)"></textarea>
+        <textarea name="text" maxlength="100" rows="2" required placeholder="100자 이내로 아무말 대잔치"></textarea>
         <div class="fr"><small class="msg"></small><small class="cnt">0/100</small><button type="submit" class="primary">등록</button></div>
       </form>
       <ul class="cl"><li class="muted">불러오는 중…</li></ul>`;

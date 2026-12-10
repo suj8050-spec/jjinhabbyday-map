@@ -114,10 +114,16 @@ def cut(s, n=90):
     return s[:n] + ("…" if len(s) > n else "")
 
 
+KEY = re.compile(r"추천|강추|유명|시그니처|대표|맛집|전문|성지|인기|필수")
+
+
 def summarize(post, pick_line=None) -> str:
+    """가게 한 줄 평: ✔ 요약 중 핵심 단어(추천·유명·맛집…)가 든 짧은 줄 가운데 가장 정보가 많은 것. 없으면 첫 줄."""
     checks, plain = check_lines(post)
-    base = [c for c in checks if c != pick_line and not INFO_LINE.match(c)]
-    return cut(" · ".join((base or plain)[:2]))
+    cands = [c for c in checks if not INFO_LINE.match(c)] or plain
+    keyed = [c for c in cands if KEY.search(c) and len(c) <= 34]
+    best = max(keyed, key=len) if keyed else (cands[0] if cands else "")
+    return cut(best, 36)
 
 
 def pick_of(post):
