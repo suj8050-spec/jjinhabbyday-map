@@ -16,7 +16,7 @@
   const TAG_LABEL = { 노트북: "💻 노트북 펼치러", 커피: "☕ 커피에 진심", 디저트: "🍰 디저트에 진심", "그 외": "그 외", "뷰·감성": "🌿 뷰·감성", 조용한: "🤫 조용한",
     혼밥: "🙋 나 혼자", 데이트: "👫 둘이서", "모임·회식": "👥 여럿이서", 가성비: "💸 가성비" };
   // 하위 칩: 카페는 목적, 맛집은 음식 종류 + 상황(혼밥·모임·회식…), 빵집·전체는 없음 (지역 칩은 항상 아래에)
-  const TAGS_BY_KIND = { cafe: ["노트북", "커피", "디저트", "그 외"], food: ["혼밥", "데이트", "모임·회식"] };
+  const TAGS_BY_KIND = { cafe: ["노트북", "커피", "디저트", "그 외"], food: [] };
   let adapter = null;
 
   // 블로그로 보내는 모든 링크에 출처 표시 (네이버 블로그 통계 > 유입분석에서 확인 가능)
@@ -42,7 +42,7 @@
     if (p.kind === "cafe") return CAFE_TAGS.filter((t) => p.tags.includes(t)).map((t) => pill(TAG_LABEL[t])).join("");
     if (p.kind === "food") {
       const c = CUISINES.find((x) => x[0] === p.cuisine);
-      return (c ? pill(`${c[1]} ${c[0]}`) : "") + FOOD_TAGS.filter((t) => p.tags.includes(t)).map((t) => pill(TAG_LABEL[t])).join("");
+      return (c ? pill(`${c[1]} ${c[0]}`) : "");
     }
     return "";
   };
@@ -109,7 +109,7 @@
       return dim(chip(`${TAG_LABEL[t] || "#" + t} ${n}`, has("tag", t), () => (WHO.includes(t) ? pickWho(t) : tog("tag", t))), n, has("tag", t)); });
     const tEl = $("#tagChips");
     tEl.hidden = !tagChips.length;
-    tEl.dataset.label = state.kind.includes("food") && state.kind.includes("cafe") ? "오늘은 누구랑? · 카페 취향" : state.kind.includes("food") ? "오늘은 누구랑?" : "오늘의 카페 취향";
+    tEl.dataset.label = state.kind.includes("food") && state.kind.includes("cafe") ? "오늘의 카페 취향" : "오늘의 카페 취향";
     cEl.dataset.label = "오늘의 메뉴";
     tEl.replaceChildren(...tagChips);
 
