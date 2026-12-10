@@ -156,7 +156,7 @@
   const subLabel = (p) => {
     const t = p.tags || [];
     if (p.kind === "food") return ""; // 음식점도 문구 대신 알약 태그(음식 종류 + 상황)
-    if (p.kind === "bakery") return t.includes("선물") ? "선물하기 좋은 빵집" : t.includes("디저트") ? "디저트 · 베이커리" : "베이커리";
+    if (p.kind === "bakery") return ""; // 빵집은 위치만
     return ""; // 카페: 종류 문구 대신 취향 태그를 작게 보여준다
   };
   const keyword = (p) => esc(p.summary || "");
