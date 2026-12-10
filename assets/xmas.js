@@ -12,6 +12,7 @@
   const brand = panel && panel.querySelector(".brand");
   if (!panel || !brand) return;
   document.documentElement.classList.add("xmas");
+  const qi = document.querySelector("#q"); if (qi) qi.placeholder = "가게·동네·메뉴 검색 (예: 연남)"; // 좁아진 검색창에 맞춰 짧게
 
   const INK = "#3d302b"; // 마스코트 윤곽선 색
   const L = `stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"`;

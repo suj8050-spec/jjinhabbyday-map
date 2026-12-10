@@ -271,3 +271,6 @@ a, button, [role="button"], .item, .chip, label, summary, select, input[type="ch
 em.new { font-style: normal; font-size: 10px; font-weight: 800; color: #fff; background: #ef4a3c; border-radius: 99px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
 
 #bell[hidden], #bell .bdg[hidden], #qClear[hidden], #sugg[hidden], #bellPop[hidden] { display: none !important; }
+
+/* 모바일: 목록 시트가 열려 있으면 내 위치 버튼이 시트를 가리지 않게 숨긴다 */
+@media (max-width: 820px) { body.sheet-open #locBtn { display: none; } }
