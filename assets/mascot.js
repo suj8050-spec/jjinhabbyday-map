@@ -29,6 +29,8 @@
     @keyframes mcP2 { 0%,100% { transform: scale(1,1) rotate(0) } 50% { transform: scale(1.06,1.1) rotate(-2deg) } }
     @keyframes mcP3 { 0%,100% { transform: translateY(0) rotate(0) } 30% { transform: translateY(-3px) rotate(-3deg) } 60% { transform: translateY(1px) rotate(2.5deg) } }
     @keyframes mcP4 { 0%,100% { transform: scale(1,1) translateY(0) } 50% { transform: scale(1.03,1.07) translateY(-1px) } }
+    #mcSwitch { white-space: nowrap; flex: none; border: 1px solid var(--line, #eadfd2); background: #fff; border-radius: 99px; padding: 4px 10px; font: inherit; font-size: 11.5px; font-weight: 700; color: #5b4636; }
+    #mcSwitch:hover { background: #fff6ee; }
     @media (prefers-reduced-motion: reduce) { #mcImg { animation: none !important; } }
   `;
   document.head.appendChild(css);
@@ -47,8 +49,21 @@
     img.src = `assets/mascot/${i}.png?v=1`;
     img.className = `mc-p${i}`;
   };
+  let manual = 0; // 버튼으로 직접 고른 모습 (0이면 시간대를 따른다)
+  const show = (i) => { cur = i; img.src = `assets/mascot/${i}.png?v=1`; img.className = `mc-p${i}`; };
   render();
-  setInterval(render, 30000);
+  setInterval(() => { if (!manual) render(); }, 30000);
+
+  // 다른 시간대 모습 미리보기: 푸터의 버튼을 누를 때마다 커피 → 식곤증 → 폰 → 취침 순으로 바뀐다
+  const NAMES = ["", "☕ 커피 타임", "😪 식곤증", "📱 폰 삼매경", "🌙 꿀잠"];
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "mcSwitch";
+  const label = () => (btn.textContent = `🐶 ${NAMES[cur]} ▶`);
+  label();
+  btn.addEventListener("click", () => { manual = (cur % 4) + 1; show(manual); label(); });
+  const ft = document.querySelector("#panel footer");
+  if (ft) ft.prepend(btn);
 
   // 이동 방향으로 살짝 기울고, 멈추면 돌아온다
   let x = -100, y = -100, px = -100, tilt = 0, raf = 0;
