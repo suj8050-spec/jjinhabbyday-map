@@ -58,6 +58,7 @@
       if (on("group") && p.area === "서울 외" && state.group.length && !state.group.includes(p.group)) return false;
     }
     if (state.qp && !Search.test(state.qp, p)) return false;
+    if (state.me && state.meR && distance(state.me, p) > state.meR) return false; // 내 주변(보통 3km 안)만
     return true;
   };
   const filtered = () => {
@@ -316,9 +317,9 @@
   function refresh(fit = true, anchorMe = false) {
     const list = filtered();
     $("#countShown").textContent = `${list.length}곳 보는 중`;
-    const where0 = state.qp ? state.qp.label : [...state.region, ...state.group].join("·") || state.area.join("·");
+    const where0 = state.me ? "내 주변" : state.qp ? state.qp.label : [...state.region, ...state.group].join("·") || state.area.join("·");
     $("#tagline").innerHTML = `직접 다녀온 ${where0 ? `<mark>${esc(where0)}</mark> ` : ""}<b>${list.length}</b>곳만 콕콕!`;
-    const where = state.qp && state.qp.geo ? state.qp.geo.label : [...state.region, ...state.group].join("·") || state.area.join("·");
+    const where = state.me ? "내 주변" : state.qp && state.qp.geo ? state.qp.geo.label : [...state.region, ...state.group].join("·") || state.area.join("·");
     $("#pickT").innerHTML = where ? `결정장애 온 날, <mark>${esc(where)}</mark>에서 대신 골라드려요` : "결정장애 온 날, 대신 골라드려요";
     renderChips(); renderList(list);
     adapter.setPlaces(list, (p) => select(p, false));
@@ -463,11 +464,9 @@
       const near = ALL.reduce((b, p) => (!b || d2(p) < d2(b) ? p : b), null);
       const km = near ? Math.sqrt(d2(near)) * 111 : Infinity;
       if (auto && km > 25) return; // 가게가 하나도 없는 먼 지역이면 기본 화면 유지
-      state.me = me;
+      state.me = me; state.meR = Math.max(3000, km * 1000 + 2000);
       $("#q").value = ""; $("#qClear").hidden = true;
-      const where = !near ? {} : near.area === "서울"
-        ? { area: ["서울"], region: [near.region], group: [] }
-        : { area: ["서울 외"], group: [near.group], region: [] };
+      const where = { area: [], region: [], group: [] }; // 구 경계로 자르지 않고, 내 주변을 가까운 순으로 전부 보여준다
       set({ kind: [], cuisine: [], tag: [], q: "", ...where }, { keepMe: true });
       adapter.showMe(me.lat, me.lng);
     }, () => { if (!auto) alert("위치 권한을 허용하면 가까운 순으로 보여드려요"); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
