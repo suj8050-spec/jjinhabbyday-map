@@ -9,13 +9,14 @@
     bakery: (fg, bg) => `<path fill="${fg}" d="M2.500 11.500A5 5 0 0 1 7.500 6.500h9a5 5 0 0 1 5 5c0 1.500-.8 2.600-1.800 3.100V19a1.500 1.500 0 0 1-1.500 1.500H5.800A1.500 1.500 0 0 1 4.300 19v-4.400c-1-.5-1.800-1.600-1.800-3.100z"/><path fill="none" stroke="${bg}" stroke-width="1.800" stroke-linecap="round" d="M8.500 10l-1.200 3.500M12.500 10l-1.200 3.500M16.500 10l-1.200 3.500"/>`,
   };
   const KIND = {
-    cafe:   { color: "#3b82f6", glyph: GLYPH.cafe },
-    food:   { color: "#ff5a3c", glyph: GLYPH.food },
-    bakery: { color: "#f59e0b", glyph: GLYPH.bakery },
+    // c = 아이콘 모양의 실제 가운데 좌표(24x24 기준): 이 점을 핀 머리 정중앙에 맞춘다
+    cafe:   { color: "#3b82f6", glyph: GLYPH.cafe, c: [11.5, 11.3] },
+    food:   { color: "#ff5a3c", glyph: GLYPH.food, c: [11.5, 12.6] },
+    bakery: { color: "#f59e0b", glyph: GLYPH.bakery, c: [12, 13.5] },
   };
   window.KIND = KIND;
   // 칩 등에서 쓰는 아이콘 (kind 색으로 채움)
-  window.kindIcon = (kind, size = 20) => { const k = KIND[kind]; return `<svg class="kico" width="${size}" height="${size}" viewBox="0 0 24 24">${k.glyph(k.color, "#fff")}</svg>`; };
+  window.kindIcon = (kind, size = 20) => { const k = KIND[kind]; return `<svg class="kico" width="${size}" height="${size}" viewBox="0 0 24 24"><g transform="translate(${12 - k.c[0]} ${12 - k.c[1]})">${k.glyph(k.color, "#fff")}</g></svg>`; };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // 38x44 물방울 핀. w = 가로 픽셀
@@ -23,9 +24,9 @@
     const k = KIND[kind] || KIND.food;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${Math.round((w * 44) / 38)}" viewBox="0 0 38 44">
       <path d="M19 43C19 43 3 28 3 17a16 16 0 0 1 32 0c0 11-16 26-16 26z" fill="${k.color}" stroke="#fff" stroke-width="2.5"/>
-      <g transform="translate(8.600 6.600) scale(.8)">${k.glyph("#fff", k.color)}</g></svg>`;
+      <g transform="translate(19 17) scale(1.15) translate(${-k.c[0]} ${-k.c[1]})">${k.glyph("#fff", k.color)}</g></svg>`;
   };
-  const pinHtml = (p) => `<div class="pin" data-id="${esc(p.id)}">${pinSvg(p.kind, 34)}</div>`;
+  const pinHtml = (p) => `<div class="pin" data-id="${esc(p.id)}">${pinSvg(p.kind, 40)}</div>`;
   const labelHtml = (p) => `<div class="pin-label">${esc(p.name)}</div>`;
   const svgUri = (kind, w) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(pinSvg(kind, w));
 
@@ -52,7 +53,7 @@
         border: "3px solid #fff", textAlign: "center", fontWeight: "800", lineHeight: "32px" }],
     });
     const icon = (p, big) => {
-      const w = big ? 48 : 34, h = Math.round((w * 44) / 38);
+      const w = big ? 56 : 40, h = Math.round((w * 44) / 38);
       return new km.MarkerImage(svgUri(p.kind, w), new km.Size(w, h), { offset: new km.Point(w / 2, h - 1) });
     };
     let markers = new Map(), byId = new Map(), me = null, active = null, label = null;
@@ -132,7 +133,7 @@
       setPlaces(places, onSelect) {
         cluster.clearLayers(); markers = new Map(); byId = new Map(); activeM = null;
         places.forEach((p) => {
-          const m = L.marker([p.lat, p.lng], { icon: L.divIcon({ html: pinHtml(p), className: "", iconSize: [34, 39], iconAnchor: [17, 38] }) })
+          const m = L.marker([p.lat, p.lng], { icon: L.divIcon({ html: pinHtml(p), className: "", iconSize: [40, 46], iconAnchor: [20, 45] }) })
             .on("click", () => onSelect(p));
           markers.set(p.id, m); byId.set(p.id, p); cluster.addLayer(m);
         });
@@ -182,7 +183,7 @@
       setPlaces(places, onSelect) {
         markers.forEach((m) => m.setMap(null)); markers = new Map(); byId = new Map();
         places.forEach((p) => {
-          const m = new nv.Marker({ position: new nv.LatLng(p.lat, p.lng), map, icon: { content: pinHtml(p), anchor: new nv.Point(17, 38) } });
+          const m = new nv.Marker({ position: new nv.LatLng(p.lat, p.lng), map, icon: { content: pinHtml(p), anchor: new nv.Point(20, 45) } });
           nv.Event.addListener(m, "click", () => onSelect(p));
           markers.set(p.id, m); byId.set(p.id, p);
         });

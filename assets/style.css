@@ -71,7 +71,7 @@ button.link { border: 0; background: none; text-decoration: underline; color: va
 #panel footer small { color: var(--mute); font-size: 11px; }
 
 /* 핀: 단순 SVG 물방울 + 흰색 아이콘 */
-.pin { width: 34px; height: 39px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); transition: transform .15s; transform-origin: 50% 100%; cursor: pointer; }
+.pin { width: 40px; height: 46px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); transition: transform .15s; transform-origin: 50% 100%; cursor: pointer; }
 .pin svg { display: block; }
 .pin:hover { transform: scale(1.12); }
 .pin.active { transform: scale(1.4); z-index: 999; }
