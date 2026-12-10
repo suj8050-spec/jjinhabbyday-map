@@ -352,7 +352,7 @@
     if ("q" in patch && !patch.q) { patch = { ...patch, qp: null, saved: null }; qEl.value = ""; qClear.hidden = true; }
     const anchor = !!state.me && !geoChange;
     if (geoChange && !o.keepMe) state.me = null;
-    if (geoChange) { state.view = null; reBtn.hidden = true; }
+    if (geoChange) { state.view = null; reBtn.classList.remove("on"); }
     Object.assign(state, patch);
     refresh(true, anchor);
   }
@@ -384,7 +384,7 @@
     if (!state.q && !state.saved) state.saved = { kind: [...state.kind], cuisine: [...state.cuisine], tag: [...state.tag], area: [...state.area], region: [...state.region], group: [...state.group] };
     const qp = Search.parse(raw, ALL);
     Object.assign(state, { q: raw, qp, kind: qp.kind, cuisine: qp.cuisine, tag: qp.tag, area: [], region: [], group: [], me: null, view: null });
-    reBtn.hidden = true; refresh(fit);
+    reBtn.classList.remove("on"); refresh(fit);
   }
   // 엔터·자동완성 선택: 지도를 그 결과로 옮긴다. 우리 가게 중에 없는 장소(서울숲, 코엑스…)면 지도 검색으로 위치를 찾아간다
   let geoSeq = 0;
@@ -527,13 +527,12 @@
   const applyView = () => {
     const v = adapter.getView();
     Object.assign(state, { view: { s: v.s, w: v.w, n: v.n, e: v.e, lat: v.lat, lng: v.lng }, area: [], region: [], group: [], q: "", qp: null, saved: null, me: null });
-    $("#q").value = ""; $("#qClear").hidden = true; reBtn.hidden = true;
+    $("#q").value = ""; $("#qClear").hidden = true; reBtn.classList.add("on");
     const keep = lockUntil; refresh(false); lockUntil = keep;
   };
   const onUserMove = () => {
     if (Date.now() < lockUntil || !adapter.getView) return;
     if (state.view) { clearTimeout(moveT); moveT = setTimeout(applyView, 450); }
-    else reBtn.hidden = false;
   };
   reBtn.onclick = (e) => { e.stopPropagation(); applyView(); };
 
