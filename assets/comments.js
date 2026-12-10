@@ -20,13 +20,19 @@
     }).sort((a, b) => b.at.localeCompare(a.at));
   }
 
-  async function add(placeId, name, text) {
-    const r = await fetch(`${base()}/comments?key=${F().apiKey}`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ fields: {
-        placeId: { stringValue: String(placeId) }, name: { stringValue: name },
-        text: { stringValue: text }, createdAt: { timestampValue: new Date().toISOString() } } }),
+  async function post(fields) {
+    return fetch(`${base()}/comments?key=${F().apiKey}`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields }),
     });
+  }
+  // placeName: 콘솔에서 어느 가게 댓글인지 알아보려고 같이 저장.
+  // (서버 규칙이 아직 placeName 을 모르면 거절되므로, 그땐 없이 다시 저장해서 댓글이 막히지 않게 한다)
+  async function add(placeId, placeName, name, text) {
+    const f = {
+      placeId: { stringValue: String(placeId) }, name: { stringValue: name },
+      text: { stringValue: text }, createdAt: { timestampValue: new Date().toISOString() } };
+    let r = await post({ ...f, placeName: { stringValue: String(placeName || "").slice(0, 60) } });
+    if (!r.ok) r = await post(f);
     if (!r.ok) throw new Error("add " + r.status);
   }
 
@@ -70,7 +76,7 @@
       if (Date.now() - Number(localStorage.getItem("cm_last") || 0) < 20000) { msg.textContent = "잠깐만요, 20초 뒤에 다시 남길 수 있어요"; return; }
       f.querySelector("button").disabled = true; msg.textContent = "";
       try {
-        await add(place.id, nick, text);
+        await add(place.id, place.name, nick, text);
         localStorage.setItem("cm_last", Date.now()); localStorage.setItem("cm_nick", f.nick.value.trim());
         f.text.value = ""; cnt.textContent = "0/100"; await load();
       } catch { msg.textContent = "등록에 실패했어요. 잠시 후 다시 시도해주세요"; }
