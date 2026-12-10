@@ -35,15 +35,19 @@
     @keyframes xLit { 0%,100% { fill: var(--off) } 40%,60% { fill: var(--on) } }
     @keyframes xGlow { 0%,100% { opacity: 0 } 40%,60% { opacity: .5 } }
     /* 트리 */
-    #xTree { position: absolute; right: 18px; top: 76px; width: 50px; height: 55px; pointer-events: none; transform-origin: 50% 100%; animation: xSway 4s ease-in-out infinite; }
+    #xTree { position: absolute; right: 18px; top: 82px; width: 50px; height: 55px; pointer-events: none; transform-origin: 50% 100%; animation: xSway 4s ease-in-out infinite; }
     #xTree .st { animation: xTwinkle 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     @keyframes xSway { 0%,100% { transform: rotate(-2deg) } 50% { transform: rotate(2deg) } }
     @keyframes xTwinkle { 0%,100% { transform: scale(1) } 50% { transform: scale(1.22) } }
     /* 산타 모자 */
     #xHat { position: absolute; left: -6px; top: -20px; width: 40px; height: 32px; pointer-events: none; transform: rotate(-12deg); }
     html.xmas h1 { position: relative; }
-    html.xmas .brand { position: relative; padding-top: 32px; padding-bottom: 0; min-height: 134px; }
+    html.xmas .brand { position: relative; padding-top: 32px; }
     html.xmas .tagline { padding-right: 76px; }
+    html.xmas .sbox { margin-right: 64px; }
+    html.xmas #q { font-size: 14px; padding-left: 40px; padding-right: 38px; }
+    html.xmas .sbox .sico { left: 13px; }
+    html.xmas #sugg { right: -64px; }
     html.xmas .brand::before { top: 12px; }
     @media (max-width: 820px) { html.xmas .brand { padding-top: 38px; } #xLights { top: 18px; } #xSnow .box { height: 78dvh; } }
     @media (prefers-reduced-motion: reduce) { #xSnow, #xTree, #xLights .bu, #xLights .gl, #xTree .st { animation: none !important; } }
