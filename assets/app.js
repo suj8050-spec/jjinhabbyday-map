@@ -5,7 +5,17 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const KIND_LABEL = { cafe: "☕ 카페", food: "🍚 맛집", bakery: "🥐 빵집" };
 
-  const state = { kind: "", tag: "", region: "", q: "", me: null, activeId: null };
+  const state = { kind: "", cuisine: "", tag: "", region: "", q: "", me: null, activeId: null };
+  // 종류별로 보여줄 보조 필터. 처음엔 항상 '전체'
+  const CUISINES = [["한식", "🍚"], ["일식", "🍣"], ["중식", "🥟"], ["양식", "🍝"], ["아시안", "🍜"], ["주점", "🍺"], ["기타", "🍽"]];
+  const TAG_LABEL = { 노트북: "💻 노트북하기 좋은", 커피: "☕ 커피 맛집", 디저트: "🍰 디저트", "뷰·감성": "🌿 뷰·감성", 조용한: "🤫 조용한", 반려견: "🐶 반려견",
+    혼밥: "🙋 혼밥", 웨이팅: "⏳ 웨이팅", 데이트: "💕 데이트", 가성비: "💸 가성비", 선물: "🎁 선물" };
+  const TAGS_BY_KIND = {
+    "": ["노트북", "혼밥", "웨이팅", "데이트", "조용한"],
+    cafe: ["노트북", "커피", "디저트", "뷰·감성", "조용한", "반려견"],
+    food: ["혼밥", "웨이팅", "데이트", "가성비"],
+    bakery: ["선물", "웨이팅", "데이트"],
+  };
   let adapter = null;
 
   // 블로그로 보내는 모든 링크에 출처 표시 (네이버 블로그 통계 > 유입분석에서 확인 가능)
@@ -22,6 +32,7 @@
   };
   const matches = (p) => {
     if (state.kind && p.kind !== state.kind) return false;
+    if (state.cuisine && p.cuisine !== state.cuisine) return false;
     if (state.tag && !p.tags.includes(state.tag)) return false;
     if (state.region && p.region !== state.region) return false;
     if (state.q) {
@@ -44,11 +55,26 @@
   }
   function renderChips() {
     const kc = counts("kind");
-    const kEl = $("#kindChips"); kEl.replaceChildren(
-      chip(`전체 ${ALL.length}`, !state.kind, () => set({ kind: "" })),
-      ...Object.keys(KIND_LABEL).filter((k) => kc[k]).map((k) => chip(`${KIND_LABEL[k]} ${kc[k]}`, state.kind === k, () => set({ kind: state.kind === k ? "" : k }))));
-    const tc = Object.entries(counts("tags")).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]);
-    $("#tagChips").replaceChildren(...tc.map(([t, n]) => chip(`#${t} ${n}`, state.tag === t, () => set({ tag: state.tag === t ? "" : t }))));
+    const pick = (k) => set({ kind: state.kind === k ? "" : k, cuisine: "", tag: "" });
+    $("#kindChips").replaceChildren(
+      chip(`전체 ${ALL.length}`, !state.kind, () => set({ kind: "", cuisine: "", tag: "" })),
+      ...Object.keys(KIND_LABEL).filter((k) => kc[k]).map((k) => chip(`${KIND_LABEL[k]} ${kc[k]}`, state.kind === k, () => pick(k))));
+
+    // 맛집을 고르면 음식 종류(한식·일식·…) 한 줄이 더 나온다
+    const inKind = ALL.filter((p) => !state.kind || p.kind === state.kind);
+    const cEl = $("#cuisineChips");
+    cEl.hidden = state.kind !== "food";
+    if (state.kind === "food") {
+      const cc = counts("cuisine", inKind);
+      cEl.replaceChildren(
+        chip(`전체 ${inKind.length}`, !state.cuisine, () => set({ cuisine: "" })),
+        ...CUISINES.filter(([c]) => cc[c]).map(([c, e]) => chip(`${e} ${c} ${cc[c]}`, state.cuisine === c, () => set({ cuisine: state.cuisine === c ? "" : c }))));
+    }
+    // 목적·취향 태그 (종류에 맞는 것만, 해당 글이 있는 것만)
+    const base = inKind.filter((p) => !state.cuisine || p.cuisine === state.cuisine);
+    const tc = counts("tags", base);
+    $("#tagChips").replaceChildren(...(TAGS_BY_KIND[state.kind] || []).filter((t) => tc[t] || state.tag === t)
+      .map((t) => chip(`${TAG_LABEL[t] || "#" + t} ${tc[t] || 0}`, state.tag === t, () => set({ tag: state.tag === t ? "" : t }))));
     const rc = Object.entries(counts("region")).sort((a, b) => b[1] - a[1]).slice(0, 14);
     $("#regionChips").replaceChildren(...rc.map(([r, n]) => chip(`${r} ${n}`, state.region === r, () => set({ region: state.region === r ? "" : r }))));
   }
@@ -62,7 +88,7 @@
         <img loading="lazy" src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
         <div>
           <strong>${esc(p.name)}</strong>
-          <span class="sub">${KIND_LABEL[p.kind] || ""} · ${esc(p.region)}${p._d != null && state.me ? " · " + fmtD(p._d) : ""}</span>
+          <span class="sub">${KIND_LABEL[p.kind] || ""}${p.cuisine ? " " + esc(p.cuisine) : ""} · ${esc(p.region)}${p._d != null && state.me ? " · " + fmtD(p._d) : ""}</span>
           <span class="tags">${p.tags.slice(0, 3).map((t) => "#" + esc(t)).join(" ")}</span>
         </div>
       </li>`).join("") || `<li class="empty">조건에 맞는 곳이 아직 없어요 🥲<br>필터를 풀어보세요</li>`;
@@ -75,7 +101,7 @@
       <button class="x" aria-label="닫기">×</button>
       <img src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">
       <div class="body">
-        <div class="sub">${KIND_LABEL[p.kind] || ""} · ${esc(p.region)} ${p.honest ? '<span class="stamp">내돈내산</span>' : ""}</div>
+        <div class="sub">${KIND_LABEL[p.kind] || ""}${p.cuisine ? " " + esc(p.cuisine) : ""} · ${esc(p.region)} ${p.honest ? '<span class="stamp">내돈내산</span>' : ""}</div>
         <h2>${esc(p.name)}</h2>
         <p class="tags">${p.tags.map((t) => "#" + esc(t)).join(" ")}</p>
         <p class="sum">${esc(p.summary)}</p>
@@ -84,6 +110,7 @@
           <a class="primary" href="${blogLink(p.url)}" target="_blank" rel="noopener">후기 보러가기 →</a>
           <a href="https://map.naver.com/p/entry/place/${esc(p.placeId)}" target="_blank" rel="noopener">네이버지도</a>
         </div>
+        <a class="comment" href="https://m.blog.naver.com/CommentList.naver?blogId=jjinhabbyday&logNo=${esc(p.url.split("/").pop())}" target="_blank" rel="noopener">💬 다녀오셨나요? 댓글 남기기</a>
       </div>`;
     c.querySelector(".x").onclick = () => { c.hidden = true; state.activeId = null; adapter.setActive(null); refresh(false); };
   }
@@ -110,7 +137,7 @@
   function set(patch) { Object.assign(state, patch); refresh(); }
 
   $("#q").addEventListener("input", (e) => set({ q: e.target.value.trim() }));
-  $("#resetBtn").onclick = () => { $("#q").value = ""; set({ kind: "", tag: "", region: "", q: "" }); };
+  $("#resetBtn").onclick = () => { $("#q").value = ""; set({ kind: "", cuisine: "", tag: "", region: "", q: "" }); };
   $("#randomBtn").onclick = () => {
     const pool = filtered(); if (!pool.length) return;
     select(pool[Math.floor(Math.random() * pool.length)], true);
