@@ -6,9 +6,9 @@
   const KIND_LABEL = { cafe: "카페", food: "음식점", bakery: "빵집" };
 
   // 칩은 여러 개 고를 수 있다(같은 줄 안에서는 '또는', 줄끼리는 '그리고'). 홈 = 마포구(가장 많은 곳)
-  const home = () => ({ kind: [], cuisine: [], tag: [], area: ["서울"], region: ["마포구"], group: [], q: "", qp: null, saved: null });
+  const home = () => ({ kind: [], cuisine: [], tag: [], area: ["서울"], region: ["마포구"], group: [], q: "", qp: null, saved: null, view: null });
   const state = { ...home(), me: null, activeId: null };
-  const none = () => ({ kind: [], cuisine: [], tag: [], area: [], region: [], group: [], q: "", qp: null, saved: null });
+  const none = () => ({ kind: [], cuisine: [], tag: [], area: [], region: [], group: [], q: "", qp: null, saved: null, view: null });
   const has = (k, v) => state[k].includes(v);
   const tog = (k, v) => set({ [k]: has(k, v) ? state[k].filter((x) => x !== v) : [...state[k], v] });
   // 종류별로 보여줄 보조 필터. 처음엔 항상 '전체'
@@ -52,7 +52,9 @@
     if (on("cuisine") && state.cuisine.length && p.kind === "food" && !state.cuisine.includes(p.cuisine)) return false;
     if (on("tag") && state.tag.length && !state.tag.some((t) => tagHit(p, t))) return false;
     const geoQ = state.qp && state.qp.geo; // 검색어에 동네가 있으면 지역 칩보다 검색어가 우선
-    if (!geoQ) {
+    const v = state.view; // '이 지역 재검색': 지도에 보이는 영역 안만
+    if (v && (p.lat < v.s || p.lat > v.n || p.lng < v.w || p.lng > v.e)) return false;
+    if (!geoQ && !v) {
       if (on("area") && state.area.length && !state.area.includes(p.area)) return false;
       if (on("region") && p.area === "서울" && state.region.length && !state.region.includes(p.region)) return false;
       if (on("group") && p.area === "서울 외" && state.group.length && !state.group.includes(p.group)) return false;
@@ -63,7 +65,7 @@
   };
   const filtered = () => {
     const l = ALL.filter((p) => matches(p));
-    const g = state.qp && state.qp.geo, c = state.me || (g && g.lat != null ? g : null);
+    const g = state.qp && state.qp.geo, c = state.view || state.me || (g && g.lat != null ? g : null);
     if (c) { l.forEach((p) => (p._d = distance(c, p))); return l.sort((a, b) => a._d - b._d); }
     return l.sort((a, b) => b.date.localeCompare(a.date));
   };
@@ -301,6 +303,7 @@
   function select(p, pan) {
     if (!p) return;
     state.activeId = p.id;
+    lockUntil = Date.now() + 2200;
     showCard(p); adapter.setActive(p.id);
     // 카드가 선택한 핀을 가리지 않도록, 카드 위치를 재서 핀이 보이는 빈 공간 가운데로 지도를 민다
     // (모바일: 카드가 아래를 덮음 → 핀을 위로 / 데스크톱: 카드가 왼쪽 아래 → 핀을 오른쪽으로)
@@ -314,17 +317,20 @@
   }
   const isHome = () => !state.q && !state.kind.length && !state.cuisine.length && !state.tag.length && !state.group.length &&
     state.area.length === 1 && state.area[0] === "서울" && state.region.length === 1 && state.region[0] === "마포구";
+  let lockUntil = 0;
   function refresh(fit = true, anchorMe = false) {
     const list = filtered();
     $("#countShown").textContent = `${list.length}곳 보는 중`;
-    const where0 = state.me ? "내 주변" : state.qp ? state.qp.label : [...state.region, ...state.group].join("·") || state.area.join("·");
+    const where0 = state.view ? "이 지도 안" : state.me ? "내 주변" : state.qp ? state.qp.label : [...state.region, ...state.group].join("·") || state.area.join("·");
     $("#tagline").innerHTML = `직접 다녀온 ${where0 ? `<mark>${esc(where0)}</mark> ` : ""}<b>${list.length}</b>곳만 콕콕!`;
-    const where = state.me ? "내 주변" : state.qp && state.qp.geo ? state.qp.geo.label : [...state.region, ...state.group].join("·") || state.area.join("·");
+    const where = state.view ? "이 지도 안" : state.me ? "내 주변" : state.qp && state.qp.geo ? state.qp.geo.label : [...state.region, ...state.group].join("·") || state.area.join("·");
     $("#pickT").innerHTML = where ? `결정장애 온 날, <mark>${esc(where)}</mark>에서 대신 골라드려요` : "결정장애 온 날, 대신 골라드려요";
     renderChips(); renderList(list);
     adapter.setPlaces(list, (p) => select(p, false));
     if (state.activeId) adapter.setActive(state.activeId);
-    if (anchorMe && state.me) {
+    lockUntil = Date.now() + 1800; // 코드가 지도를 움직인 직후의 이동 이벤트는 '재검색' 대상이 아님
+    if (state.view) { /* 보이는 영역 그대로 */ }
+    else if (anchorMe && state.me) {
       // 내 위치에서 카페·음식점 칩을 누른 경우: 동네로 옮겨가지 않고 내 위치를 중심으로 그대로 둔다
       adapter.showMe(state.me.lat, state.me.lng);
     } else if (fit && list.length) {
@@ -346,6 +352,7 @@
     if ("q" in patch && !patch.q) { patch = { ...patch, qp: null, saved: null }; qEl.value = ""; qClear.hidden = true; }
     const anchor = !!state.me && !geoChange;
     if (geoChange && !o.keepMe) state.me = null;
+    if (geoChange) { state.view = null; reBtn.hidden = true; }
     Object.assign(state, patch);
     refresh(true, anchor);
   }
@@ -371,13 +378,13 @@
     raw = raw.trim();
     if (!raw) { // 지우면 검색 전 화면으로 돌아간다
       const back = state.saved || {};
-      Object.assign(state, { q: "", qp: null, saved: null }, back);
+      Object.assign(state, { q: "", qp: null, saved: null, view: null }, back);
       qClear.hidden = true; refresh(true); return;
     }
     if (!state.q && !state.saved) state.saved = { kind: [...state.kind], cuisine: [...state.cuisine], tag: [...state.tag], area: [...state.area], region: [...state.region], group: [...state.group] };
     const qp = Search.parse(raw, ALL);
-    Object.assign(state, { q: raw, qp, kind: qp.kind, cuisine: qp.cuisine, tag: qp.tag, area: [], region: [], group: [], me: null });
-    refresh(fit);
+    Object.assign(state, { q: raw, qp, kind: qp.kind, cuisine: qp.cuisine, tag: qp.tag, area: [], region: [], group: [], me: null, view: null });
+    reBtn.hidden = true; refresh(fit);
   }
   // 엔터·자동완성 선택: 지도를 그 결과로 옮긴다. 우리 가게 중에 없는 장소(서울숲, 코엑스…)면 지도 검색으로 위치를 찾아간다
   let geoSeq = 0;
@@ -514,8 +521,25 @@
     window.addEventListener("comment-posted", load);
   })();
 
+  // ───────── 지도를 움직이면: 처음엔 '이 지역 재검색' 버튼, 한 번 누른 뒤엔 목록이 자동으로 따라 바뀐다
+  const reBtn = $("#reBtn");
+  let moveT = 0;
+  const applyView = () => {
+    const v = adapter.getView();
+    Object.assign(state, { view: { s: v.s, w: v.w, n: v.n, e: v.e, lat: v.lat, lng: v.lng }, area: [], region: [], group: [], q: "", qp: null, saved: null, me: null });
+    $("#q").value = ""; $("#qClear").hidden = true; reBtn.hidden = true;
+    const keep = lockUntil; refresh(false); lockUntil = keep;
+  };
+  const onUserMove = () => {
+    if (Date.now() < lockUntil || !adapter.getView) return;
+    if (state.view) { clearTimeout(moveT); moveT = setTimeout(applyView, 450); }
+    else reBtn.hidden = false;
+  };
+  reBtn.onclick = (e) => { e.stopPropagation(); applyView(); };
+
   MapAdapter.create($("#map"), CFG).then((a) => {
-    adapter = a; document.body.dataset.provider = a.provider;
+    adapter = a;
+    if (a.onMove) a.onMove(onUserMove); document.body.dataset.provider = a.provider;
     refresh(true); // 첫 화면은 홈(마포구)에 맞춰 이동
     // 폰(모바일 화면)에서 처음 열면 네이버 지도처럼 현재 위치 기준으로 시작한다. 주소에 #가게가 있거나 위치를 막아 둔 경우는 제외
     if (matchMedia("(max-width: 820px)").matches && !location.hash && !new URLSearchParams(location.search).has("noloc")) {

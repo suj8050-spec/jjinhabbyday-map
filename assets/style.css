@@ -320,3 +320,9 @@ em.new { font-style: normal; font-size: 10px; font-weight: 800; color: #fff; bac
   html.xmas body.m-sheet #xLights { top: 16px; }
   html.xmas body.m-sheet #xTree { top: 90px; }
 }
+
+/* 이 지역 재검색 */
+#reBtn { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 6; border: 1.5px solid #3d302b; background: #fff; color: #3d302b; font: 800 13.5px/1 inherit; font-family: inherit; padding: 10px 16px; border-radius: 999px; box-shadow: 0 3px 10px rgba(0,0,0,.2); cursor: pointer; white-space: nowrap; }
+#reBtn:hover { color: var(--accent, #ff6a3d); }
+#reBtn[hidden] { display: none; }
+@media (max-width: 820px) { body.m-sheet #reBtn { top: calc(var(--topbar, 112px) + 10px); z-index: 935; } body.m-sheet.card-open #reBtn { display: none; } }

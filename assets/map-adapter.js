@@ -76,6 +76,8 @@
         map.setBounds(b, 60, 60, 60, 60);
       },
       overview(lat, lng) { map.setLevel(4); map.setCenter(new km.LatLng(lat, lng)); },
+      getView() { const b = map.getBounds(), sw = b.getSouthWest(), ne = b.getNorthEast(), c = map.getCenter(); return { s: sw.getLat(), w: sw.getLng(), n: ne.getLat(), e: ne.getLng(), lat: c.getLat(), lng: c.getLng() }; },
+      onMove(cb) { km.event.addListener(map, "dragend", cb); km.event.addListener(map, "zoom_changed", cb); },
       // 동네·건물 이름 → 좌표 (우리 가게 목록에 없는 곳도 찾아가기 위해 카카오 장소검색 사용)
       geocode(q) {
         return new Promise((res) => {
@@ -155,6 +157,8 @@
         map.fitBounds(L.latLngBounds(places.map((p) => [p.lat, p.lng])), { padding: [60, 60], maxZoom: 15 });
       },
       overview(lat, lng) { map.setView([lat, lng], 16, { animate: false }); },
+      getView() { const b = map.getBounds(), c = map.getCenter(); return { s: b.getSouth(), w: b.getWest(), n: b.getNorth(), e: b.getEast(), lat: c.lat, lng: c.lng }; },
+      onMove(cb) { map.on("dragend", cb); map.on("zoomend", cb); },
       focus(p, dx = 0, dy = 0) {
         const m = markers.get(p.id);
         const go = () => {
@@ -207,6 +211,8 @@
         map.fitBounds(b, { top: 60, right: 60, bottom: 60, left: 60 });
       },
       overview(lat, lng) { map.setCenter(new nv.LatLng(lat, lng)); map.setZoom(16); },
+      getView() { const b = map.getBounds(), c = map.getCenter(); return { s: b.south(), w: b.west(), n: b.north(), e: b.east(), lat: c.lat(), lng: c.lng() }; },
+      onMove(cb) { nv.Event.addListener(map, "dragend", cb); nv.Event.addListener(map, "zoom_changed", cb); },
       focus(p, dx = 0, dy = 0) { map.setCenter(new nv.LatLng(p.lat, p.lng)); map.setZoom(17, true); if (dx || dy) map.panBy(new nv.Point(dx, dy)); },
       setActive(id) {
         toggleActiveDom(id);
