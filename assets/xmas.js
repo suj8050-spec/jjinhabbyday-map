@@ -26,17 +26,18 @@
     #xSnow b { position: absolute; top: -16px; background: #ffd24d; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: xFall linear infinite; }
     @keyframes xFall { 0% { transform: translate3d(0,-10px,0) rotate(0) } 50% { transform: translate3d(var(--dx),50dvh,0) rotate(90deg) } 100% { transform: translate3d(calc(var(--dx) * -.6),104dvh,0) rotate(180deg) } }
     /* 전구 줄 */
-    #xLights { position: absolute; left: 0; right: 0; top: 0; height: 32px; pointer-events: none; overflow: hidden; }
-    #xLights svg { width: 100%; height: 32px; display: block; }
-    #xLights .b { animation: xBlink 1.8s ease-in-out infinite; }
-    @keyframes xBlink { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+    #xLights { position: absolute; left: 0; right: 0; top: 0; height: 36px; pointer-events: none; overflow: hidden; }
+    #xLights svg { width: 100%; height: 36px; display: block; }
+    #xLights .bu { animation: xLit 2.3s ease-in-out infinite; animation-delay: inherit; fill: var(--off); }
+    #xLights .gl { animation: xGlow 2.3s ease-in-out infinite; animation-delay: inherit; opacity: 0; filter: blur(4px); }
+    #xLights .b { animation-delay: inherit; }
+    @keyframes xLit { 0%,100% { fill: var(--off) } 40%,60% { fill: var(--on) } }
+    @keyframes xGlow { 0%,100% { opacity: 0 } 40%,60% { opacity: .5 } }
     /* 트리 */
     #xTree { position: absolute; right: 16px; top: 62px; width: 58px; height: 64px; pointer-events: none; transform-origin: 50% 100%; animation: xSway 4s ease-in-out infinite; }
     #xTree .st { animation: xTwinkle 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     @keyframes xSway { 0%,100% { transform: rotate(-2deg) } 50% { transform: rotate(2deg) } }
     @keyframes xTwinkle { 0%,100% { transform: scale(1) } 50% { transform: scale(1.22) } }
-    /* 리스 */
-    #xWreath { position: absolute; left: -9px; top: -9px; width: 58px; height: 58px; pointer-events: none; z-index: 2; }
     /* 산타 모자 */
     #xHat { position: absolute; left: -6px; top: -20px; width: 40px; height: 32px; pointer-events: none; transform: rotate(-12deg); }
     html.xmas h1 { position: relative; }
@@ -44,7 +45,7 @@
     html.xmas .tagline { padding-right: 76px; }
     html.xmas .brand::before { top: 12px; }
     @media (max-width: 820px) { html.xmas .brand { padding-top: 38px; } #xLights { top: 18px; } #xSnow .box { height: 78dvh; } }
-    @media (prefers-reduced-motion: reduce) { #xSnow, #xTree, #xLights .b, #xTree .st { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { #xSnow, #xTree, #xLights .bu, #xLights .gl, #xTree .st { animation: none !important; } }
   `;
   document.head.appendChild(css);
 
@@ -54,16 +55,17 @@
   defs.innerHTML = `<svg width="0" height="0" aria-hidden="true"><filter id="xWobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></svg>`;
   document.body.appendChild(defs);
 
-  // 전구 줄
-  const FILL = ["#ff8f80", "#ffd36b", "#8fd9ab", "#8cc8ff", "#ffa9cf"];
+  // 전구 줄: 꺼졌을 땐 흐린 파스텔, 켜질 땐 전구 안 색이 밝아지며 빛이 번진다
+  const ON = ["#ff6f5e", "#ffc93c", "#5fd08a", "#5fb4ff", "#ff7fb8"];
+  const OFF = ["#ebcfc8", "#efe3bf", "#cde3d4", "#cbdcec", "#ecd0de"];
   let bulbs = "";
   for (let k = 0; k < 10; k++) {
-    const x = 20 + k * 40, y = 8 + Math.sin((k / 9) * Math.PI) * 5 + (k % 2) * 3;
-    bulbs += `<g class="b" style="animation-delay:${(k % 5) * 0.34}s"><rect x="${x - 3}" y="${y}" width="6" height="5" rx="1.5" fill="#b9a89a" ${L} stroke-width="1.6"/><path d="M${x} ${y + 5} c-6 2 -6 11 0 13 c6 -2 6 -11 0 -13z" fill="${FILL[k % 5]}" ${L} stroke-width="2"/><circle cx="${x - 1.8}" cy="${y + 11}" r="1.5" fill="#fff" opacity=".85"/></g>`;
+    const x = 20 + k * 40, y = 5 + Math.sin((k / 9) * Math.PI) * 4 + (k % 2) * 2;
+    bulbs += `<g class="b" style="--on:${ON[k % 5]};--off:${OFF[k % 5]};animation-delay:${((k * 7) % 10) * 0.23}s"><circle class="gl" cx="${x}" cy="${y + 15}" r="10" fill="${ON[k % 5]}"/><rect x="${x - 3}" y="${y}" width="6" height="5" rx="1.5" fill="#b9a89a" ${L} stroke-width="1.6"/><path class="bu" d="M${x} ${y + 5} c-6 2 -6 11 0 13 c6 -2 6 -11 0 -13z" ${L} stroke-width="2"/><circle cx="${x - 1.8}" cy="${y + 11}" r="1.5" fill="#fff" opacity=".85"/></g>`;
   }
   const lights = document.createElement("div");
   lights.id = "xLights";
-  lights.innerHTML = `<svg class="xd" viewBox="0 0 400 32" preserveAspectRatio="none"><path d="M-4 4 Q 100 15 200 9 T 404 5" fill="none" ${L} stroke-width="2.2"/>${bulbs}</svg>`;
+  lights.innerHTML = `<svg class="xd" viewBox="0 0 400 36" preserveAspectRatio="none"><path d="M-4 3 Q 100 12 200 7 T 404 4" fill="none" ${L} stroke-width="2.2"/>${bulbs}</svg>`;
   brand.prepend(lights);
 
   // 트리 (볼터치 있는 말랑한 트리 + 선물)
@@ -81,27 +83,6 @@
     <g><rect x="1" y="52" width="14" height="10" rx="2" fill="#ffa9b0" ${L} stroke-width="2.2"/><path d="M8 52v10M1 57h14" stroke="#fff" stroke-width="2" opacity=".85"/><path d="M8 52c-4-5-7-1-4 0M8 52c4-5 7-1 4 0" fill="none" ${L} stroke-width="1.8"/></g>
     <g><rect x="43" y="54" width="13" height="8" rx="2" fill="#a9d4ff" ${L} stroke-width="2.2"/><path d="M49.5 54v8" stroke="#fff" stroke-width="2" opacity=".9"/></g></svg>`;
   brand.appendChild(tree);
-
-  // 크리스마스 리스 (로고 둘레)
-  const home = document.querySelector("#home");
-  if (home) {
-    const logo = home.querySelector(".logo");
-    const wrap = document.createElement("span");
-    wrap.style.cssText = "position:relative;display:inline-block;vertical-align:middle;margin:0 6px 0 8px";
-    logo.replaceWith(wrap); wrap.appendChild(logo);
-    let leaves = "";
-    for (let k = 0; k < 14; k++) {
-      const a = (k / 14) * Math.PI * 2, cx = 29 + Math.cos(a) * 24, cy = 29 + Math.sin(a) * 24, rot = (a * 180) / Math.PI + (k % 2 ? 35 : -35);
-      leaves += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="7" ry="3.8" transform="rotate(${rot.toFixed(0)} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="${k % 2 ? "#74c58d" : "#8fd6a2"}" ${L} stroke-width="2"/>`;
-    }
-    const berries = [[0.9, "#ff8f80"], [2.3, "#ff8f80"], [3.6, "#ffd36b"], [5.2, "#ff8f80"]]
-      .map(([a, c]) => `<circle cx="${(29 + Math.cos(a) * 24).toFixed(1)}" cy="${(29 + Math.sin(a) * 24).toFixed(1)}" r="3" fill="${c}" ${L} stroke-width="1.8"/>`).join("");
-    const wr = document.createElement("span");
-    wr.id = "xWreath";
-    wr.innerHTML = `<svg class="xd" viewBox="0 0 58 58" width="58" height="58" aria-hidden="true">${leaves}${berries}
-      <path d="M29 51 c-5 -2 -9 1 -7 5 c3 1 6 -1 7 -5 c1 4 4 6 7 5 c2 -4 -2 -7 -7 -5z" fill="#ff8f80" ${L} stroke-width="2"/><circle cx="29" cy="52" r="2.2" fill="#ffb0b8" ${L} stroke-width="1.6"/></svg>`;
-    wrap.appendChild(wr);
-  }
 
   // 눈송이 + 반짝이
   const snow = document.createElement("div");

@@ -19,7 +19,7 @@ a { color: inherit; }
 .brand-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 h1 { margin: 0; font-size: 21px; letter-spacing: -.03em; font-weight: 800; }
 h1 em { font-style: normal; color: var(--pop); }
-.logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center 35%; background: #fff; border: 2px solid var(--ink); vertical-align: middle; margin-right: 4px; }
+.logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center 35%; background: #fff; border: 1px solid var(--ink); vertical-align: middle; margin-right: 4px; }
 h1 { display: flex; align-items: center; gap: 4px; }
 .blog-link { font-size: 13px; font-weight: 700; text-decoration: none; color: #fff; background: #03c75a; padding: 6px 12px; border-radius: 99px; white-space: nowrap; }
 .tagline { margin: 6px 0 0; color: var(--mute); font-size: 14px; }
