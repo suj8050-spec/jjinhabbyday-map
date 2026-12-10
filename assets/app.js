@@ -5,7 +5,8 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const KIND_LABEL = { cafe: "☕ 카페", food: "🍚 맛집", bakery: "🥐 빵집" };
 
-  const state = { kind: "", cuisine: "", tag: "", area: "", region: "", group: "", q: "", me: null, activeId: null };
+  const HOME = { kind: "", cuisine: "", tag: "", area: "서울", region: "마포구", group: "", q: "" }; // 홈 = 마포구(가장 많은 곳)
+  const state = { ...HOME, me: null, activeId: null };
   // 종류별로 보여줄 보조 필터. 처음엔 항상 '전체'
   const CUISINES = [["한식", "🍚"], ["일식", "🍣"], ["중식", "🥟"], ["양식", "🍝"], ["아시안", "🍜"], ["주점", "🍺"], ["기타", "🍽"]];
   const TAG_LABEL = { 노트북: "💻 노트북", 커피: "☕ 커피 맛집", 디저트: "🍰 디저트", "뷰·감성": "🌿 뷰·감성", 조용한: "🤫 조용한",
@@ -17,7 +18,7 @@
   // 블로그로 보내는 모든 링크에 출처 표시 (네이버 블로그 통계 > 유입분석에서 확인 가능)
   const blogLink = (url) => url;
 
-  $("#blogLink").href = $("#blogLink2").href = blogLink(CFG.BLOG_URL);
+  $("#blogLink").href = blogLink(CFG.BLOG_URL);
   $("#countAll").textContent = ALL.length;
 
   // ───────── 필터 ─────────
@@ -246,6 +247,8 @@
   function refresh(fit = true) {
     const list = filtered();
     $("#countShown").textContent = `${list.length}곳 보는 중`;
+    const where = state.region || state.group || (state.area === "서울" ? "서울" : "");
+    $("#pickT").textContent = where ? `고르기 귀찮을 땐 · ${where}에서 랜덤` : "고르기 귀찮을 땐 · 지금 보는 곳에서 랜덤";
     renderChips(); renderList(list);
     adapter.setPlaces(list, (p) => select(p, false));
     if (state.activeId) adapter.setActive(state.activeId);
@@ -254,6 +257,10 @@
   function set(patch) { Object.assign(state, patch); refresh(); }
 
   $("#q").addEventListener("input", (e) => set({ q: e.target.value.trim() }));
+  // '돼동여지도' = 홈 버튼: 마포구 기본 화면으로
+  const goHome = () => { $("#q").value = ""; $("#card").hidden = true; state.activeId = null; adapter.setActive(null); set({ ...HOME }); };
+  $("#home").onclick = goHome;
+  $("#home").onkeydown = (e) => { if (e.key === "Enter") goHome(); };
   $("#resetBtn").onclick = () => { $("#q").value = ""; set({ kind: "", cuisine: "", tag: "", area: "", region: "", group: "", q: "" }); };
   $("#randomBtn").onclick = () => {
     const pool = filtered(); if (!pool.length) return;
@@ -270,7 +277,7 @@
 
   MapAdapter.create($("#map"), CFG).then((a) => {
     adapter = a; document.body.dataset.provider = a.provider;
-    refresh(false); // 첫 화면은 config.js 의 CENTER(서울) 기준. 필터를 바꾸면 결과에 맞춰 이동
+    refresh(true); // 첫 화면은 홈(마포구)에 맞춰 이동
     document.querySelector("#mapWrap").addEventListener("click", (e) => { if (!e.target.closest("#card")) document.body.classList.remove("sheet-open"); });
     const hash = decodeURIComponent(location.hash.slice(1));
     const p = ALL.find((x) => x.id === hash);

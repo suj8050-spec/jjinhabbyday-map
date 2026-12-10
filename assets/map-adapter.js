@@ -65,7 +65,12 @@
         places.forEach((p) => b.extend(new km.LatLng(p.lat, p.lng)));
         map.setBounds(b, 60, 60, 60, 60);
       },
-      focus(p, dx = 0, dy = 0) { map.setLevel(3); map.setCenter(new km.LatLng(p.lat, p.lng)); if (dx || dy) map.panBy(dx, dy); },
+      focus(p, dx = 0, dy = 0) {
+        // 샤아악 확대: 해당 가게를 기준으로 부드럽게 줌인한 뒤, 카드에 안 가리게 살짝 밀어준다
+        const pos = new km.LatLng(p.lat, p.lng);
+        if (map.getLevel() <= 3) { map.panTo(pos); } else { map.setLevel(3, { anchor: pos, animate: { duration: 700 } }); }
+        setTimeout(() => { map.setCenter(pos); if (dx || dy) map.panBy(dx, dy); }, map.getLevel() <= 3 ? 350 : 760);
+      },
       setActive(id) {
         if (active && markers.get(active)) { markers.get(active).setImage(icon(byId.get(active), false)); markers.get(active).setZIndex(0); }
         if (label) { label.setMap(null); label = null; }

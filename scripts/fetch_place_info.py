@@ -76,11 +76,16 @@ if __name__ == "__main__":
             s = fetch(pid)
             info[pid] = parse(s, pid) if s else {"error": "no-state"}
         except Exception as e:
-            info[pid] = {"error": str(e)[:80]}
+            # 차단(429 등)이면 기록하지 않고 쉬었다가 다음 실행에서 다시 시도
+            print("오류", pid, str(e)[:60], flush=True)
+            if "429" in str(e) or "302" in str(e):
+                OUT.write_text(json.dumps(info, ensure_ascii=False)); time.sleep(240); fails = locals().get("fails", 0) + 1
+                if fails > 8: break
+            continue
         n += 1
         if n % 20 == 0:
             OUT.write_text(json.dumps(info, ensure_ascii=False))
             print(n, flush=True)
-        time.sleep(0.4 + random.random() * 0.3)
+        time.sleep(3 + random.random() * 2)
     OUT.write_text(json.dumps(info, ensure_ascii=False))
     print("완료", len(info))

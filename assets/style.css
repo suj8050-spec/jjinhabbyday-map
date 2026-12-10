@@ -170,3 +170,11 @@ button.link { border: 0; background: none; text-decoration: underline; color: va
 #shareModal .urlbox input { flex: 1; min-width: 0; border: 0; padding: 12px; font: inherit; font-size: 13px; font-weight: 700; color: #2b66c9; background: #fff; text-align: center; }
 #shareModal .cp { border: 0; border-left: 1.5px solid #ddd; background: #f3f3f3; padding: 0 16px; font: inherit; font-size: 14px; cursor: pointer; }
 @media (max-width: 820px) { #shareModal { align-items: flex-end; } #shareModal .sheet { width: 100%; border-radius: 20px 20px 0 0; } }
+
+#home { cursor: pointer; }
+.pick { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 12px; border: 1.5px dashed var(--line); border-radius: 14px; flex-wrap: wrap; }
+.pick-t { flex: 0 0 100%; font-size: 11px; font-weight: 800; color: var(--mute); }
+.pick button { flex: 1; padding: 9px 10px; border-radius: 99px; border: 1.5px solid var(--ink); background: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.pick button:hover { background: var(--ink); color: #fff; }
+footer { text-align: center; }
+footer small { display: block; font-size: 11px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

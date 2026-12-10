@@ -6,20 +6,20 @@
 <title>돼동여지도 · 직접 다녀온 서울 맛집·카페</title>
 <meta name="description" content="직접 다녀와서 쓴 후기만 지도에 콕콕. 찐해삐데이 블로그의 서울 맛집·카페·노트북 카페를 한눈에.">
 <meta property="og:title" content="돼동여지도">
-<meta property="og:image" content="assets/logo.png?v=20261210185922">
+<meta property="og:image" content="assets/logo.png?v=20261210194302">
 <meta property="og:description" content="직접 다녀와서 쓴 후기만 지도에 콕콕 찍었어요.">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/logo.png?v=20261210185922">
+<link rel="icon" href="assets/logo.png?v=20261210194302">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-<link rel="stylesheet" href="assets/style.css?v=20261210185922">
+<link rel="stylesheet" href="assets/style.css?v=20261210194302">
 </head>
 <body>
 <div id="app">
   <aside id="panel">
     <header class="brand">
       <div class="brand-top">
-        <h1><img class="logo" src="assets/logo.png?v=20261210185922" alt="" width="40" height="40"> <span>돼동<em>여지도</em></span></h1>
+        <h1 id="home" role="button" tabindex="0" title="처음으로"><img class="logo" src="assets/logo.png?v=20261210194302" alt="" width="40" height="40"> <span>돼동<em>여지도</em></span></h1>
         <a class="blog-link" id="blogLink" target="_blank" rel="noopener">블로그 →</a>
       </div>
       <p class="tagline">직접 다녀온 곳만 콕콕. <b id="countAll">0</b>곳 <span class="stamp">찐후기</span></p>
@@ -33,16 +33,16 @@
       <div class="region-label">📍 지역</div>
       <div class="chips area" id="areaChips" aria-label="지역"></div>
       <div class="chips sub small" id="regionChips" aria-label="세부 지역" hidden></div>
-      <div class="row">
-        <button id="randomBtn" class="primary">🎲 오늘 뭐 먹지?</button>
-        <button id="locBtn">📍 내 주변</button>
-      </div>
       <div class="meta"><span id="countShown"></span><button id="resetBtn" class="link">필터 초기화</button></div>
+      <div class="pick">
+        <span class="pick-t" id="pickT">고르기 귀찮을 땐</span>
+        <button id="randomBtn" type="button">🎲 <span id="randomLbl">오늘 뭐 먹지?</span></button>
+        <button id="locBtn" type="button">📍 내 주변</button>
+      </div>
     </div>
 
     <ol id="list"></ol>
     <footer>
-      <a id="blogLink2" target="_blank" rel="noopener">후기 전문은 블로그에서 →</a>
       <small>지도 데이터 © OpenStreetMap · 장소 정보 © NAVER</small>
     </footer>
   </aside>
@@ -54,10 +54,10 @@
   </main>
 </div>
 
-<script src="config.js?v=20261210185922"></script>
-<script src="data/places.js?v=20261210185922"></script>
-<script src="assets/map-adapter.js?v=20261210185922"></script>
-<script src="assets/comments.js?v=20261210185922"></script>
-<script src="assets/app.js?v=20261210185922"></script>
+<script src="config.js?v=20261210194302"></script>
+<script src="data/places.js?v=20261210194302"></script>
+<script src="assets/map-adapter.js?v=20261210194302"></script>
+<script src="assets/comments.js?v=20261210194302"></script>
+<script src="assets/app.js?v=20261210194302"></script>
 </body>
 </html>
