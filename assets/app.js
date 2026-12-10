@@ -98,8 +98,8 @@
       return dim(chip(`${TAG_LABEL[t] || "#" + t} ${n}`, has("tag", t), () => tog("tag", t)), n, has("tag", t)); });
     const tEl = $("#tagChips");
     tEl.hidden = !tagChips.length;
-    tEl.dataset.label = state.kind.includes("food") && state.kind.includes("cafe") ? "상황 · 카페 취향" : state.kind.includes("food") ? "상황" : "오늘의 카페 취향";
-    cEl.dataset.label = "음식 종류";
+    tEl.dataset.label = state.kind.includes("food") && state.kind.includes("cafe") ? "오늘의 식사 모드 · 카페 취향" : state.kind.includes("food") ? "오늘의 식사 모드" : "오늘의 카페 취향";
+    cEl.dataset.label = "오늘의 메뉴";
     tEl.replaceChildren(...tagChips);
 
     // 지역: 서울 / 서울 외 (하나만) → 서울이면 구, 서울 외면 시·도 묶음

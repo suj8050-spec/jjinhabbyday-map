@@ -219,3 +219,11 @@ mark { background: linear-gradient(transparent 55%, #ffd84d 55%); color: inherit
 .mtags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .mtag { font-style: normal; font-size: 11.5px; font-weight: 600; color: #5b4636; background: #f1e6d8; border-radius: 99px; padding: 2px 9px; }
 #card .mtags { margin: 6px 0 4px; }
+
+/* 목록 가독성 */
+.item { gap: 14px; padding: 12px; margin-bottom: 6px; align-items: flex-start; }
+.item img { width: 76px; height: 76px; border-radius: 14px; }
+.item strong { font-size: 16px; line-height: 1.3; }
+.item .sub { font-size: 13px; margin-top: 3px; }
+.item .kw { font-size: 13.5px; line-height: 1.45; margin-top: 4px; color: #3f352d; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.item .mtags { margin-top: 5px; }
