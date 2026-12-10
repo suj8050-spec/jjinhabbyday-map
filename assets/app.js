@@ -46,6 +46,39 @@
     }
     return "";
   };
+  // 상세 카드용 태그: 배경 없는 선 아이콘(Lucide 스타일) + 글자. 목록·필터의 이모지 칩은 그대로 둔다
+  const LI = (d) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const LUCIDE = {
+    laptop: LI('<path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>'),
+    coffee: LI('<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>'),
+    cake: LI('<path d="M3 11.5 14 4c3.6 1.5 7 5 7 8v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M3 15.5h18"/><path d="M14 4v8.5"/>'),
+    soup: LI('<path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/><path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62"/><path d="M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62"/><path d="M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62"/>'),
+    fish: LI('<path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/>'),
+    pot: LI('<path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/>'),
+    utensils: LI('<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>'),
+    beer: LI('<path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6"/><path d="M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/>'),
+    candy: LI('<path d="m9.5 7.5-2 2a4.95 4.95 0 1 0 7 7l2-2a4.95 4.95 0 1 0-7-7Z"/><path d="M14 6.5v10"/><path d="M10 7.5v10"/><path d="m16 7 1-5 1.37.68A3 3 0 0 0 19.7 3H21v1.3c0 .46.1.92.32 1.33L22 7l-5 1"/><path d="m8 17-1 5-1.37-.68A3 3 0 0 0 4.3 21H3v-1.3a3 3 0 0 0-.32-1.33L2 17l5-1"/>'),
+    user: LI('<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>'),
+    users: LI('<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>'),
+    heart: LI('<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'),
+    croissant: LI('<path d="m4.6 13.11 5.79-3.21c1.89-1.05 4.79 1.78 3.71 3.71l-3.22 5.81C8.8 23.16.79 15.23 4.6 13.11Z"/><path d="m10.5 9.5-1-2.29C9.2 6.48 8.8 6 8 6H4.5C2.79 6 2 6.5 2 8.5a7.71 7.71 0 0 0 2 4.83"/><path d="M8 6c0-1.55.24-4-2-4-2 0-2.5 2.17-2.5 4"/><path d="m14.5 13.5 2.29 1c.73.3 1.21.7 1.21 1.5v3.5c0 1.71-.5 2.5-2.5 2.5a7.71 7.71 0 0 1-4.83-2"/><path d="M18 16c1.55 0 4-.24 4 2 0 2-2.17 2.5-4 2.5"/>'),
+    donut: LI('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="m16.5 8.5-1 1M8 6.5l1 1M7 15l1.2-.8M15.5 16.5l-1-1.2"/>'),
+  };
+  const CAFE_ICON = { 노트북: ["laptop", "노트북 펼치러"], 커피: ["coffee", "커피에 진심"], 디저트: ["cake", "디저트에 진심"] };
+  const CUIS_ICON = { 한식: "soup", 일식: "fish", 중식: "pot", 양식: "utensils", 아시안: "pot", 주점: "beer", 간식: "candy" };
+  const WHO_ICON = { 혼밥: ["user", "혼밥"], "모임·회식": ["users", "모임·회식"], 데이트: ["heart", "데이트"] };
+  // 빵집은 아직 세부 분류 데이터가 없어서, 나중에 tags에 들어오면 자동으로 보이게만 해 둔다
+  const BAKE_ICON = { 소금빵: ["croissant", "소금빵"], 베이커리: ["croissant", "베이커리"], 빵: ["croissant", "빵"], 케이크: ["cake", "케이크"], 디저트: ["cake", "디저트"], 도넛: ["donut", "도넛"] };
+  const cardTags = (p) => {
+    const t = p.tags || [], out = [];
+    const add = (ic, label) => out.push(`<span class="ct">${LUCIDE[ic]}<span>${esc(label)}</span></span>`);
+    if (p.kind === "cafe") CAFE_TAGS.forEach((k) => t.includes(k) && add(...CAFE_ICON[k]));
+    else if (p.kind === "food") {
+      if (CUIS_ICON[p.cuisine]) add(CUIS_ICON[p.cuisine], p.cuisine);
+      Object.keys(WHO_ICON).forEach((k) => t.includes(k) && add(...WHO_ICON[k]));
+    } else if (p.kind === "bakery") Object.keys(BAKE_ICON).forEach((k) => t.includes(k) && add(...BAKE_ICON[k]));
+    return out.length ? `<div class="ctags">${out.join("")}</div>` : "";
+  };
   const matches = (p, skip = []) => {
     const on = (k) => !skip.includes(k);
     if (on("kind") && state.kind.length && !state.kind.includes(p.kind)) return false;
@@ -213,8 +246,8 @@
       <div class="body">
         <div class="sub">${subLabel(p) ? subLabel(p) + " · " : ""}${esc(p.region)} ${p.honest ? '<span class="stamp">내돈내산</span>' : ""}</div>
         <h2>${esc(p.name)}</h2>
+        ${cardTags(p)}
         ${p.summary ? `<p class="sum">${esc(p.summary)}</p>` : ""}
-        ${smallTags(p) ? `<div class="mtags">${smallTags(p)}</div>` : ""}
         <img class="thumb" src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">
         ${revisitHtml(p.revisit)}
         <div class="info">${infoRows(p)}</div>
