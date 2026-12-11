@@ -99,8 +99,9 @@
   const filtered = () => {
     const l = ALL.filter((p) => matches(p));
     const g = state.qp && state.qp.geo, c = state.view || state.me || (g && g.lat != null ? g : null);
-    if (c) { l.forEach((p) => (p._d = distance(c, p))); return l.sort((a, b) => a._d - b._d); }
-    return l.sort((a, b) => b.date.localeCompare(a.date));
+    const qp = state.qp, byScore = (a, b) => (qp && qp.terms.length ? Search.score(qp, a) - Search.score(qp, b) : 0); // 이름·업종이 딱 맞는 곳을 먼저
+    if (c) { l.forEach((p) => (p._d = distance(c, p))); return l.sort((a, b) => byScore(a, b) || a._d - b._d); }
+    return l.sort((a, b) => byScore(a, b) || b.date.localeCompare(a.date));
   };
 
   // ───────── 칩 ─────────

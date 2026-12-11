@@ -136,16 +136,28 @@
     return out;
   }
 
-  // 메뉴·음식 이름 → 같이 찾을 말들 (네이버 지도에서 "쌀국수"를 치면 베트남 음식점도 나오는 것처럼)
-  const G = (words) => words.split(" ");
-  const DISH = {};
-  [["쌀국수 베트남 월남 분짜 반미 pho", "쌀국수 베트남"], ["라멘 일본식라면 멘야", "라멘"], ["초밥 스시 오마카세 사시미", "초밥 스시 오마카세"], ["돈카츠 돈까스 카츠 가츠", "돈카츠 돈까스"],
-    ["우동 소바 가락국수", "우동 소바"], ["짜장 짬뽕 중화 중국집 중식", "짜장 짬뽕"], ["마라 훠궈 샤브", "마라 훠궈"], ["파스타 스파게티 리조또 이탈리", "파스타 스파게티"],
-    ["피자 화덕", "피자"], ["스테이크 양식 철판", "스테이크"], ["국밥 해장국 순대", "국밥"], ["삼겹 고깃집 구이 갈비 고기", "삼겹살 고기 갈비"], ["냉면 막국수", "냉면 막국수"],
-    ["찌개 백반 한정식 밥상", "찌개 백반"], ["곱창 막창 대창", "곱창 막창"], ["치킨 닭", "치킨"], ["떡볶이 분식 김밥", "떡볶이 분식"], ["베이글", "베이글"],
-    ["소금빵 베이커리 빵", "소금빵"], ["케이크 케익 디저트", "케이크"], ["빙수 팥빙", "빙수"], ["브런치 샌드위치", "브런치 샌드위치"], ["카레", "카레"], ["타코 멕시", "타코"],
-    ["태국 팟타이 똠얌", "태국 팟타이"], ["인도 커리 난", "인도"], ["곰탕 설렁탕", "곰탕 설렁탕"], ["회 횟집 해산물 사시미", "횟집"], ["햄버거 버거", "햄버거 버거"]]
-    .forEach(([all, keys]) => G(keys).forEach((k) => { DISH[norm(k)] = G(all).map(norm); }));
+  // 메뉴 검색은 '정확히 그 메뉴'를 파는 곳만: 같은 말(동의어)만 묶고, 네이버 업종으로 확실한 경우만 더한다
+  //   1순위: 가게 이름이나 네이버 업종에 있음 / 2순위: 메뉴판·대표메뉴 한 줄에 있음 / 그 밖(블로그 제목·주소에 우연히 나온 말)은 제외
+  const SYN = {}, CATW = {};
+  [["돈카츠 돈까스 카츠 가츠", "돈가스 돈까스"], ["스시 초밥", "스시 초밥 오마카세"], ["파스타 스파게티", "파스타 스파게티"], ["라멘", "일본식라면 라멘"], ["쌀국수", "베트남음식 쌀국수"],
+    ["국밥", "국밥"], ["피자", "피자"], ["칼국수", "칼국수"], ["햄버거 버거", "햄버거"], ["오마카세", "오마카세"], ["소금빵", "소금빵"], ["베이글", "베이글"], ["케이크 케익", "케이크전문 케이크"]]
+    .forEach(([syn, cat]) => syn.split(" ").forEach((k) => { SYN[norm(k)] = syn.split(" ").map(norm); CATW[norm(k)] = cat.split(" ").map(norm); }));
+  // 식사 메뉴는 카페·빵집이 곁들임으로 파는 경우를 빼고(예: 카페의 피자토스트), 이름·업종이 맞는 곳만
+  const MEAL = new Set("돈카츠 돈까스 카츠 가츠 스시 초밥 파스타 스파게티 라멘 쌀국수 국밥 피자 칼국수 햄버거 버거 오마카세 짜장면 짬뽕 삼겹살 냉면 찌개 곱창 치킨 떡볶이 우동 소바 카레 마라탕".split(" ").map(norm));
+
+  // 한 단어에 대한 점수: 1(이름·업종) 2(메뉴·대표메뉴) 0(해당 없음)
+  const termRank = (p, t) => {
+    const k = norm(t), words = SYN[k] || [k], cw = CATW[k] || [k];
+    const nm = norm(p.name), cat = norm(p.cat);
+    if (words.some((w) => nm.includes(w)) || cw.some((w) => cat.includes(w))) return 1;
+    if (MEAL.has(k) && p.kind !== "food") return 0;
+    const mn = norm((p.menus || []).join(" ")), sm = norm((p.summary || "") + " " + (p.pick || ""));
+    if (words.some((w) => mn.includes(w) || sm.includes(w))) return 2;
+    // 주소·동네·역 이름 같은 글자 검색 (메뉴가 아닌 말)
+    if (!SYN[k] && !MEAL.has(k)) { const h = norm([p.address, p.title, p.region, p.cuisine, (p.tags || []).join(" "), (p.subway || []).map((x) => x.station).join(" ")].join(" ")); if (h.includes(k)) return 3; }
+    return 0;
+  };
+  const score = (qp, p) => (qp && qp.terms.length ? qp.terms.reduce((a, t) => a + termRank(p, t), 0) : 0);
 
   const hayOf = (p) => norm([p.name, p.address, p.title, p.summary, p.pick, (p.tags || []).join(" "), p.region, p.cuisine, KIND_LABEL[p.kind],
     (p.subway || []).map((s) => s.station).join(" "), p.cat, (p.menus || []).join(" ")].join(" "));
@@ -161,7 +173,7 @@
         if ((g.regions.length || g.groups.length) && !g.regions.includes(p.region) && !g.groups.includes(p.group)) return false;
       }
     }
-    if (qp.terms.length) { const h = hayOf(p); if (!qp.terms.every((t) => (DISH[norm(t)] || [norm(t)]).some((w) => h.includes(w)))) return false; }
+    if (qp.terms.length && !qp.terms.every((t) => termRank(p, t) > 0)) return false;
     return true;
   }
 
@@ -179,5 +191,5 @@
     return res.slice(0, 3);
   }
 
-  window.Search = { parse, test, suggestAreas, distance, norm, KIND_LABEL };
+  window.Search = { parse, test, score, suggestAreas, distance, norm, KIND_LABEL };
 })();
