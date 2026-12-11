@@ -425,7 +425,19 @@
     }
     if (!state.q && !state.saved) state.saved = { kind: [...state.kind], cuisine: [...state.cuisine], tag: [...state.tag], area: [...state.area], region: [...state.region], group: [...state.group] };
     const qp = Search.parse(raw, ALL);
-    Object.assign(state, { q: raw, qp, kind: qp.kind, cuisine: qp.cuisine, tag: qp.tag, area: [], region: [], group: [], me: null, view: null });
+    let kind = qp.kind, area = [];
+    if (qp.terms.length && !qp.geo) {
+      // 메뉴·가게 검색: 결과가 가장 많은 상위 분류(카페/음식점/빵집)를 켜고, 지역은 서울부터 (서울에 없으면 전체)
+      const hit = Search.prune(qp, ALL.filter((p) => (!kind.length || kind.includes(p.kind)) && (!qp.cuisine.length || p.kind !== "food" || qp.cuisine.includes(p.cuisine)) &&
+        (!qp.tag.length || qp.tag.some((t) => tagHit(p, t))) && Search.test(qp, p)));
+      if (!kind.length && hit.length) {
+        const n = {}; hit.forEach((p) => (n[p.kind] = (n[p.kind] || 0) + 1));
+        kind = [Object.keys(n).sort((a, b) => n[b] - n[a])[0]];
+      }
+      const inKind = hit.filter((p) => !kind.length || kind.includes(p.kind));
+      if (inKind.some((p) => p.area === "서울")) area = ["서울"];
+    }
+    Object.assign(state, { q: raw, qp, kind, cuisine: qp.cuisine, tag: qp.tag, area, region: [], group: [], me: null, view: null });
     reBtn.classList.remove("on"); refresh(fit);
   }
   // 엔터·자동완성 선택: 지도를 그 결과로 옮긴다. 우리 가게 중에 없는 장소(서울숲, 코엑스…)면 지도 검색으로 위치를 찾아간다
