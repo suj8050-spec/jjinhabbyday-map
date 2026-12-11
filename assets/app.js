@@ -450,13 +450,15 @@
       }
       const inKind = hit.filter((p) => !kind.length || kind.includes(p.kind));
       if (inKind.some((p) => p.area === "서울")) area = ["서울"];
-      // 내 위치를 알면 그 동네(구)까지 골라서 보여준다 (그 구에 결과가 있을 때만)
+      // 내 위치를 알면 '내 주변'(3km, 없으면 6km·12km)에 결과가 있는 구를 모두 골라 보여준다
       if (lastPos) {
-        const d2 = (p) => (p.lat - lastPos.lat) ** 2 + ((p.lng - lastPos.lng) * Math.cos(lastPos.lat * Math.PI / 180)) ** 2;
-        const near = ALL.reduce((b, p) => (!b || d2(p) < d2(b) ? p : b), null);
-        if (near && Math.sqrt(d2(near)) * 111 < 25) {
-          if (near.area === "서울" && inKind.some((p) => p.area === "서울" && p.region === near.region)) { area = ["서울"]; region = [near.region]; }
-          else if (near.area !== "서울" && inKind.some((p) => p.group === near.group)) { area = ["서울 외"]; group = [near.group]; }
+        for (const r of [3000, 6000, 12000]) {
+          const near = inKind.filter((p) => distance(lastPos, p) <= r);
+          if (!near.length) continue;
+          const seoul = near.filter((p) => p.area === "서울");
+          if (seoul.length) { area = ["서울"]; region = [...new Set(seoul.map((p) => p.region))]; }
+          else { area = ["서울 외"]; group = [...new Set(near.map((p) => p.group))]; }
+          break;
         }
       }
     }
