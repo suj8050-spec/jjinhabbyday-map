@@ -432,7 +432,9 @@
         (!qp.tag.length || qp.tag.some((t) => tagHit(p, t))) && Search.test(qp, p)));
       if (!kind.length && hit.length) {
         const n = {}; hit.forEach((p) => (n[p.kind] = (n[p.kind] || 0) + 1));
-        kind = [Object.keys(n).sort((a, b) => n[b] - n[a])[0]];
+        const HINT = { 소금빵: "bakery", 베이글: "bakery", 빵: "bakery", 식빵: "bakery", 크루아상: "bakery", 크로아상: "bakery", 도넛: "bakery", 바게트: "bakery", 스콘: "bakery", 마들렌: "bakery" };
+        const hint = qp.terms.map((t) => HINT[t]).find((k) => k && n[k]);
+        kind = [hint || Object.keys(n).sort((a, b) => n[b] - n[a])[0]];
       }
       const inKind = hit.filter((p) => !kind.length || kind.includes(p.kind));
       if (inKind.some((p) => p.area === "서울")) area = ["서울"];
