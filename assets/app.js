@@ -486,6 +486,7 @@
   };
   const pickSugg = (i) => {
     const it = sItems[i]; if (!it) return;
+    qEl.blur(); // 조합 중이던 글자를 먼저 확정한 뒤 값을 바꾼다
     hideSugg();
     if (it.type === "kw") { qEl.value = it.text; setQuery(it.text); commitQuery(); return; }
     qEl.value = it.p.name; setQuery(it.p.name); select(it.p, true);
@@ -497,6 +498,7 @@
   });
   qEl.addEventListener("focus", buildSugg);
   qEl.addEventListener("keydown", (e) => {
+    if (e.isComposing || e.keyCode === 229) return; // 한글 조합 중(마지막 글자 확정 전)에는 엔터·화살표를 처리하지 않는다 → 마지막 글자가 두 번 들어가던 원인
     if (e.key === "Enter" && (sugg.hidden || sIdx < 0)) { e.preventDefault(); clearTimeout(qTimer); hideSugg(); if (state.q) commitQuery(); qEl.blur(); return; }
     if (sugg.hidden) { if (e.key === "Escape") { qEl.value = ""; setQuery(""); } return; }
     const mv = (d) => { e.preventDefault(); sIdx = (sIdx + d + sItems.length) % sItems.length; [...sugg.children].forEach((li, k) => li.classList.toggle("on", k === sIdx)); };
