@@ -103,7 +103,7 @@
     posAsked = true;
     const ask = () => navigator.geolocation.getCurrentPosition((pos) => {
       lastPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-      if (state.qp && state.qp.terms.length) refresh(false);
+      if (state.qp && state.qp.terms.length && !state.qp.geo) setQuery(state.q, false); // 위치를 알게 되면 내 동네로 다시 맞춘다
     }, () => {}, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
     if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: "geolocation" }).then((r) => { if (r.state !== "denied") ask(); }).catch(ask); else ask();
   }
@@ -436,7 +436,7 @@
     }
     if (!state.q && !state.saved) state.saved = { kind: [...state.kind], cuisine: [...state.cuisine], tag: [...state.tag], area: [...state.area], region: [...state.region], group: [...state.group] };
     const qp = Search.parse(raw, ALL);
-    let kind = qp.kind, area = [];
+    let kind = qp.kind, area = [], region = [], group = [];
     if (qp.terms.length && !qp.geo) {
       ensurePos();
       // 메뉴·가게 검색: 결과가 가장 많은 상위 분류(카페/음식점/빵집)를 켜고, 지역은 서울부터 (서울에 없으면 전체)
@@ -450,8 +450,17 @@
       }
       const inKind = hit.filter((p) => !kind.length || kind.includes(p.kind));
       if (inKind.some((p) => p.area === "서울")) area = ["서울"];
+      // 내 위치를 알면 그 동네(구)까지 골라서 보여준다 (그 구에 결과가 있을 때만)
+      if (lastPos) {
+        const d2 = (p) => (p.lat - lastPos.lat) ** 2 + ((p.lng - lastPos.lng) * Math.cos(lastPos.lat * Math.PI / 180)) ** 2;
+        const near = ALL.reduce((b, p) => (!b || d2(p) < d2(b) ? p : b), null);
+        if (near && Math.sqrt(d2(near)) * 111 < 25) {
+          if (near.area === "서울" && inKind.some((p) => p.area === "서울" && p.region === near.region)) { area = ["서울"]; region = [near.region]; }
+          else if (near.area !== "서울" && inKind.some((p) => p.group === near.group)) { area = ["서울 외"]; group = [near.group]; }
+        }
+      }
     }
-    Object.assign(state, { q: raw, qp, kind, cuisine: qp.cuisine, tag: qp.tag, area, region: [], group: [], me: null, view: null });
+    Object.assign(state, { q: raw, qp, kind, cuisine: qp.cuisine, tag: qp.tag, area, region, group, me: null, view: null });
     reBtn.classList.remove("on"); refresh(fit);
   }
   // 엔터·자동완성 선택: 지도를 그 결과로 옮긴다. 우리 가게 중에 없는 장소(서울숲, 코엑스…)면 지도 검색으로 위치를 찾아간다
