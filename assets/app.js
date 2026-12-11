@@ -96,9 +96,20 @@
     if (state.me && state.meR && distance(state.me, p) > state.meR) return false; // 내 주변(보통 3km 안)만
     return true;
   };
+  // 메뉴·가게 검색은 내 위치에서 가까운 곳부터. 위치를 알면(이미 허용했거나 지금 허용) 가까운 순으로 정렬한다
+  let lastPos = null, posAsked = false;
+  function ensurePos() {
+    if (lastPos || posAsked || !navigator.geolocation) return;
+    posAsked = true;
+    const ask = () => navigator.geolocation.getCurrentPosition((pos) => {
+      lastPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      if (state.qp && state.qp.terms.length) refresh(false);
+    }, () => {}, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
+    if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: "geolocation" }).then((r) => { if (r.state !== "denied") ask(); }).catch(ask); else ask();
+  }
   const filtered = () => {
     const l = Search.prune(state.qp, ALL.filter((p) => matches(p)));
-    const g = state.qp && state.qp.geo, c = state.view || state.me || (g && g.lat != null ? g : null);
+    const g = state.qp && state.qp.geo, c = state.view || state.me || (state.qp && state.qp.terms.length && !g ? lastPos : null) || (g && g.lat != null ? g : null);
     const qp = state.qp, byScore = (a, b) => (qp && qp.terms.length ? Search.score(qp, a) - Search.score(qp, b) : 0); // 이름·업종이 딱 맞는 곳을 먼저
     if (c) { l.forEach((p) => (p._d = distance(c, p))); return l.sort((a, b) => byScore(a, b) || a._d - b._d); }
     return l.sort((a, b) => byScore(a, b) || b.date.localeCompare(a.date));
@@ -427,6 +438,7 @@
     const qp = Search.parse(raw, ALL);
     let kind = qp.kind, area = [];
     if (qp.terms.length && !qp.geo) {
+      ensurePos();
       // 메뉴·가게 검색: 결과가 가장 많은 상위 분류(카페/음식점/빵집)를 켜고, 지역은 서울부터 (서울에 없으면 전체)
       const hit = Search.prune(qp, ALL.filter((p) => (!kind.length || kind.includes(p.kind)) && (!qp.cuisine.length || p.kind !== "food" || qp.cuisine.includes(p.cuisine)) &&
         (!qp.tag.length || qp.tag.some((t) => tagHit(p, t))) && Search.test(qp, p)));
@@ -529,7 +541,7 @@
       const near = ALL.reduce((b, p) => (!b || d2(p) < d2(b) ? p : b), null);
       const km = near ? Math.sqrt(d2(near)) * 111 : Infinity;
       if (auto && km > 25) return; // 가게가 하나도 없는 먼 지역이면 기본 화면 유지
-      state.me = me; state.meR = Math.max(3000, km * 1000 + 2000);
+      lastPos = me; state.me = me; state.meR = Math.max(3000, km * 1000 + 2000);
       $("#q").value = ""; $("#qClear").hidden = true;
       const where = { area: [], region: [], group: [] }; // 구 경계로 자르지 않고, 내 주변을 가까운 순으로 전부 보여준다
       set({ kind: [], cuisine: [], tag: [], q: "", ...where }, { keepMe: true });
