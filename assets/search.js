@@ -136,8 +136,19 @@
     return out;
   }
 
+  // 메뉴·음식 이름 → 같이 찾을 말들 (네이버 지도에서 "쌀국수"를 치면 베트남 음식점도 나오는 것처럼)
+  const G = (words) => words.split(" ");
+  const DISH = {};
+  [["쌀국수 베트남 월남 분짜 반미 pho", "쌀국수 베트남"], ["라멘 일본식라면 멘야", "라멘"], ["초밥 스시 오마카세 사시미", "초밥 스시 오마카세"], ["돈카츠 돈까스 카츠 가츠", "돈카츠 돈까스"],
+    ["우동 소바 가락국수", "우동 소바"], ["짜장 짬뽕 중화 중국집 중식", "짜장 짬뽕"], ["마라 훠궈 샤브", "마라 훠궈"], ["파스타 스파게티 리조또 이탈리", "파스타 스파게티"],
+    ["피자 화덕", "피자"], ["스테이크 양식 철판", "스테이크"], ["국밥 해장국 순대", "국밥"], ["삼겹 고깃집 구이 갈비 고기", "삼겹살 고기 갈비"], ["냉면 막국수", "냉면 막국수"],
+    ["찌개 백반 한정식 밥상", "찌개 백반"], ["곱창 막창 대창", "곱창 막창"], ["치킨 닭", "치킨"], ["떡볶이 분식 김밥", "떡볶이 분식"], ["베이글", "베이글"],
+    ["소금빵 베이커리 빵", "소금빵"], ["케이크 케익 디저트", "케이크"], ["빙수 팥빙", "빙수"], ["브런치 샌드위치", "브런치 샌드위치"], ["카레", "카레"], ["타코 멕시", "타코"],
+    ["태국 팟타이 똠얌", "태국 팟타이"], ["인도 커리 난", "인도"], ["곰탕 설렁탕", "곰탕 설렁탕"], ["회 횟집 해산물 사시미", "횟집"], ["햄버거 버거", "햄버거 버거"]]
+    .forEach(([all, keys]) => G(keys).forEach((k) => { DISH[norm(k)] = G(all).map(norm); }));
+
   const hayOf = (p) => norm([p.name, p.address, p.title, p.summary, p.pick, (p.tags || []).join(" "), p.region, p.cuisine, KIND_LABEL[p.kind],
-    (p.subway || []).map((s) => s.station).join(" ")].join(" "));
+    (p.subway || []).map((s) => s.station).join(" "), p.cat, (p.menus || []).join(" ")].join(" "));
 
   // 이 가게가 검색어 조건(어디 + 남는 글자)에 맞는가. 종류·태그는 칩 필터로 따로 걸린다
   function test(qp, p) {
@@ -150,7 +161,7 @@
         if ((g.regions.length || g.groups.length) && !g.regions.includes(p.region) && !g.groups.includes(p.group)) return false;
       }
     }
-    if (qp.terms.length) { const h = hayOf(p); if (!qp.terms.every((t) => h.includes(norm(t)))) return false; }
+    if (qp.terms.length) { const h = hayOf(p); if (!qp.terms.every((t) => (DISH[norm(t)] || [norm(t)]).some((w) => h.includes(w)))) return false; }
     return true;
   }
 

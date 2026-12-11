@@ -167,8 +167,15 @@ def load_info():
     return json.loads(f.read_text()) if f.exists() else {}
 
 
+def load_cat():
+    """네이버 플레이스 업종·메뉴(검색 분류용). scripts/fetch_naver_category.py 로 받는다."""
+    f = Path(__file__).resolve().parent.parent / "data" / "place_cat.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
 def main():
     INFO = load_info()
+    NCAT = load_cat()
     RMF = Path(__file__).resolve().parent.parent / "data" / "removed.json"
     REMOVED = {r["id"] for r in json.loads(RMF.read_text())} if RMF.exists() else set()
     posts = json.loads(RAW.read_text())
@@ -216,6 +223,7 @@ def main():
             "hoursText": None if (INFO.get(str(pid)) or {}).get("hours") else hours_text(p.get("body", "")),
             "hours": (INFO.get(str(pid)) or {}).get("hours", []), "subway": (INFO.get(str(pid)) or {}).get("subway", []),
             "honest": "내돈내산" in text, "revisit": {"pct": revisit_pct(p)[0], "est": revisit_pct(p)[1]}, "category": cat,
+            "cat": (NCAT.get(str(pl["placeId"])) or {}).get("cat", ""), "menus": (NCAT.get(str(pl["placeId"])) or {}).get("menus", []),
         }
     for pid in list(best):
         if str(pid) in REMOVED:

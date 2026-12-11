@@ -359,7 +359,7 @@
   function refresh(fit = true, anchorMe = false) {
     const list = filtered();
     $("#countShown").textContent = `${list.length}곳 보는 중`;
-    const where0 = state.view ? "이 지도 안" : state.me ? "내 주변" : state.qp ? state.qp.label : [...state.region, ...state.group].join("·") || state.area.join("·");
+    const where0 = state.view ? "이 지도 안" : state.me ? "내 주변" : state.qp ? [...(state.qp.geo ? [] : [...state.region, ...state.group].length ? [...state.region, ...state.group] : state.area), state.qp.label].join(" ") : [...state.region, ...state.group].join("·") || state.area.join("·");
     $("#tagline").innerHTML = `직접 다녀온 ${where0 ? `<mark>${esc(where0)}</mark> ` : ""}<b>${list.length}</b>곳만 콕콕!`;
     const where = state.view ? "이 지도 안" : state.me ? "내 주변" : state.qp && state.qp.geo ? state.qp.geo.label : [...state.region, ...state.group].join("·") || state.area.join("·");
     $("#pickT").innerHTML = where ? `결정장애 온 날, <mark>${esc(where)}</mark>에서 대신 골라드려요` : "결정장애 온 날, 대신 골라드려요";
@@ -386,7 +386,10 @@
   function set(patch, o = {}) {
     const geoKeys = ["area", "region", "group", "q"], geoChange = geoKeys.some((k) => k in patch);
     // 지역 칩을 직접 누르면 검색어는 내려놓는다
-    if (!("q" in patch) && ["area", "region", "group"].some((k) => k in patch) && state.q) { patch = { ...patch, q: "" }; }
+    // 검색어가 있는 채로 지역 칩을 누르면 검색은 유지하고 지역만 좁힌다 (검색어 속 동네는 칩이 대신한다)
+    if (!("q" in patch) && ["area", "region", "group"].some((k) => k in patch) && state.qp) {
+      patch = { ...patch, qp: { ...state.qp, geo: null } };
+    }
     if ("q" in patch && !patch.q) { patch = { ...patch, qp: null, saved: null }; qEl.value = ""; qClear.hidden = true; }
     const anchor = !!state.me && !geoChange;
     if (geoChange && !o.keepMe) state.me = null;
@@ -456,7 +459,7 @@
     const head = { type: "kw", text: q, sub: n ? (qp.geo ? `${qp.label} · ${n}곳` : `${n}곳`) : (qp.geo ? `${qp.label} 주변` : adapter && adapter.geocode ? "지도에서 찾기" : "검색") };
     const areas = /\s/.test(q) ? [] : Search.suggestAreas(q, ALL).filter((a) => normS(a.text) !== nq)
       .map((a) => ({ type: "kw", text: a.text, area: true, sub: ALL.filter((p) => Search.test({ geo: a.geo, terms: [] }, p)).length + "곳" }));
-    const places = ALL.filter((p) => normS(p.name).includes(nq) || normS(p.address).includes(nq) || normS(p.summary).includes(nq))
+    const places = ALL.filter((p) => normS(p.name).includes(nq) || normS(p.address).includes(nq) || normS(p.summary).includes(nq) || normS(p.cat).includes(nq) || normS((p.menus || []).join(" ")).includes(nq))
       .sort((a, b) => (normS(b.name).startsWith(nq) - normS(a.name).startsWith(nq)) || (normS(b.name).includes(nq) - normS(a.name).includes(nq)))
       .slice(0, 6).map((p) => ({ type: "place", p, text: p.name }));
     sItems = [head, ...areas, ...places];
