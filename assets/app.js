@@ -90,7 +90,7 @@
     if (!geoQ && !v) {
       if (on("area") && state.area.length && !state.area.includes(p.area)) return false;
       if (on("region") && p.area === "서울" && state.region.length && !state.region.includes(p.region)) return false;
-      if (on("group") && p.area === "서울 외" && state.group.length && !state.group.includes(p.group)) return false;
+      if (on("group") && p.area !== "서울" && state.group.length && !state.group.includes(p.group)) return false;
     }
     if (state.qp && !Search.test(state.qp, p)) return false;
     if (state.me && state.meR && distance(state.me, p) > state.meR) return false; // 내 주변(보통 3km 안)만
@@ -167,9 +167,9 @@
     const areaAll = chip(`전체 ${cnt(A, () => true)}`, !state.area.length, () => set({ area: [], region: [], group: [] }));
     areaAll.classList.add("all");
     $("#areaChips").replaceChildren(areaAll,
-      ...["서울", "서울 외"].map((v) => { const n = cnt(A, (p) => p.area === v);
+      ...["서울", "서울 외", "일본"].map((v) => { const n = cnt(A, (p) => p.area === v);
         return dim(chip(`${v} ${n}`, has("area", v), () => {
-          const on = has("area", v); // 서울 / 서울 외 는 하나만
+          const on = has("area", v); // 서울 / 서울 외 / 일본 은 하나만
           set({ area: on ? [] : [v], region: [], group: [] });
         }), n, has("area", v)); }));
     const rEl = $("#regionChips"), kids = [];
@@ -178,9 +178,10 @@
       kids.push(...order.map(([r]) => { const n = cnt(["region"], (p) => p.area === "서울" && p.region === r);
         return dim(chip(`${r} ${n}`, has("region", r), () => tog("region", r)), n, has("region", r)); }));
     }
-    if (has("area", "서울 외")) {
-      const order = Object.entries(counts("group", ALL.filter((p) => p.area === "서울 외"))).sort((x, y) => y[1] - x[1]);
-      kids.push(...order.map(([g]) => { const n = cnt(["group"], (p) => p.area === "서울 외" && p.group === g);
+    if (has("area", "서울 외") || has("area", "일본")) {
+      const AR = has("area", "일본") ? "일본" : "서울 외";
+      const order = Object.entries(counts("group", ALL.filter((p) => p.area === AR))).sort((x, y) => y[1] - x[1]);
+      kids.push(...order.map(([g]) => { const n = cnt(["group"], (p) => p.area === AR && p.group === g);
         return dim(chip(`${g} ${n}`, has("group", g), () => tog("group", g)), n, has("group", g)); }));
     }
     rEl.hidden = !kids.length;
@@ -249,7 +250,7 @@
     const txt = `재방문 의사 ${r.pct}%`;
     return `<div class="revisit"><span>🐷</span> ${txt}</div>`;
   };
-  const naverMapUrl = (p) => `https://map.naver.com/p/search/${encodeURIComponent(p.name)}/place/${p.placeId}`;
+  const naverMapUrl = (p) => (p.area === "일본" ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` : `https://map.naver.com/p/search/${encodeURIComponent(p.name)}/place/${p.placeId}`);
   function showCard(p) {
     const c = $("#card");
     c.hidden = false;
@@ -266,13 +267,13 @@
         <div class="info">${infoRows(p)}</div>
         <div class="cta">
           <a class="primary" href="${blogLink(p.url)}" target="_blank" rel="noopener">후기 보러가기 →</a>
-          <a href="${naverMapUrl(p)}" target="_blank" rel="noopener">네이버지도</a>
+          <a href="${naverMapUrl(p)}" target="_blank" rel="noopener">${p.area === "일본" ? "구글지도" : "네이버지도"}</a>
           <button type="button" class="share">공유</button>
         </div>
         <section class="cm"></section>
       </div>`;
     // 지하철 정보가 없는 곳은 카카오 지도로 가까운 역을 찾아 채운다
-    if (!(p.subway || []).length && !p._sub && adapter.nearSubway) {
+    if (!(p.subway || []).length && !p._sub && adapter.nearSubway && p.area !== "일본") {
       adapter.nearSubway(p.lat, p.lng, LINE_C).then((s) => {
         if (!s) return; p._sub = s;
         const el = $("#card .tx.loc"); if (el && state.activeId === p.id) el.innerHTML = locText(s, p);

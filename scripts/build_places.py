@@ -6,14 +6,14 @@
 - kind(카페/맛집/빵집)·tags·region·summary 는 제목과 본문 앞부분에서 규칙으로 뽑는다.
   → 마음에 안 드는 분류는 data/overrides.json 에 {"장소id": {"kind": "...", "tags": [...], "summary": "..."}} 로 덮어쓸 수 있다.
 """
-import json, re
+import html, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "posts_raw.json"
 OVR = ROOT / "data" / "overrides.json"
 
-SKIP_CAT = ("뷰티", "리빙", "블챌", "왓츠인마이블로그")
+SKIP_CAT = ("뷰티", "리빙", "블챌", "왓츠인마이블로그", "여행")
 SKIP_TITLE = re.compile(r"\d박 ?\d일|일차|미용실|헬스|PT\b|속눈썹|호텔|숙소|염색|네일|피부|왁싱")
 BAKERY = re.compile(r"카스테라|꽈배기|요거트|빵|베이글|스콘|크루아상|소금빵|타르트|구움과자|케이크|머랭|국화빵|도넛|마카롱")
 CAFE = re.compile(r"카페|커피|라떼|디저트")
@@ -70,6 +70,44 @@ GROUP = {
     "경상남도": "경상", "경상북도": "경상", "부산광역시": "경상", "대구광역시": "경상", "울산광역시": "경상",
     "충청북도": "충청·대전", "충청남도": "충청·대전", "대전광역시": "충청·대전", "세종특별자치시": "충청·대전",
 }
+
+
+# 일본(해외) 장소: 주소의 영문 도시명으로 도시·묶음을 정한다
+JP_CITY = [("Tokyo", "도쿄", "도쿄"), ("Saitama", "사이타마", "도쿄"), ("Kyoto", "교토", "간사이"), ("Osaka", "오사카", "간사이"),
+           ("Hyogo", "고베", "간사이"), ("Kobe", "고베", "간사이"), ("Fukuoka", "후쿠오카", "규슈"), ("Oita", "유후인", "규슈")]
+
+
+def jp_of(addr: str):
+    if not re.search(r"일본|Japan", addr or ""):
+        return None
+    for k, city, grp in JP_CITY:
+        if k in addr:
+            return city, grp
+    return None
+
+
+def jp_name(name: str, title: str) -> str:
+    """구글 주소 그대로 들어온 이름(번지·우편번호)은 글 제목에서 가게 이름을 뽑는다."""
+    n = html.unescape(name or "")
+    n = re.sub(r"(?<=[가-힣])\s*(?=[A-Z]{3,}\b).*$", "", n) if len(n) > 24 else n
+    if not re.search(r"Chome|chōme|〒|^\d|^일본|^\w{1,3}$", n):
+        return n
+    t = re.sub(r"^\s*(\[[^\]]*\]\s*)+", "", html.unescape(title))
+    q = re.search(r"['‘’\"]([^'‘’\"]{2,40})['‘’\"]", t)  # 제목에 '가게이름'처럼 따옴표로 묶여 있으면 그걸 쓴다
+    if q:
+        t = q.group(1)
+    t = re.split(r"\s*[\(（|｜]\s*|\s+-\s+", t)[0].strip()
+    t = re.sub(r"(?<=[가-힣])\s*(?=[A-Z]{3,}\b).*$", "", t) if len(t) > 24 else t
+    return t or n
+
+
+def jp_summary(summary, title):
+    """일본 글은 본문 첫머리가 주소('위치: …')인 경우가 있어서, 그럴 땐 글 제목을 한 줄 소개로 쓴다."""
+    if summary and not re.match(r"\s*위치|일본\s*〒", summary) and not re.search(r"Chome|〒", summary):
+        return summary
+    t = re.sub(r"^\s*(\[[^\]]*\]\s*)+", "", html.unescape(title))
+    t = re.sub(r"\s*[\(（][^\)）]*[\)）]?\s*$", "", t).strip(" |｜-")
+    return t[:40]
 
 
 def region_of(addr: str) -> str:
@@ -191,9 +229,14 @@ def main():
         except (TypeError, ValueError):
             continue
         group = GROUP.get(pl["address"].split()[0] if pl["address"] else "")
-        if not group:  # 한국 주소가 아니면 제외
+        jp = None if group else jp_of(pl["address"])
+        if jp:
+            group = jp[1]
+            if not (24.0 <= lat <= 46.0 and 122.0 <= lng <= 146.0):
+                continue
+        elif not group:  # 한국·일본 주소가 아니면 제외
             continue
-        if not (33.0 <= lat <= 38.7 and 124.5 <= lng <= 131.9):  # 국내 지도: 해외 장소 제외
+        elif not (33.0 <= lat <= 38.7 and 124.5 <= lng <= 131.9):  # 국내 장소 좌표 검사
             continue
         pid = pl["placeId"] or p["logNo"]
         reviews[pid] = reviews.get(pid, 0) + 1
@@ -211,18 +254,18 @@ def main():
             kind = "food"
         m = re.match(r"(\d{4})\. (\d+)\. (\d+)", p["date"])
         best[pid] = {
-            "id": pid, "name": pl["name"], "address": pl["address"], "lat": lat, "lng": lng,
+            "id": pid, "name": (jp_name(pl["name"], p["title"]) if jp else pl["name"]), "address": pl["address"], "lat": lat, "lng": lng,
             "placeId": pl["placeId"], "tel": pl["tel"], "kind": kind,
             "cuisine": cuisine_of(p["title"], " ".join(p["excerpt"])) if kind == "food" else "",
             "tags": [t for t, rx in TAGS if t in TAGS_FOR[kind] and re.search(rx, head if t in HEAD_ONLY else text)],
-            "region": region_of(pl["address"]),
-            "area": "서울" if group == "서울" else "서울 외", "group": group, "title": p["title"], "url": p["url"],
+            "region": jp[0] if jp else region_of(pl["address"]),
+            "area": "서울" if group == "서울" else "일본" if jp else "서울 외", "group": group, "title": p["title"], "url": p["url"],
             "date": f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}" if m else "",
             "thumb": re.sub(r"type=w\d+\w*", "type=w2", p["thumb"]),  # blogthumb 은 w2 만 지원
-             "summary": summarize(p, pick_of(p)), "pick": cut(pick_of(p) or "", 60) or None,
+             "summary": jp_summary(summarize(p, pick_of(p)), p["title"]) if jp else summarize(p, pick_of(p)), "pick": cut(pick_of(p) or "", 60) or None,
             "hoursText": None if (INFO.get(str(pid)) or {}).get("hours") else hours_text(p.get("body", "")),
             "hours": (INFO.get(str(pid)) or {}).get("hours", []), "subway": (INFO.get(str(pid)) or {}).get("subway", []),
-            "honest": "내돈내산" in text, "revisit": {"pct": revisit_pct(p)[0], "est": revisit_pct(p)[1]}, "category": cat,
+            "honest": "내돈내산" in text, "revisit": {"pct": min(100, revisit_pct(p)[0]), "est": revisit_pct(p)[1]}, "category": cat,
             "cat": (NCAT.get(str(pl["placeId"])) or {}).get("cat", ""), "menus": (NCAT.get(str(pl["placeId"])) or {}).get("menus", []),
         }
     for pid in list(best):

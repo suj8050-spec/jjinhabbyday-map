@@ -12,7 +12,7 @@ a { color: inherit; }
 #app { display: grid; grid-template-columns: 400px 1fr; height: 100dvh; }
 #panel { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; background: var(--bg); border-right: 1px solid var(--line); z-index: 5; }
 #mapWrap { position: relative; min-height: 0; }
-#map { position: absolute; inset: 0; }
+#map, #map2 { position: absolute; inset: 0; }
 
 /* 브랜드 */
 .brand { padding: 20px 20px 8px; }

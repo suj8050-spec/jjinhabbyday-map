@@ -230,17 +230,60 @@
     };
   }
 
+  // 한국 지도(카카오·네이버)는 일본 지도가 없다 → 일본 장소를 볼 때는 세계 지도(OSM)로 자동 전환한다
+  const inJapan = (lat, lng) => (lat < 35.7 && lng > 129.9) || lng > 131.9;
+  const isJp = (p) => p && p.area === "일본";
+  function withAbroad(main, el, cfg) {
+    if (main.provider === "osm") return main; // 이미 세계 지도
+    const el2 = document.createElement("div");
+    el2.id = "map2"; el2.style.display = "none";
+    el.parentNode.insertBefore(el2, el.nextSibling);
+    let jp = null, jpP = null, abroad = false, onSel = null;
+    const moveCbs = [];
+    const ensure = () => jpP || (jpP = createLeaflet(el2, cfg).then((a) => { jp = a; moveCbs.forEach((cb) => a.onMove && a.onMove(cb)); return a; }));
+    const J = (fn) => ensure().then(fn);
+    const mode = (b) => {
+      if (b === abroad) return;
+      abroad = b;
+      el.style.display = b ? "none" : ""; el2.style.display = b ? "block" : "none";
+      if (b) J((a) => a.resize()); else main.resize();
+    };
+    return {
+      get provider() { return main.provider; },
+      setPlaces(list, cb) {
+        onSel = cb;
+        const ja = list.filter(isJp), ko = list.filter((p) => !isJp(p));
+        const b = !ko.length && ja.length > 0;
+        main.setPlaces(b ? [] : ko, cb);
+        if (b) { mode(true); J((a) => a.setPlaces(ja, cb)); }
+        else { mode(false); if (jp) jp.setPlaces([], cb); }
+      },
+      fit(list) { const ja = list.filter(isJp); if (abroad) J((a) => a.fit(ja)); else main.fit(list.filter((p) => !isJp(p))); },
+      overview(lat, lng) { const b = inJapan(lat, lng); mode(b); if (b) J((a) => a.overview(lat, lng)); else main.overview(lat, lng); },
+      focus(p, dx, dy) { const b = isJp(p); mode(b); if (b) J((a) => a.focus(p, dx, dy)); else main.focus(p, dx, dy); },
+      setActive(id) { if (abroad) J((a) => a.setActive(id)); else main.setActive(id); },
+      showMe(lat, lng) { const b = inJapan(lat, lng); mode(b); if (b) J((a) => a.showMe(lat, lng)); else main.showMe(lat, lng); },
+      getView() { return abroad ? (jp ? jp.getView() : null) : main.getView(); },
+      onMove(cb) { moveCbs.push(cb); main.onMove && main.onMove(cb); if (jp && jp.onMove) jp.onMove(cb); },
+      geocode: main.geocode ? (q) => main.geocode(q) : undefined,
+      nearSubway: main.nearSubway ? (...a) => main.nearSubway(...a) : undefined,
+      resize() { if (abroad) { if (jp) jp.resize(); } else main.resize(); },
+    };
+  }
+
   window.MapAdapter = {
     async create(el, cfg) {
+      let main = null;
       if (cfg.KAKAO_JS_KEY) {
-        try { return await createKakao(el, cfg); }
+        try { main = await createKakao(el, cfg); }
         catch (e) { console.warn("카카오맵 로드 실패 → 다음 지도로 대체", e); }
       }
-      if (cfg.NAVER_MAP_CLIENT_ID) {
-        try { return await createNaver(el, cfg); }
+      if (!main && cfg.NAVER_MAP_CLIENT_ID) {
+        try { main = await createNaver(el, cfg); }
         catch (e) { console.warn("네이버 지도 로드 실패 → OSM으로 대체", e); }
       }
-      return createLeaflet(el, cfg);
+      if (!main) main = await createLeaflet(el, cfg);
+      return withAbroad(main, el, cfg);
     },
   };
 })();
