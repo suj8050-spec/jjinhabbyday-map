@@ -20,9 +20,23 @@
   let adapter = null;
 
   // 블로그로 보내는 모든 링크에 출처 표시 (네이버 블로그 통계 > 유입분석에서 확인 가능)
-  const blogLink = (url) => url;
+  // 지도 → 블로그 링크에는 유입 경로(UTM)를 붙인다
+  const blogLink = (url) => url + (url.includes("?") ? "&" : "?") + "utm_source=map&utm_medium=referral";
+
+  // GA4: config.js 의 GA_MEASUREMENT_ID 가 있을 때만 켜진다
+  const GA = CFG.GA_MEASUREMENT_ID;
+  if (GA) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", GA);
+    const g = document.createElement("script"); g.async = true;
+    g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA);
+    document.head.appendChild(g);
+  }
+  const track = (name, params) => { if (window.gtag) gtag("event", name, params || {}); };
 
   $("#blogLink").href = blogLink(CFG.BLOG_URL);
+  $("#blogLink").addEventListener("click", () => track("blog_button_click", { link_url: $("#blogLink").href }));
 
   // ───────── 필터 ─────────
   const distance = (a, b) => {
@@ -266,7 +280,7 @@
         ${revisitHtml(p.revisit)}
         <div class="info">${infoRows(p)}</div>
         <div class="cta">
-          <a class="primary" href="${blogLink(p.url)}" target="_blank" rel="noopener">후기 보러가기 →</a>
+          <a class="primary" data-review href="${blogLink(p.url)}" target="_blank" rel="noopener">후기 보러가기 →</a>
           <a href="${naverMapUrl(p)}" target="_blank" rel="noopener">${p.area === "일본" ? "구글지도" : "네이버지도"}</a>
           <button type="button" class="share">공유</button>
         </div>
@@ -286,6 +300,8 @@
     const head = c.querySelector(".chead"), h2 = c.querySelector("h2");
     c.scrollTop = 0;
     c.onscroll = () => head.classList.toggle("on", c.scrollTop > h2.offsetTop + h2.offsetHeight - 44);
+    const rv = c.querySelector("[data-review]");
+    if (rv) rv.addEventListener("click", () => track("review_link_click", { place_id: p.id, place_name: p.name, place_region: p.region, link_url: rv.href }));
     c.querySelector(".x").onclick = () => { c.hidden = true; state.activeId = null; adapter.setActive(null); refresh(false); };
   }
 

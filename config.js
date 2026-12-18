@@ -12,6 +12,7 @@ window.MAP_CONFIG = {
   FIREBASE: { projectId: "jjinhabbyday-map", apiKey: "AIzaSyB56jyOWZmEBc0wmXGdpu1WDHMpFv8DmI0" },
   KAKAO_JS_KEY: "ccdb4e520864425248f4422b9fb6ca9b",
   NAVER_MAP_CLIENT_ID: "",
+  GA_MEASUREMENT_ID: "", // GA4 측정 ID (예: G-XXXXXXXXXX). 비우면 분석이 꺼집니다
   BLOG_URL: "https://blog.naver.com/jjinhabbyday",
   BLOG_NAME: "찐해삐데이",
   CENTER: [37.5665, 126.9780], // 처음 보여줄 위치(서울시청)
