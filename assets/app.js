@@ -327,7 +327,7 @@
     catch { const e = document.createElement("textarea"); e.value = t; document.body.appendChild(e); e.select(); document.execCommand("copy"); e.remove(); }
   }
   function openShare(p) {
-    const url = blogLink(p.url), title = `${p.name} · 돼동여지도`;
+    const url = blogLink(p.url), title = `${p.name} · 먹행일치`;
     const u = encodeURIComponent(url), tt = encodeURIComponent(title);
     const go = (href) => window.open(href, "_blank", "noopener,width=620,height=720");
     const act = {
@@ -549,7 +549,7 @@
   sugg.addEventListener("mousedown", (e) => { e.preventDefault(); const li = e.target.closest("li"); if (li) pickSugg(+li.dataset.i); });
   qEl.addEventListener("blur", () => setTimeout(hideSugg, 120));
   qClear.onclick = () => { qEl.value = ""; setQuery(""); hideSugg(); qClear.hidden = true; qEl.focus(); };
-  // '돼동여지도' = 홈 버튼: 마포구 기본 화면으로
+  // '먹행일치' = 홈 버튼: 마포구 기본 화면으로
   const goHome = () => { $("#q").value = ""; $("#qClear").hidden = true; $("#card").hidden = true; state.activeId = null; adapter.setActive(null); set({ ...home() }); };
   $("#home").onclick = goHome;
   $("#home").onkeydown = (e) => { if (e.key === "Enter") goHome(); };
