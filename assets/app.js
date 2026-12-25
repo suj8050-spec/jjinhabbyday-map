@@ -637,6 +637,7 @@
   MapAdapter.create($("#map"), CFG).then((a) => {
     adapter = a;
     if (a.onMove) a.onMove(onUserMove); document.body.dataset.provider = a.provider;
+    $("#credit").textContent = `지도 © ${{ kakao: "Kakao", naver: "NAVER", osm: "OpenStreetMap" }[a.provider] || a.provider} · 장소 정보 © NAVER`;
     refresh(true); // 첫 화면은 홈(마포구)에 맞춰 이동
     // 폰(모바일 화면)에서 처음 열면 네이버 지도처럼 현재 위치 기준으로 시작한다. 주소에 #가게가 있거나 위치를 막아 둔 경우는 제외
     if (matchMedia("(max-width: 820px)").matches && !location.hash && !new URLSearchParams(location.search).has("noloc")) {
